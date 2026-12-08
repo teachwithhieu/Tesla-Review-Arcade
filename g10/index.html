@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Startup Tycoon · Grade 10 ICT + Technology Review</title>
+<meta name="description" content="Grade 10 Semester 1 review game for ICT and Technology (Tesla Education).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Sora:wght@600;800&display=swap">
+<style>
+:root{--font-display:'Sora','Nunito',sans-serif;
+      --bg:#eef3ff;--page-ink:#1d2b64;--panel:#ffffff;--panel-ink:#1d2b64;--panel-muted:#636e72;
+      --accent:#ff5a5f;--accent-dark:#c0392b;--accent-ink:#fff;--title-ink:#1d2b64;
+      --card:#ffffff;--card-ink:#1d2b64;--card-muted:#636e72;--good:#00a383;--bad:#e84343;
+      --head-bg:rgba(29,43,100,.94);--head-ink:#fff;--btn2:#eef3ff;--btn2-ink:#1d2b64;--btn2-dark:#b8c6ea;
+      --node-lbl-bg:rgba(29,43,100,.85);}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-body,'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+.screen{display:none;min-height:100vh;position:relative}
+.screen.on{display:block;animation:screenIn .35s ease}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.disp{font-family:var(--font-display);letter-spacing:.5px}
+.btn{border:0;border-radius:14px;padding:14px 22px;font-size:17px;font-weight:800;background:var(--accent);color:var(--accent-ink,#fff);box-shadow:0 5px 0 var(--accent-dark,rgba(0,0,0,.35));transition:transform .08s,box-shadow .08s,filter .15s;display:inline-flex;align-items:center;gap:10px;justify-content:center}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--accent-dark,rgba(0,0,0,.35))}
+.btn.alt{background:var(--btn2,#fff);color:var(--btn2-ink,#222);box-shadow:0 5px 0 var(--btn2-dark,rgba(0,0,0,.25))}
+.btn.ghost{background:transparent;color:inherit;box-shadow:none;border:2px solid currentColor;padding:10px 16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.iconbtn{border:0;background:var(--chip,rgba(255,255,255,.15));color:inherit;border-radius:12px;width:44px;height:44px;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800;background:var(--chip,rgba(255,255,255,.15))}
+.chip.ict{background:#2f80ed;color:#fff}.chip.tech{background:#f2994a;color:#fff}.chip.boss{background:#c0392b;color:#fff}.chip.tf{background:#6c5ce7;color:#fff}
+/* ---------- title ---------- */
+#title{display:none;flex-direction:column;overflow:hidden}
+#title.on{display:flex}
+.hero{position:relative;width:100%;height:min(56vh,460px);overflow:hidden}
+.hero svg{width:100%;height:100%;display:block}
+.title-card{position:relative;margin:-70px auto 30px;max-width:640px;width:calc(100% - 32px);background:var(--panel);color:var(--panel-ink);border-radius:26px;padding:26px 24px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:2}
+.title-card .grade{display:inline-block;font-weight:900;font-size:14px;letter-spacing:2px;text-transform:uppercase;background:var(--accent);color:var(--accent-ink,#fff);padding:5px 14px;border-radius:999px}
+.title-card h1{font-family:var(--font-display);font-size:clamp(34px,7vw,58px);line-height:1;margin:14px 0 6px;color:var(--title-ink,var(--accent))}
+.title-card p.tag{margin:0 0 18px;font-size:17px;color:var(--panel-muted)}
+.menu{display:grid;gap:12px}
+.menu .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats{display:flex;justify-content:center;gap:18px;margin-top:16px;font-weight:800;color:var(--panel-muted);flex-wrap:wrap}
+.stats b{color:var(--panel-ink)}
+.topright{position:absolute;top:14px;right:14px;z-index:5;display:flex;gap:8px}
+.backlink{position:absolute;top:14px;left:14px;z-index:5;color:#fff;text-decoration:none;font-weight:800;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:12px;font-size:14px}
+/* ---------- map ---------- */
+#map{background:var(--map-bg,var(--bg))}
+.maphead{display:flex;align-items:center;gap:12px;padding:14px 16px;position:sticky;top:0;z-index:4;background:var(--head-bg,rgba(0,0,0,.25));backdrop-filter:blur(6px);color:var(--head-ink,#fff)}
+.maphead h2{margin:0;font-family:var(--font-display);font-size:24px;flex:1}
+.mapboard{position:relative;max-width:760px;margin:0 auto}
+.mapboard>svg.mapsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--node-ink,#fff);width:150px;padding:0}
+.node .ico{width:92px;height:92px;transition:transform .2s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.node:hover .ico,.node:focus-visible .ico{transform:scale(1.08) rotate(-3deg)}
+.node .lbl{font-weight:900;font-size:15px;background:var(--node-lbl-bg,rgba(0,0,0,.5));padding:4px 10px;border-radius:10px;text-align:center;line-height:1.15}
+.node .lbl small{display:block;font-weight:700;font-size:11.5px;opacity:.85}
+.node .stars{font-size:18px;letter-spacing:1px;color:#ffd34d;text-shadow:0 2px 0 rgba(0,0,0,.4);min-height:22px}
+.node .stars .off{color:rgba(255,255,255,.35)}
+.node.next .ico{animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 16px 24px;color:var(--page-ink,#fff)}
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex;animation:screenIn .25s}
+.modal .box{background:var(--panel);color:var(--panel-ink);border-radius:22px;padding:24px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal h3{font-family:var(--font-display);font-size:28px;margin:6px 0 8px;color:var(--title-ink,var(--accent))}
+.modal p{color:var(--panel-muted);margin:6px 0 16px}
+.modal .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* ---------- play ---------- */
+#play{padding-bottom:40px}
+.hud{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--head-bg,rgba(0,0,0,.25));color:var(--head-ink,#fff);position:sticky;top:0;z-index:6;backdrop-filter:blur(6px);flex-wrap:wrap}
+.hud .sname{font-family:var(--font-display);font-size:19px;flex:1;min-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .pill{display:inline-flex;align-items:center;gap:6px;font-weight:900;background:rgba(0,0,0,.25);padding:6px 10px;border-radius:999px;font-size:15px}
+.hud .streak{transition:transform .2s}
+.hud .streak.hot{color:#ffb020;transform:scale(1.15)}
+.hearts{letter-spacing:2px}
+.progress{height:8px;background:rgba(0,0,0,.25);border-radius:99px;overflow:hidden;width:100%}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s ease;border-radius:99px}
+.scene{position:relative;height:170px;overflow:hidden;border-radius:0 0 22px 22px;margin:0 auto;max-width:980px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.scene svg{width:100%;height:100%;display:block}
+.qcard{background:var(--card);color:var(--card-ink);border-radius:22px;padding:20px 20px 18px;margin:18px auto 0;max-width:860px;box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.qmeta .qno{margin-left:auto;font-weight:800;color:var(--card-muted);font-size:14px}
+.qbody p{font-size:18px;line-height:1.5;margin:0 0 10px}
+.qbody p:first-child{font-weight:700}
+.qbody img{max-width:100%;max-height:340px;display:block;margin:8px auto 12px;border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,.1)}
+.qbody pre,.opt pre{font-family:'JetBrains Mono','Fira Code',Consolas,Menlo,monospace;font-size:15px;line-height:1.45;background:var(--code-bg,#1e2235);color:var(--code-ink,#e8ecff);padding:12px 14px;border-radius:12px;margin:6px 0 12px;overflow-x:auto;white-space:pre}
+.qbody table{border-collapse:collapse;margin:6px 0 14px;font-size:15px;width:auto;max-width:100%;display:block;overflow-x:auto}
+.qbody td{border:1px solid var(--tbl-line,rgba(0,0,0,.2));padding:6px 10px;vertical-align:top}
+.qbody tr:first-child td{font-weight:800;background:var(--tbl-head,rgba(0,0,0,.06))}
+.prompt{font-size:19px;font-weight:800;line-height:1.45;margin:6px 0 4px;padding:12px 14px;border-radius:14px;background:var(--prompt-bg,rgba(0,0,0,.05));border-left:6px solid var(--accent)}
+.prompt .lbl{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--card-muted);margin-bottom:4px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:flex-start;gap:12px;text-align:left;border:2px solid var(--opt-line,rgba(0,0,0,.12));background:var(--opt-bg,#fff);color:var(--card-ink);border-radius:16px;padding:12px 14px;font-size:17px;line-height:1.4;font-weight:600;transition:transform .1s,border-color .15s,background .15s;position:relative;min-height:56px}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.opt .k{flex:0 0 34px;height:34px;border-radius:10px;background:var(--key-bg,rgba(0,0,0,.08));display:flex;align-items:center;justify-content:center;font-weight:900}
+.opt .t{flex:1;min-width:0}
+.opt pre{margin:0;font-size:14px}
+.opts.tf .opt{justify-content:center;font-size:22px;font-weight:900;padding:18px}
+.opts.tf .opt .k{display:none}
+.opt.good{border-color:var(--good);background:var(--good-bg,#e6f9ee)}
+.opt.good .k{background:var(--good);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg,#fdeaea);animation:shake .4s}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.gone{opacity:.25;filter:grayscale(1)}
+.opt:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.tools{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.tools .hint{font-size:13px;color:var(--card-muted);margin-left:auto}
+.feedback{display:none;margin-top:16px;border-radius:18px;padding:16px;gap:14px;align-items:flex-start;animation:pop .3s ease}
+.feedback.on{display:flex}
+.feedback.good{background:var(--good-bg,#e6f9ee);border:2px solid var(--good)}
+.feedback.bad{background:var(--bad-bg,#fdeaea);border:2px solid var(--bad)}
+.feedback .av{flex:0 0 64px;width:64px;height:64px}
+.feedback .fb{flex:1;min-width:0}
+.feedback h4{margin:0 0 6px;font-size:20px;font-family:var(--font-display)}
+.feedback.good h4{color:var(--good)}.feedback.bad h4{color:var(--bad)}
+.feedback .ans{font-weight:800;margin:0 0 6px}
+.feedback .why{margin:0;line-height:1.5;color:var(--card-ink)}
+.feedback .why b{color:var(--card-muted);font-size:12px;letter-spacing:1px;text-transform:uppercase;display:block}
+.feedback .next{margin-top:12px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.floater{position:fixed;font-weight:900;font-size:26px;pointer-events:none;z-index:60;color:var(--good);text-shadow:0 2px 0 #fff,0 0 12px rgba(0,0,0,.25);animation:floatUp 1.1s ease-out forwards}
+@keyframes floatUp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-70px) scale(1.3)}}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
+.combo{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-family:var(--font-display);font-size:clamp(34px,8vw,64px);color:#ffcf33;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 30px rgba(255,200,0,.6);pointer-events:none;z-index:58;animation:comboIn 1.1s ease forwards;white-space:nowrap}
+@keyframes comboIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-8deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(3deg)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) scale(.9)}}
+/* ---------- result ---------- */
+.result{max-width:720px;margin:26px auto;background:var(--panel);color:var(--panel-ink);border-radius:26px;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.result h2{font-family:var(--font-display);font-size:clamp(30px,6vw,46px);margin:6px 0;color:var(--title-ink,var(--accent))}
+.bigstars{font-size:56px;letter-spacing:6px;margin:6px 0}
+.bigstars span{display:inline-block;color:rgba(0,0,0,.15);transform:scale(.3);transition:all .4s cubic-bezier(.3,1.8,.5,1)}
+.bigstars span.lit{color:#ffc61a;transform:scale(1);text-shadow:0 4px 0 #d18b00}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rgrid div{background:var(--prompt-bg,rgba(0,0,0,.05));border-radius:14px;padding:10px}
+.rgrid b{display:block;font-size:26px}
+.rgrid small{color:var(--panel-muted);font-weight:700}
+.missed{text-align:left;margin-top:14px}
+.missed h3{font-size:18px;margin:0 0 8px}
+.missed details{background:var(--prompt-bg,rgba(0,0,0,.05));border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.missed summary{cursor:pointer;font-weight:700}
+.missed .ca{color:var(--good);font-weight:800;margin:8px 0 4px}
+.result .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+/* ---------- book ---------- */
+.book{max-width:900px;margin:0 auto;padding:16px}
+.book .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.book input{flex:1;min-width:200px;padding:12px 14px;border-radius:12px;border:2px solid rgba(0,0,0,.15);font-size:16px}
+.book .fbtn{border:2px solid var(--accent);background:transparent;color:var(--page-ink,#fff);border-radius:999px;padding:8px 14px;font-weight:800}
+.book .fbtn.on{background:var(--accent);color:var(--accent-ink,#fff)}
+.bitem{background:var(--card);color:var(--card-ink);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.bitem .qbody p{font-size:16px}
+.bitem .prompt{font-size:16px}
+.bitem .bans{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--good-bg,#e6f9ee);border-left:5px solid var(--good)}
+.bitem .bans b{color:var(--good)}
+.bitem .bexp{margin:6px 0 0;color:var(--card-muted);line-height:1.45}
+.bstage{color:var(--page-ink,#fff);font-family:var(--font-display);font-size:22px;margin:20px 0 10px}
+.empty{color:var(--page-ink,#fff);text-align:center;padding:40px;opacity:.8}
+footer.credit{text-align:center;font-size:12.5px;opacity:.75;padding:16px;color:var(--page-ink,#fff)}
+@media (max-width:640px){
+ .hero{height:270px}
+ .hud{gap:6px;padding:8px 10px}.hud .sname{min-width:0;flex:1 1 50px;font-size:15px}.hud .pill{font-size:13px;padding:5px 8px}.hud .sndbtn{display:none}.hud .iconbtn{width:36px;height:36px;font-size:16px}
+ .title-card{margin-top:-50px;padding:20px 16px 18px}
+ .qcard{border-radius:18px;padding:16px 14px;margin:12px 8px 0}
+ .qbody p{font-size:16.5px}.prompt{font-size:17px}.opt{font-size:16px}
+ .scene{height:130px;border-radius:0}
+ .menu .row{grid-template-columns:1fr}
+ .node{width:120px}.node .ico{width:74px;height:74px}.node .lbl{font-size:13px}
+ .hud .sname{font-size:16px}
+ .opts.tf .opt{font-size:19px;padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.musbtn{position:relative}.musbtn.off{opacity:.45}.musbtn.off::after{content:'';position:absolute;left:9px;right:9px;top:50%;height:3px;background:currentColor;transform:rotate(-40deg);border-radius:2px}
+a.iconbtn{text-decoration:none}.muhint{margin-top:10px;font-weight:800;font-size:14px;color:var(--panel-muted);animation:bounce 1.6s infinite}
+
+body{background:#eef3ff}
+      #map{background-color:#f6f9ff;background-image:linear-gradient(#dfe7fb 1px,transparent 1px),linear-gradient(90deg,#dfe7fb 1px,transparent 1px);background-size:32px 32px}
+      .qcard,.bitem{border:1px solid #dfe7fb}
+</style>
+</head>
+<body>
+<section class="screen" id="title"></section>
+<section class="screen" id="map"></section>
+<section class="screen" id="play"></section>
+<section class="screen" id="result"></section>
+<section class="screen" id="book"></section>
+<noscript><p style="padding:20px;color:#fff">Please turn on JavaScript to play.</p></noscript>
+<script>window.GAME={"grade":10,"items":[{"id":"ICT10-Q1","s":"ICT","k":"mcq","src":"Q1","lv":"Developing","body":[["p","The list [5, 1, 4, 2] is sorted into ascending order with bubble sort. What is the list after the FIRST pass?"]],"opts":["[1, 4, 2, 5]","[1, 5, 4, 2]","[1, 2, 4, 5]","[5, 4, 2, 1]"],"ans":0,"exp":"Compare-and-swap pairs: (5,1) swap, (5,4) swap, (5,2) swap, giving [1, 4, 2, 5]; the largest value has moved to the end."},{"id":"ICT10-Q2","s":"ICT","k":"mcq","src":"Q2","lv":"Developing","body":[["p","A shop stores its stock in a dictionary. What is printed by this program?"],["code","stock = {\"pen\": 12, \"ruler\": 5}\nstock[\"ruler\"] = stock[\"ruler\"] + 3\nprint(stock[\"ruler\"])"]],"opts":["3","5","8","15"],"ans":2,"exp":"The value for the key \"ruler\" changes from 5 to 5 + 3 = 8."},{"id":"ICT10-Q3","s":"ICT","k":"mcq","src":"Q3","lv":"Developing","body":[["p","A cinema stores its seat map as a 2D list. What is printed by this program?"],["code","seats = [[\"A1\", \"A2\", \"A3\"],\n         [\"B1\", \"B2\", \"B3\"]]\nprint(seats[1][0])"]],"opts":["B1","A2","A1","B2"],"ans":0,"exp":"seats[1] is the second row [\"B1\", \"B2\", \"B3\"]; index [0] is its first item, B1."},{"id":"ICT10-Q4","s":"ICT","k":"mcq","src":"Q4","lv":"Foundational","body":[["p","In object-oriented programming, what is a class?"]],"opts":["A template that defines the attributes and methods that its objects will have","A single value stored in a variable","A loop that repeats a fixed number of times","A file that stores records separated by commas"],"ans":0,"exp":"Objects are created from a class, which defines their data (attributes) and behaviour (methods)."},{"id":"ICT10-Q5","s":"ICT","k":"mcq","src":"Q5","lv":"Foundational","body":[["p","Why do designers using GIMP usually put different parts of an image on separate layers?"]],"opts":["Layers are needed before an image can be printed","Layers reduce the number of pixels in the image","Layers turn a raster image into a vector image","Each part can be edited, moved or hidden without changing the other parts"],"ans":3,"exp":"Layers keep elements independent, which allows non-destructive editing."},{"id":"ICT10-Q6","s":"ICT","k":"mcq","src":"Q6","lv":"Developing","body":[["p","A logo must sit on a coloured app background without a white rectangle around it. What must the logo image file have?"]],"opts":["A higher frame rate","Transparent pixels stored in an alpha channel (for example a PNG with a transparent background)","All its layers merged into one white layer","The highest JPEG quality setting"],"ans":1,"exp":"The alpha channel stores the transparency of each pixel; JPEG has no transparency."},{"id":"ICT10-Q7","s":"ICT","k":"mcq","src":"Q7","lv":"Developing","body":[["p","An image uses a colour depth of 8 bits per pixel. How many different colours can each pixel have?"]],"opts":["8","16","256","65,536"],"ans":2,"exp":"2^8 = 256 combinations."},{"id":"ICT10-Q8","s":"ICT","k":"mcq","src":"Q8","lv":"Proficient","body":[["p","A 400 × 400-pixel raster image is enlarged to 1600 × 1600 pixels in a raster editor. What usually happens?"]],"opts":["The image becomes sharper because it has more pixels","The editor has to invent new pixels, so the image looks blurred or blocky","Nothing changes, because raster images can be resized without any loss","The image turns into a vector image"],"ans":1,"exp":"Upscaling interpolates new pixels from existing ones; no real detail is added."},{"id":"ICT10-Q9","s":"ICT","k":"mcq","src":"Q9","lv":"Foundational","body":[["p","A video clip lasts 10 seconds and is recorded at 25 frames per second. How many frames does it contain?"]],"opts":["25","35","250","2,500"],"ans":2,"exp":"10 s × 25 frames/s = 250 frames."},{"id":"ICT10-Q10","s":"ICT","k":"mcq","src":"Q10","lv":"Foundational","body":[["p","Which of these is a common video file format?"]],"opts":["HTML","MP4","PNG","CSV"],"ans":1,"exp":"MP4 is a video container format; PNG is an image, CSV is data, HTML is a web page."},{"id":"ICT10-Q11","s":"ICT","k":"mcq","src":"Q11","lv":"Developing","body":[["p","In Figma, the colour of a main button component is changed. What happens to the instances of this button on the app screens?"]],"opts":["They turn into images that can no longer be edited","They keep the old colour until each one is redrawn by hand","They are deleted","They update automatically to the new colour (unless that property was overridden)"],"ans":3,"exp":"Instances inherit changes from the main component."},{"id":"ICT10-Q12","s":"ICT","k":"mcq","src":"Q12","lv":"Proficient","body":[["p","An icon must stay perfectly sharp on every screen size of a web page. Which export format is the most suitable?"],["p","2. True/False (4.0 points)"],["p","Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each question has 4 statements; each correct choice: 0.25 points."]],"opts":["PNG exported at 1× size only","JPG","GIF","SVG"],"ans":3,"exp":"SVG is a vector format that scales without loss; the others are raster formats."},{"id":"ICT10-Q13a","s":"ICT","k":"tf","src":"Q13 a)","lv":"Foundational","body":[["p","A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."]],"prompt":"A CSV file stores each record on its own line, with the fields separated by commas.","opts":["True","False"],"ans":0,"exp":"Comma-separated values.","grp":"ICT10-Q13"},{"id":"ICT10-Q13b","s":"ICT","k":"tf","src":"Q13 b)","lv":"Developing","body":[["p","A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."]],"prompt":"Opening the file in \"w\" mode to add today's orders keeps yesterday's orders in the file.","opts":["True","False"],"ans":1,"exp":"\"w\" overwrites the file; \"a\" (append) adds to the end.","grp":"ICT10-Q13"},{"id":"ICT10-Q13c","s":"ICT","k":"tf","src":"Q13 c)","lv":"Developing","body":[["p","A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."]],"prompt":"Insertion sort builds a sorted part of the list one item at a time, inserting each new item into its correct place.","opts":["True","False"],"ans":0,"exp":"Description of insertion sort.","grp":"ICT10-Q13"},{"id":"ICT10-Q13d","s":"ICT","k":"tf","src":"Q13 d)","lv":"Proficient","body":[["p","A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."]],"prompt":"For a list that is already sorted, an improved bubble sort that stops when a pass makes no swaps needs only one pass.","opts":["True","False"],"ans":0,"exp":"The first pass makes no swaps, so the algorithm stops.","grp":"ICT10-Q13"},{"id":"ICT10-Q14a","s":"ICT","k":"tf","src":"Q14 a)","lv":"Foundational","body":[["p","A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."]],"prompt":"In RGB colour, each pixel's colour is made by mixing red, green and blue light.","opts":["True","False"],"ans":0,"exp":"RGB additive colour.","grp":"ICT10-Q14"},{"id":"ICT10-Q14b","s":"ICT","k":"tf","src":"Q14 b)","lv":"Developing","body":[["p","A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."]],"prompt":"A 24-bit image can show more different colours than an 8-bit image.","opts":["True","False"],"ans":0,"exp":"2^24 > 2^8.","grp":"ICT10-Q14"},{"id":"ICT10-Q14c","s":"ICT","k":"tf","src":"Q14 c)","lv":"Proficient","body":[["p","A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."]],"prompt":"Saving a photo again and again as a JPEG can slowly reduce its quality, because JPEG uses lossy compression.","opts":["True","False"],"ans":0,"exp":"Each lossy save discards some detail.","grp":"ICT10-Q14"},{"id":"ICT10-Q14d","s":"ICT","k":"tf","src":"Q14 d)","lv":"Proficient","body":[["p","A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."]],"prompt":"Converting a raster photo into a vector image in Inkscape always keeps every detail of the photo exactly.","opts":["True","False"],"ans":1,"exp":"Tracing a bitmap simplifies it into shapes; detail is lost.","grp":"ICT10-Q14"},{"id":"ICT10-Q15a","s":"ICT","k":"tf","src":"Q15 a)","lv":"Developing","body":[["p","A group builds a web page for a school event. It will be viewed on phones as well as laptops."]],"prompt":"Using relative sizes, such as percentages, helps the layout adapt to different screen widths.","opts":["True","False"],"ans":0,"exp":"Responsive design.","grp":"ICT10-Q15"},{"id":"ICT10-Q15b","s":"ICT","k":"tf","src":"Q15 b)","lv":"Foundational","body":[["p","A group builds a web page for a school event. It will be viewed on phones as well as laptops."]],"prompt":"Very large uncompressed images make a web page load more slowly on mobile data.","opts":["True","False"],"ans":0,"exp":"More data to download.","grp":"ICT10-Q15"},{"id":"ICT10-Q15c","s":"ICT","k":"tf","src":"Q15 c)","lv":"Proficient","body":[["p","A group builds a web page for a school event. It will be viewed on phones as well as laptops."]],"prompt":"Showing error messages only in red text is enough for all users, including users with colour blindness.","opts":["True","False"],"ans":1,"exp":"Colour alone is not accessible; add text or icons.","grp":"ICT10-Q15"},{"id":"ICT10-Q15d","s":"ICT","k":"tf","src":"Q15 d)","lv":"Developing","body":[["p","A group builds a web page for a school event. It will be viewed on phones as well as laptops."]],"prompt":"A page that looks correct in one browser on one laptop has been fully tested for all users.","opts":["True","False"],"ans":1,"exp":"Testing must cover other browsers, devices and screen sizes.","grp":"ICT10-Q15"},{"id":"ICT10-Q16a","s":"ICT","k":"tf","src":"Q16 a)","lv":"Foundational","body":[["p","Three students build a clickable prototype of a school app in Figma."],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"A frame in Figma can represent one screen of a mobile app.","opts":["True","False"],"ans":0,"exp":"Frames are the screens/artboards.","grp":"ICT10-Q16"},{"id":"ICT10-Q16b","s":"ICT","k":"tf","src":"Q16 b)","lv":"Developing","body":[["p","Three students build a clickable prototype of a school app in Figma."],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"Prototype connections between frames let testers click through the app without any code.","opts":["True","False"],"ans":0,"exp":"Prototyping mode links frames with interactions.","grp":"ICT10-Q16"},{"id":"ICT10-Q16c","s":"ICT","k":"tf","src":"Q16 c)","lv":"Developing","body":[["p","Three students build a clickable prototype of a school app in Figma."],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"A shared library of styles and components helps the three students keep colours and buttons the same on every screen.","opts":["True","False"],"ans":0,"exp":"Shared styles/components keep a design consistent.","grp":"ICT10-Q16"},{"id":"ICT10-Q16d","s":"ICT","k":"tf","src":"Q16 d)","lv":"Proficient","body":[["p","Three students build a clickable prototype of a school app in Figma."],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"Exporting a frame as a PNG image keeps its prototype interactions working when the PNG is opened.","opts":["True","False"],"ans":1,"exp":"A PNG is a flat image; interactions exist only in the prototype.","grp":"ICT10-Q16"},{"id":"ICT10-W17a-0","s":"ICT","k":"boss","src":"Q17a","lv":"Written","body":[["p","A photo for the school app is 1200 × 800 pixels and uses 24-bit colour."]],"prompt":"What is the UNCOMPRESSED file size of the photo?","opts":["2,880 bytes = 0.00288 MB","2,880,000 bytes = 2.88 MB","23,040,000 bytes = 23.04 MB","960,000 bytes = 0.96 MB"],"ans":1,"exp":"1200 × 800 = 960,000 pixels; 24 bits = 3 bytes per pixel (0.25); 960,000 × 3 = 2,880,000 bytes = 2.88 MB (0.25).","code":false},{"id":"ICT10-W17b-1","s":"ICT","k":"boss","src":"Q17b","lv":"Written","body":[["p","A photo for the school app is 1200 × 800 pixels and uses 24-bit colour."]],"prompt":"After JPEG compression the file is 0.48 MB. By what FACTOR has the size been reduced?","opts":["6 times smaller (6 : 1)","60 times smaller","2.4 times smaller","0.17 times smaller"],"ans":0,"exp":"2.88 ÷ 0.48 = 6 (0.25).","code":false},{"id":"ICT10-W17c-2","s":"ICT","k":"boss","src":"Q17c","lv":"Written","body":[["p","A photo for the school app is 1200 × 800 pixels and uses 24-bit colour."]],"prompt":"Why is LOSSY compression acceptable for the photo but less suitable for a logo with sharp text?","opts":["Lossy compression adds extra colours to logos.","Logos are always bigger files than photos.","Lossy compression only works on photos taken with phones.","Small losses are hard to see in a photo, but lossy compression creates visible blur and artefacts around sharp edges and text."],"ans":3,"exp":"Small losses are hard to notice in photos; around sharp edges and text they show as blur/artefacts (0.25).","code":false},{"id":"ICT10-W18a-3","s":"ICT","k":"boss","src":"Q18a","lv":"Written","body":[["p","A group records a 30-second promotional video for its app at 1920 × 1080 pixels and 30 frames per second."]],"prompt":"How many FRAMES does the 30-second video contain?","opts":["60","1,800","900","1,080"],"ans":2,"exp":"30 seconds × 30 frames per second = 900 frames (0.25).","code":false},{"id":"ICT10-W18b-4","s":"ICT","k":"boss","src":"Q18b","lv":"Written","body":[["p","A group records a 30-second promotional video for its app at 1920 × 1080 pixels and 30 frames per second."]],"prompt":"One uncompressed frame is 6,220,800 bytes. Estimate the uncompressed size of the whole video.","opts":["About 56 GB","About 5.6 GB","About 6.2 MB","About 0.19 GB"],"ans":1,"exp":"900 × 6,220,800 = 5,598,720,000 bytes ≈ 5.6 GB (0.25).","code":false},{"id":"ICT10-W18c-5","s":"ICT","k":"boss","src":"Q18c","lv":"Written","body":[["p","A group records a 30-second promotional video for its app at 1920 × 1080 pixels and 30 frames per second."]],"prompt":"Which TWO export settings could bring the video under the 200 MB limit?","opts":["Export as a compressed MP4 (H.264) and lower the resolution to 720p.","Raise the frame rate to 60 fps and export uncompressed.","Make the clip longer and raise the bit rate.","Rename the file and change its title."],"ans":0,"exp":"Valid settings (0.25 each): compressed format/codec such as MP4 (H.264), lower bit rate, lower resolution (720p), lower frame rate, shorter clip.","code":false},{"id":"ICT10-W19a-6","s":"ICT","k":"boss","src":"Q19a","lv":"Written","body":[["p","The sign-up page of the club website needs a link that looks like a button."]],"prompt":"Which line of HTML makes a link with the text \"Sign up\" that opens signup.html and has the class name btn?","opts":["<button href=\"signup.html\">btn<\/button>","<a class=\"signup.html\" href=\"btn\">Sign up<\/a>","<a src=\"signup.html\" class=\"btn\">Sign up<\/a>","<a href=\"signup.html\" class=\"btn\">Sign up<\/a>"],"ans":3,"exp":"<a href=\"signup.html\">…<\/a> with the text Sign up (0.25) + class=\"btn\" inside the opening tag (0.25).","code":true},{"id":"ICT10-W19b-7","s":"ICT","k":"boss","src":"Q19b","lv":"Written","body":[["p","The sign-up page of the club website needs a link that looks like a button."]],"prompt":"Which CSS rule gives the class btn a blue background and white text?","opts":["btn { background: blue; text: white; }","#btn { background-color: blue; color: white; }",".btn { background-color: blue; color: white; }",".btn { color: blue; background-color: white; }"],"ans":2,"exp":"Class selector .btn with braces (0.25) + background-color: blue; color: white; (0.25). \"#\" selects an id; \"color\" sets the TEXT colour.","code":true},{"id":"TECH10-Q1","s":"TECH","k":"mcq","src":"Q1","lv":"Proficient","body":[["p","Developers are told to \"adapt rather than memorise\". Which is the best example of this?"]],"opts":["Choosing insertion sort for a small, almost-sorted list of orders after comparing it with other options","Always using the first algorithm learned, whatever the problem","Choosing the longest algorithm because it looks advanced","Copying a whole program from the Internet without changes"],"ans":0,"exp":"Adapting means selecting and justifying a technique for the needs of the problem."},{"id":"TECH10-Q2","s":"TECH","k":"mcq","src":"Q2","lv":"Foundational","body":[["p","Which of the following belongs in a design brief for a Library Circulation System?"]],"opts":["The need of the library, who will use the system, and the main limits such as time and budget","The marks the team expects","The test results","The final Python code"],"ans":0,"exp":"A design brief summarises the need, the users and the constraints."},{"id":"TECH10-Q3","s":"TECH","k":"mcq","src":"Q3","lv":"Developing","body":[["p","Which design choice makes a program easier for other developers to extend later?"]],"opts":["Variable names such as a1, a2, a3 for everything","All the code in one very long block","Clear, well-named functions or classes with comments","No documentation at all"],"ans":2,"exp":"Modular, documented code is adaptable."},{"id":"TECH10-Q4","s":"TECH","k":"mcq","src":"Q4","lv":"Developing","body":[["p","Why should an Esports Tournament Manager save completed matches to a CSV file instead of keeping them only in a list in memory?"]],"opts":["CSV files make the program run without Python","Lists cannot store text","A CSV file automatically sorts the data","The data is kept after the program closes and can be opened in other software, such as a spreadsheet"],"ans":3,"exp":"Files give persistent storage that other tools can read."},{"id":"TECH10-Q5","s":"TECH","k":"mcq","src":"Q5","lv":"Foundational","body":[["p","UX (user experience) design is mainly about ..."]],"opts":["the size of the app file only","how easy, useful and satisfying a product is to use","the price of the phone the app runs on","the speed of the Internet connection"],"ans":1,"exp":"UX covers the whole experience of using a product."},{"id":"TECH10-Q6","s":"TECH","k":"mcq","src":"Q6","lv":"Developing","body":[["p","Which research best identifies the real problem with club sign-up at Tesla?"]],"opts":["Asking only the designers in the group","Interviewing and surveying students and teachers who use the current sign-up process","Guessing what students want","Copying a sign-up app from another school"],"ans":1,"exp":"Primary research with real users reveals their needs."},{"id":"TECH10-Q7","s":"TECH","k":"mcq","src":"Q7","lv":"Developing","body":[["p","Why is a low-fidelity wireframe useful at the start of an app design?"]],"opts":["It is the final version of the app","It contains all the final colours and photos","It can be published in the app store","It is quick and cheap to change, so many layout ideas can be tried before detailed design"],"ans":3,"exp":"Low-fidelity prototypes support fast iteration."},{"id":"TECH10-Q8","s":"TECH","k":"mcq","src":"Q8","lv":"Foundational","body":[["p","Which choice creates a clear visual hierarchy on an app screen?"]],"opts":["A different font for every line","Different sizes and weights for the title, subheadings and body text","The same size and weight for all text","All text in capital letters"],"ans":1,"exp":"Hierarchy is created by contrast in size and weight."},{"id":"TECH10-Q9","s":"TECH","k":"mcq","src":"Q9","lv":"Proficient","body":[["p","Which use of colour is the most suitable for a school bus tracker app?"]],"opts":["A small, consistent colour palette with one strong accent colour for the main actions","As many colours as possible on each button","A different background colour on every screen","Red for all text so that it stands out"],"ans":0,"exp":"Consistent colour with a clear accent guides users."},{"id":"TECH10-Q10","s":"TECH","k":"mcq","src":"Q10","lv":"Foundational","body":[["p","Before filming a promotional video for the app, the group makes a storyboard. The storyboard mainly helps the group to ..."]],"opts":["choose the frame rate of the camera","upload the video to the website","plan the shots, their order and timing before filming","compress the video file"],"ans":2,"exp":"Storyboards are planning drawings for media products."},{"id":"TECH10-Q11","s":"TECH","k":"mcq","src":"Q11","lv":"Developing","body":[["p","The Student Council compares two app concepts. Which of these is an ECONOMIC criterion?"]],"opts":["How quickly the app responds","How much energy the servers use","How the app affects students' friendships","The cost of developing and maintaining the app"],"ans":3,"exp":"Economic criteria concern costs; the others are technical, social and environmental criteria."},{"id":"TECH10-Q12","s":"TECH","k":"mcq","src":"Q12","lv":"Proficient","body":[["p","During testing, 4 out of 5 users could not find the \"Book room\" button. What is the best conclusion?"],["p","PART II. TRUE/FALSE (4 questions, 4.0 points)"],["p","Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each correct choice: 0.25 points."]],"opts":["The app is finished","The users were not clever enough","The button's position or label needs to be redesigned and then tested again","The test should be repeated until users find it"],"ans":2,"exp":"Usability problems found by most users point to a design issue."},{"id":"TECH10-Q13a","s":"TECH","k":"tf","src":"Q13 a)","lv":"Developing","body":[["p","Minh writes a design specification for a Canteen Pre-Order and Queue System."]],"prompt":"\"Sort the orders by the time they were placed\" is a requirement that the system must carry out.","opts":["True","False"],"ans":0,"exp":"It states a function of the system.","grp":"TECH10-Q13"},{"id":"TECH10-Q13b","s":"TECH","k":"tf","src":"Q13 b)","lv":"Foundational","body":[["p","Minh writes a design specification for a Canteen Pre-Order and Queue System."]],"prompt":"\"The system should be good\" is a measurable success criterion.","opts":["True","False"],"ans":1,"exp":"It cannot be tested.","grp":"TECH10-Q13"},{"id":"TECH10-Q13c","s":"TECH","k":"tf","src":"Q13 c)","lv":"Developing","body":[["p","Minh writes a design specification for a Canteen Pre-Order and Queue System."]],"prompt":"Analysing an existing program, such as Battle Boats, can show how data is stored and searched in a way that Minh could adapt.","opts":["True","False"],"ans":0,"exp":"Analysis of existing solutions informs design.","grp":"TECH10-Q13"},{"id":"TECH10-Q13d","s":"TECH","k":"tf","src":"Q13 d)","lv":"Proficient","body":[["p","Minh writes a design specification for a Canteen Pre-Order and Queue System."]],"prompt":"Choosing the most complicated algorithm is always the best design decision, whatever the amount of data and the client's needs.","opts":["True","False"],"ans":1,"exp":"The best choice fits the problem; complexity has costs.","grp":"TECH10-Q13"},{"id":"TECH10-Q14a","s":"TECH","k":"tf","src":"Q14 a)","lv":"Foundational","body":[["p","A group is designing a Library Book Booking app for Tesla students."]],"prompt":"Light grey text on a white background is harder to read, especially outdoors.","opts":["True","False"],"ans":0,"exp":"Low contrast reduces readability.","grp":"TECH10-Q14"},{"id":"TECH10-Q14b","s":"TECH","k":"tf","src":"Q14 b)","lv":"Foundational","body":[["p","A group is designing a Library Book Booking app for Tesla students."]],"prompt":"Using many different fonts on each screen makes the app look more professional.","opts":["True","False"],"ans":1,"exp":"Too many fonts look inconsistent.","grp":"TECH10-Q14"},{"id":"TECH10-Q14c","s":"TECH","k":"tf","src":"Q14 c)","lv":"Developing","body":[["p","A group is designing a Library Book Booking app for Tesla students."]],"prompt":"Placing related items close together helps users see that they belong together.","opts":["True","False"],"ans":0,"exp":"Principle of proximity.","grp":"TECH10-Q14"},{"id":"TECH10-Q14d","s":"TECH","k":"tf","src":"Q14 d)","lv":"Developing","body":[["p","A group is designing a Library Book Booking app for Tesla students."]],"prompt":"On a phone, buttons should be large enough to tap easily with a finger.","opts":["True","False"],"ans":0,"exp":"Touch-target size is a usability rule.","grp":"TECH10-Q14"},{"id":"TECH10-Q15a","s":"TECH","k":"tf","src":"Q15 a)","lv":"Foundational","body":[["p","The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."]],"prompt":"Evaluating a technology includes its cost, how well it works, and its effects on people and the environment.","opts":["True","False"],"ans":0,"exp":"Economic, technical, social and environmental criteria.","grp":"TECH10-Q15"},{"id":"TECH10-Q15b","s":"TECH","k":"tf","src":"Q15 b)","lv":"Foundational","body":[["p","The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."]],"prompt":"If the app works on the designer's own phone, it has been fully evaluated.","opts":["True","False"],"ans":1,"exp":"One device and one user is not a full evaluation.","grp":"TECH10-Q15"},{"id":"TECH10-Q15c","s":"TECH","k":"tf","src":"Q15 c)","lv":"Developing","body":[["p","The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."]],"prompt":"Showing students' live locations to the public is a privacy concern that should count against the concept.","opts":["True","False"],"ans":0,"exp":"A social/ethical criterion.","grp":"TECH10-Q15"},{"id":"TECH10-Q15d","s":"TECH","k":"tf","src":"Q15 d)","lv":"Proficient","body":[["p","The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."]],"prompt":"The cheapest concept should always be chosen, even if it does not solve the users' problem.","opts":["True","False"],"ans":1,"exp":"Cost is one criterion; the solution must meet the need.","grp":"TECH10-Q15"},{"id":"TECH10-Q16a","s":"TECH","k":"tf","src":"Q16 a)","lv":"Developing","body":[["p","Three students test their high-fidelity Lost and Found app prototype with five users."],["p","PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"]],"prompt":"Testing with real target users, such as students and parents, gives more useful feedback than testing only with the designers.","opts":["True","False"],"ans":0,"exp":"Designers know how their app works; real users reveal problems.","grp":"TECH10-Q16"},{"id":"TECH10-Q16b","s":"TECH","k":"tf","src":"Q16 b)","lv":"Developing","body":[["p","Three students test their high-fidelity Lost and Found app prototype with five users."],["p","PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"]],"prompt":"Asking users \"Do you like it?\" is the best way to find out whether they can complete a task.","opts":["True","False"],"ans":1,"exp":"Task-based testing with observation measures usability.","grp":"TECH10-Q16"},{"id":"TECH10-Q16c","s":"TECH","k":"tf","src":"Q16 c)","lv":"Proficient","body":[["p","Three students test their high-fidelity Lost and Found app prototype with five users."],["p","PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"]],"prompt":"Recording how long each user takes to complete a task gives data that can be compared after improvements are made.","opts":["True","False"],"ans":0,"exp":"Quantitative data allows before/after comparison.","grp":"TECH10-Q16"},{"id":"TECH10-Q16d","s":"TECH","k":"tf","src":"Q16 d)","lv":"Foundational","body":[["p","Three students test their high-fidelity Lost and Found app prototype with five users."],["p","PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"]],"prompt":"After one round of user testing, the design is finished and no more changes are needed.","opts":["True","False"],"ans":1,"exp":"Design is iterative.","grp":"TECH10-Q16"},{"id":"TECH10-W17a-0","s":"TECH","k":"boss","src":"Q17a","lv":"Written","body":[["p","Design a \"Lost and Found\" app for Tesla students. Students use it to report lost items and to search for found items."]],"prompt":"Your home-screen wireframe must label FOUR different elements. Which set suits a Lost and Found app best?","opts":["Background music, animated intro, advertisement banner, settings icon","Title, search bar, \"Report a lost item\" button, list of recently found items","Long welcome paragraph, school history, terms and conditions, postal address","A school map game, a chat room, a clock, a weather widget"],"ans":1,"exp":"Four elements drawn and labelled, with a clear and usable layout (0.25 each).","code":false},{"id":"TECH10-W17b-1","s":"TECH","k":"boss","src":"Q17b","lv":"Written","body":[["p","Design a \"Lost and Found\" app for Tesla students. Students use it to report lost items and to search for found items."]],"prompt":"Which design decision is best JUSTIFIED for Tesla students?","opts":["Large, high-contrast \"Report\" and \"Search\" buttons near the top, because students use phones quickly between classes and need the main tasks to be easy to find.","Very small buttons, so more items fit on one screen.","Six different fonts, so the screen looks exciting.","Red for every button, so everything looks important."],"ans":0,"exp":"Each decision justified with a design principle AND the audience (0.25 each).","code":false},{"id":"TECH10-W17c-2","s":"TECH","k":"boss","src":"Q17c","lv":"Written","body":[["p","Design a \"Lost and Found\" app for Tesla students. Students use it to report lost items and to search for found items."]],"prompt":"Which is a realistic USABILITY TEST task, with suitable data to collect?","opts":["Check that the app icon is square.","Ask users whether they like the name of the app.","Ask the developer to use the app once.","Ask users to \"report a lost water bottle\"; record time taken, success rate, errors and comments."],"ans":3,"exp":"A realistic task (0.25) + the data collected: time, success rate, errors, comments (0.25).","code":false},{"id":"TECH10-W18-3","s":"TECH","k":"boss","src":"Q18","lv":"Written","body":[["p","The Student Council has money for ONE app. Compare the two concepts in the table below."],["table",[["","Concept A: Club Sign-up app","Concept B: School Bus Tracker app"],["Cost to build","15,000,000 VND","60,000,000 VND (includes GPS devices)"],["Cost each year","2,000,000 VND","12,000,000 VND"],["Technical needs","Works on any phone; no extra devices","GPS device on every bus; needs mobile data"],["Users","About 600 students who join clubs","About 250 students and their parents"],["Other points","Ends paper forms and long queues","Live location of children must be kept private"]]]],"prompt":"Which ECONOMIC and TECHNICAL comparison is correct?","opts":["Both cost the same; both need GPS devices.","B is cheaper to build; A needs a GPS device on every phone.","A is cheaper to build and to run each year, and works on any phone; B needs a GPS device on every bus and mobile data.","A costs 60,000,000 VND to build; B works without any extra devices."],"ans":2,"exp":"Economic: A is cheaper to build and maintain (0.25). Technical: A needs no extra devices; B needs GPS on every bus (0.25).","code":false},{"id":"TECH10-W18-4","s":"TECH","k":"boss","src":"Q18","lv":"Written","body":[["p","The Student Council has money for ONE app. Compare the two concepts in the table below."],["table",[["","Concept A: Club Sign-up app","Concept B: School Bus Tracker app"],["Cost to build","15,000,000 VND","60,000,000 VND (includes GPS devices)"],["Cost each year","2,000,000 VND","12,000,000 VND"],["Technical needs","Works on any phone; no extra devices","GPS device on every bus; needs mobile data"],["Users","About 600 students who join clubs","About 250 students and their parents"],["Other points","Ends paper forms and long queues","Live location of children must be kept private"]]]],"prompt":"Which SOCIAL comparison is correct?","opts":["Only A raises privacy concerns, because it stores club names.","B helps parents and student safety but raises privacy concerns about children’s live location; A helps about 600 students join clubs and ends paper forms and queues.","B helps more students than A.","Neither concept has any social impact."],"ans":1,"exp":"Social comparison: safety and privacy for B; reaching many students and ending queues for A (0.25).","code":false},{"id":"TECH10-W18-5","s":"TECH","k":"boss","src":"Q18","lv":"Written","body":[["p","The Student Council has money for ONE app. Compare the two concepts in the table below."],["table",[["","Concept A: Club Sign-up app","Concept B: School Bus Tracker app"],["Cost to build","15,000,000 VND","60,000,000 VND (includes GPS devices)"],["Cost each year","2,000,000 VND","12,000,000 VND"],["Technical needs","Works on any phone; no extra devices","GPS device on every bus; needs mobile data"],["Users","About 600 students who join clubs","About 250 students and their parents"],["Other points","Ends paper forms and long queues","Live location of children must be kept private"]]]],"prompt":"Which RECOMMENDATION would earn the final mark?","opts":["Concept A, because it is cheaper to build and run, works on any phone without extra devices, and helps about 600 students.","Concept B, because it is more expensive, so it must be better.","Neither, because apps should not be compared.","Concept A, because its name is shorter."],"ans":0,"exp":"A recommendation justified by the economic, technical and social comparison (0.25). In the exam either concept can earn the mark if the comparison supports it; the other options here give no real reason.","code":false}],"stages":[{"s":"ICT","k":"mcq","items":["ICT10-Q1","ICT10-Q2","ICT10-Q3","ICT10-Q4","ICT10-Q5","ICT10-Q6","ICT10-Q7","ICT10-Q8","ICT10-Q9","ICT10-Q10","ICT10-Q11","ICT10-Q12"]},{"s":"TECH","k":"mcq","items":["TECH10-Q1","TECH10-Q2","TECH10-Q3","TECH10-Q4","TECH10-Q5","TECH10-Q6","TECH10-Q7","TECH10-Q8","TECH10-Q9","TECH10-Q10","TECH10-Q11","TECH10-Q12"]},{"s":"ICT","k":"tf","items":["ICT10-Q13a","ICT10-Q13b","ICT10-Q13c","ICT10-Q13d","ICT10-Q14a","ICT10-Q14b","ICT10-Q14c","ICT10-Q14d"]},{"s":"TECH","k":"tf","items":["TECH10-Q13a","TECH10-Q13b","TECH10-Q13c","TECH10-Q13d","TECH10-Q14a","TECH10-Q14b","TECH10-Q14c","TECH10-Q14d"]},{"s":"ICT","k":"tf","items":["ICT10-Q15a","ICT10-Q15b","ICT10-Q15c","ICT10-Q15d","ICT10-Q16a","ICT10-Q16b","ICT10-Q16c","ICT10-Q16d"]},{"s":"TECH","k":"tf","items":["TECH10-Q15a","TECH10-Q15b","TECH10-Q15c","TECH10-Q15d","TECH10-Q16a","TECH10-Q16b","TECH10-Q16c","TECH10-Q16d"]},{"s":"ICT","k":"boss","items":["ICT10-W17a-0","ICT10-W17b-1","ICT10-W17c-2","ICT10-W18a-3","ICT10-W18b-4","ICT10-W18c-5","ICT10-W19a-6","ICT10-W19b-7"]},{"s":"TECH","k":"boss","items":["TECH10-W17a-0","TECH10-W17b-1","TECH10-W17c-2","TECH10-W18-3","TECH10-W18-4","TECH10-W18-5"]}]};</script>
+<script>window.THEME = (function () {
+var PAL = ['#2d6cdf', '#ff5a5f', '#00b894', '#fdcb6e', '#6c5ce7', '#00cec9', '#e17055', '#0984e3'];
+function bulb(mood) {
+  var sad = mood === 'sad';
+  return '<g>' + (sad ? '' : '<g stroke="#ffcf33" stroke-width="5" stroke-linecap="round"><path d="M0 -62 v-12"/><path d="M-40 -46 l-8 -8"/><path d="M40 -46 l8 -8"/><path d="M-52 -10 h-12"/><path d="M52 -10 h12"/><\/g>') +
+    '<path d="M-40 -12 Q-40 -54 0 -54 Q40 -54 40 -12 Q40 10 22 26 L20 38 H-20 L-22 26 Q-40 10 -40 -12Z" fill="' + (sad ? '#d6dbe6' : '#ffe066') + '" stroke="#c99a00" stroke-width="4"/>' +
+    '<rect x="-20" y="38" width="40" height="8" rx="3" fill="#8395a7"/><rect x="-16" y="46" width="32" height="8" rx="3" fill="#576574"/>' +
+    (sad ? '<path d="M-18 -18 l10 4 M18 -18 l-10 4" stroke="#2d3436" stroke-width="4" stroke-linecap="round"/><path d="M-12 8 q12 -8 24 0" stroke="#2d3436" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      : '<circle cx="-13" cy="-16" r="6" fill="#2d3436"/><circle cx="13" cy="-16" r="6" fill="#2d3436"/><circle cx="-11" cy="-18" r="2" fill="#fff"/><circle cx="15" cy="-18" r="2" fill="#fff"/><path d="M-14 2 q14 14 28 0" stroke="#2d3436" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-26" cy="-2" r="5" fill="#ff7675" opacity=".6"/><circle cx="26" cy="-2" r="5" fill="#ff7675" opacity=".6"/>') + '<\/g>';
+}
+function building(x, base, w, hgt, col, seed, cls) {
+  var s = '<g class="' + (cls || '') + '"><rect x="' + x + '" y="' + (base - hgt) + '" width="' + w + '" height="' + hgt + '" rx="3" fill="' + col + '"/>';
+  for (var yy = base - hgt + 8; yy < base - 10; yy += 14) for (var xx = x + 5; xx < x + w - 8; xx += 10) s += '<rect x="' + xx + '" y="' + yy + '" width="6" height="7" rx="1" fill="#fff" opacity="' + (((xx * 7 + yy * 3 + seed) % 5) > 1 ? .85 : .35) + '"/>';
+  return s + '<\/g>';
+}
+function appIcon(x, y, col, glyph, d) {
+  return '<g class="g10-float" style="animation-delay:' + d + 's"><g transform="translate(' + x + ' ' + y + ')"><rect x="-26" y="-26" width="52" height="52" rx="14" fill="' + col + '"/><text y="10" text-anchor="middle" font-size="28">' + glyph + '<\/text><\/g><\/g>';
+}
+var css = '' +
+  '.g10-float{animation:g10f 4s ease-in-out infinite}@keyframes g10f{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}' +
+  '.g10-rise{transform-box:fill-box;transform-origin:center bottom;animation:g10rise .7s cubic-bezier(.3,1.6,.5,1)}@keyframes g10rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}' +
+  '.g10-cone{transform-box:fill-box;transform-origin:center bottom;animation:g10cone .5s}@keyframes g10cone{0%{transform:translateY(-40px);opacity:0}60%{transform:translateY(4px);opacity:1}100%{transform:none}}' +
+  '#g10sun{transition:transform 1s}' +
+  '.g10-fw{opacity:0}.g10-ipo .g10-fw{animation:g10fw 1.2s ease-out infinite}@keyframes g10fw{0%{opacity:1;transform:scale(.1)}100%{opacity:0;transform:scale(1.4)}}' +
+  '.g10-banner{opacity:0;transition:opacity .4s .4s}.g10-ipo .g10-banner,.g10-pivot .g10-banner{opacity:1}' +
+  '.g10-shake{animation:g10sh .4s}@keyframes g10sh{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}';
+var T = {
+  id: 'g10', title: 'Startup Tycoon', tagline: 'Grow your tech startup from a garage idea to IPO. Every right answer builds your city!',
+  startLabel: 'Launch Startup', mapTitle: '📈 Growth Roadmap', mapHint: 'Climb the roadmap from Garage to IPO. The last two milestones are Boss pitches (written questions).',
+  currency: 'Valuation', currencyIcon: '💰', stageWord: 'Milestone', comboWord: 'DEAL STREAK', lives: 0, mapUp: true,
+  lifeline: { name: 'Mentor Tip', icon: '💡' },
+  stageNames: ['Garage Idea', 'First Prototype', 'Seed Round', 'Beta Launch', 'Series A', 'Global Expansion', 'Investor Pitch', 'IPO Day'],
+  bossIntro: 'BOSS PITCH! Built from the written questions. Choose the answer that would earn full marks.',
+  howto: 'Pick a milestone. Each correct answer builds a new office tower in your startup city.',
+  confetti: ['#ff5a5f', '#2d6cdf', '#00b894', '#fdcb6e', '#6c5ce7'],
+  sfx: { wave: 'sine' },
+  mapPath: { color: '#2d6cdf', width: 4, dash: '1 0' },
+  say: {
+    good: ['Deal closed!', 'Investors love it!', 'Growth hack!', 'Users +1,000!', 'Ship it!'],
+    bad: ['Bug in production…', 'Pivot needed — read why.', 'Investors are not convinced.', 'Back to the whiteboard!'],
+    clear: ['Milestone reached!', 'Funding secured!', 'To the moon!'],
+    fail: ['Time to pivot!', 'Runway ended — try again!']
+  },
+  hero: function () {
+    var bs = '', x = 0, k = 0;
+    while (x < 1200) { var w = 50 + (k * 37 % 50), hh = 90 + (k * 53 % 140); if (x > 480 && x < 700) { x = 700; continue; } bs += building(x, 420, w, hh, ['#3d4a8a', '#4b5aa8', '#33407a', '#5a68b8'][k % 4], k, ''); x += w + 6; k++; }
+    return '<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
+      '<linearGradient id="g10sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6a89cc"/><stop offset=".55" stop-color="#f8a5c2"/><stop offset="1" stop-color="#ffd8a8"/><\/linearGradient><\/defs>' +
+      '<rect width="1200" height="460" fill="url(#g10sky)"/><circle cx="600" cy="300" r="120" fill="#ffe08a" opacity=".85"/>' + bs +
+      '<g><rect x="520" y="120" width="160" height="300" rx="8" fill="#ff5a5f"/><rect x="540" y="100" width="120" height="30" rx="6" fill="#d63031"/>' +
+      '<circle cx="600" cy="180" r="38" fill="#fff"/><text x="600" y="196" text-anchor="middle" font-size="46" font-weight="900" fill="#ff5a5f" font-family="Sora,sans-serif">T<\/text>' +
+      (function () { var s = ''; for (var yy = 240; yy < 400; yy += 26) for (var xx = 540; xx < 670; xx += 26) s += '<rect x="' + xx + '" y="' + yy + '" width="16" height="16" rx="3" fill="#fff" opacity=".85"/>'; return s; })() + '<\/g>' +
+      '<rect y="420" width="1200" height="40" fill="#2d3436"/><path d="M0 440 H1200" stroke="#fdcb6e" stroke-width="4" stroke-dasharray="30 20"/>' +
+      '<path d="M120 300 L260 250 L360 270 L470 160 L520 175" stroke="#00b894" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 150 L540 170 L506 196Z" fill="#00b894"/>' +
+      appIcon(820, 120, '#2d6cdf', '📱', 0) + appIcon(930, 190, '#00b894', '📊', -1.3) + appIcon(1050, 110, '#6c5ce7', '🎨', -2.6) + appIcon(300, 110, '#fdcb6e', '💻', -2) +
+      '<g transform="translate(860 330) scale(1.1)"><g class="g10-float" style="animation-delay:-1s">' + bulb('happy') + '<\/g><\/g><\/svg>';
+  },
+  avatar: function (mood) { return '<svg viewBox="-70 -80 140 140" aria-hidden="true">' + bulb(mood) + '<\/svg>'; },
+  nodeIcon: function (st, i, s) {
+    var col = s ? '#00b894' : PAL[i % PAL.length], inner;
+    if (st.k === 'boss') inner = i % 2 ? '<path d="M-22 20 Q-22 -26 0 -34 Q22 -26 22 20Z" fill="#ffd34d" stroke="#a87a00" stroke-width="4"/><rect x="-30" y="18" width="60" height="10" rx="4" fill="#a87a00"/><circle cy="34" r="6" fill="#a87a00"/>'
+      : '<path d="M0 -40 Q18 -20 16 16 L-16 16 Q-18 -20 0 -40Z" fill="#fff"/><circle cy="-10" r="7" fill="' + col + '"/><path d="M-16 6 L-28 26 L-14 20Z M16 6 L28 26 L14 20Z" fill="#fff"/><path d="M-8 18 Q0 40 8 18Z" fill="#ffb703"/>';
+    else {
+      var hgt = 20 + i * 8; inner = '<rect x="-24" y="' + (30 - hgt) + '" width="48" height="' + hgt + '" rx="4" fill="#fff"/>';
+      for (var yy = 36 - hgt; yy < 24; yy += 10) inner += '<rect x="-16" y="' + yy + '" width="8" height="6" fill="' + col + '"/><rect x="-4" y="' + yy + '" width="8" height="6" fill="' + col + '"/><rect x="8" y="' + yy + '" width="8" height="6" fill="' + col + '"/>';
+    }
+    return '<svg viewBox="-60 -60 120 120"><circle r="50" fill="' + col + '" stroke="#fff" stroke-width="6"/>' + inner + (s ? '<circle cx="34" cy="-34" r="14" fill="#fff"/><path d="M27 -34 l5 5 9 -10" stroke="#00b894" stroke-width="4" fill="none" stroke-linecap="round"/>' : '') + '<\/svg>';
+  },
+  scene: (function () {
+    var root, n, W, slotW, users;
+    return {
+      init: function (el, ctx) {
+        root = el; n = ctx.n; W = ctx.W || 800; slotW = Math.min(44, (W - 230) / n); users = 0;
+        el.innerHTML = '<svg viewBox="0 0 ' + W + ' 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g10ss" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5c8ff"/><stop offset="1" stop-color="#ffe0c2"/><\/linearGradient><\/defs>' +
+          '<rect width="' + W + '" height="170" fill="url(#g10ss)"/><g id="g10sun" style="transform:translate(40px,40px)"><circle r="18" fill="#ffd34d"/><\/g>' +
+          '<g id="g10city"><\/g><rect y="150" width="' + W + '" height="20" fill="#2d3436"/><path d="M0 160 H' + W + '" stroke="#fdcb6e" stroke-width="2" stroke-dasharray="14 10"/>' +
+          '<rect x="' + (W - 196) + '" y="16" width="180" height="64" rx="12" fill="#fff" opacity=".92"/><text x="' + (W - 182) + '" y="38" font-size="12" font-weight="800" fill="#636e72">ACTIVE USERS<\/text>' +
+          '<text id="g10users" x="' + (W - 182) + '" y="68" font-size="26" font-weight="900" fill="#2d6cdf" font-family="Sora,sans-serif">0<\/text>' +
+          '<g class="g10-fw"><g transform="translate(' + (W * .3) + ' 50)"><circle r="30" fill="none" stroke="#ff5a5f" stroke-width="4" stroke-dasharray="4 8"/><\/g><\/g>' +
+          '<g class="g10-fw" style="animation-delay:.4s"><g transform="translate(' + (W * .55) + ' 40)"><circle r="26" fill="none" stroke="#00b894" stroke-width="4" stroke-dasharray="4 8"/><\/g><\/g>' +
+          '<text class="g10-banner" id="g10ban" x="' + (W / 2) + '" y="110" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" stroke="#2d3436" stroke-width="6" paint-order="stroke" font-family="Sora,sans-serif"><\/text><\/svg>';
+      },
+      answer: function (ok, i, ctx) {
+        var city = root.querySelector('#g10city'), x = 16 + i * slotW, w = slotW - 6;
+        var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        if (ok) { var hgt = 46 + ((i * 47 + 13) % 70); g.innerHTML = building(x, 150, w, hgt, PAL[i % PAL.length], i, 'g10-rise'); users += 1000 + ((i * 731) % 900); }
+        else { g.innerHTML = '<g class="g10-cone"><path d="M' + (x + w / 2) + ' 118 L' + (x + w / 2 + 10) + ' 150 L' + (x + w / 2 - 10) + ' 150Z" fill="#ff7f11"/><rect x="' + (x + w / 2 - 7) + '" y="134" width="14" height="4" fill="#fff"/><\/g>'; root.classList.remove('g10-shake'); void root.offsetWidth; root.classList.add('g10-shake'); }
+        city.append(g);
+        root.querySelector('#g10users').textContent = users.toLocaleString('en-US');
+        var f = (i + 1) / n; root.querySelector('#g10sun').style.transform = 'translate(' + (40 + f * (W - 280)) + 'px,' + (40 - Math.sin(f * Math.PI) * 22) + 'px)';
+      },
+      finish: function (ctx, s) {
+        var b = root.querySelector('#g10ban');
+        if (s >= 1) { b.textContent = s === 3 ? '🔔 IPO! UNICORN!' : 'FUNDED! 🚀'; root.classList.add('g10-ipo'); }
+        else { b.textContent = 'PIVOT TIME…'; root.classList.add('g10-pivot'); }
+      }
+    };
+  })(),
+  music: (function () {
+    var C = ['C4+E4+G4', 'B3+D4+G4', 'A3+C4+E4', 'A3+C4+F4'], R = [['C3', 'C4'], ['G2', 'G3'], ['A2', 'A3'], ['F2', 'F3']], comp = [], bass = [];
+    for (var b = 0; b < 8; b++) { var c = C[b % 4], r = R[b % 4]; comp.push(c + ' . . ' + c + ' . . ' + c + ' .'); bass.push(r[0] + ' . . ' + r[0] + ' . . ' + r[1] + ' .'); }
+    var mel = 'E5 - G5 - E5 D5 C5 - | D5 - - B4 - D5 G5 - | C5 - E5 - A5 - G5 E5 | F5 - - E5 - D5 C5 - | E5 - G5 - C6 - B5 G5 | A5 - G5 - D5 - - - | E5 - C5 - A4 - C5 E5 | D5 - - C5 - - . .';
+    return {
+      step: .28, vol: .5, dvol: .35,
+      tracks: [
+        { seq: mel, wave: 'sine', vol: .1, s: .75, d: .1, r: .15 },
+        { seq: mel, wave: 'triangle', vol: .025, s: .6, d: .1, r: .1 },
+        { seq: comp.join(' '), wave: 'triangle', vol: .045, s: .25, d: .25, r: .1, cut: 2400 },
+        { seq: bass.join(' '), wave: 'triangle', vol: .16, s: .5, d: .2 }
+      ],
+      drums: Array(9).join('k . h . s . h k ')
+    };
+  })(),
+  css: css
+};
+var st = document.createElement('style'); st.textContent = T.css; document.head.append(st);
+return T;
+})();
+</script>
+<script>(function () {
+'use strict';
+var G = window.GAME, T = window.THEME;
+var byId = {}; G.items.forEach(function (it) { byId[it.id] = it; });
+var SKEY = 'tesla-review-g' + G.grade + '-v1';
+var S = {};
+try { S = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { S = {}; }
+S.stars = S.stars || {}; S.best = S.best || {}; S.missed = S.missed || []; S.pts = S.pts || 0; S.done = S.done || 0;
+S.missed = S.missed.filter(function (id) { return byId[id]; });
+function persist() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { } }
+var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function $(s, r) { return (r || document).querySelector(s); }
+function h(tag, props) {
+  var e = document.createElement(tag);
+  if (props) for (var k in props) {
+    var v = props[k]; if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
+  return e;
+}
+function add(e, c) {
+  if (c == null || c === false) return;
+  if (Array.isArray(c)) { c.forEach(function (x) { add(e, x); }); return; }
+  e.append(c.nodeType ? c : document.createTextNode(String(c)));
+}
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function fmt(n) { return n.toLocaleString('en-US'); }
+var SUBJ = { ICT: 'ICT', TECH: 'Technology' };
+var KIND = { mcq: 'Multiple choice', tf: 'True / False', boss: 'Boss · Written' };
+
+/* ---------------- sound ---------------- */
+var SFX = {
+  ctx: null,
+  ensure: function () {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone: function (f, t0, d, type, vol) {
+    var c = this.ctx, o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+    o.type = type || (T.sfx && T.sfx.wave) || 'triangle';
+    o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.16, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.05);
+  },
+  play: function (name) {
+    if (S.muted) return; var c = this.ensure(); if (!c) return;
+    var self = this, w = T.sfx && T.sfx.wave;
+    var seq = {
+      good: [[660, 0, .12], [880, .09, .2]],
+      bad: [[220, 0, .2, 'sawtooth', .09], [150, .13, .3, 'sawtooth', .08]],
+      combo: [[523, 0, .14], [659, .07, .14], [784, .14, .14], [1047, .21, .25]],
+      clear: [[523, 0, .18], [659, .12, .18], [784, .24, .18], [659, .36, .14], [784, .46, .18], [1047, .58, .45]],
+      fail: [[392, 0, .25], [349, .16, .25], [311, .32, .25], [262, .5, .5]],
+      click: [[520, 0, .05, 'square', .05]],
+      hint: [[880, 0, .08], [1175, .06, .12]]
+    }[name] || [];
+    seq.forEach(function (s) { self.tone(s[0], s[1], s[2], s[3] || w, s[4]); });
+  }
+};
+function wake() {
+  if (S.muted && S.musicOff) return;
+  var c = SFX.ensure(); MUSIC.start();
+  function hide() { document.querySelectorAll('.muhint').forEach(function (x) { x.remove(); }); }
+  if (c && c.state === 'running') hide(); else if (c && c.resume) c.resume().then(hide, function () { });
+}
+['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { document.addEventListener(ev, wake, { passive: true }); });
+
+/* ---------------- background music (synthesised, no audio files) ---------------- */
+var NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function noteFreq(n) {
+  var m = /^([A-G])([#b]?)(-?\d)$/.exec(n); if (!m) return 0;
+  var midi = 12 * (+m[3] + 1) + NOTE[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+var MUSIC = {
+  playing: false, timer: null, bus: null, song: null, step: 0, next: 0, rate: 1, noise: null,
+  compile: function (spec) {
+    var events = [], L = 0;
+    spec.tracks.forEach(function (tr, ti) {
+      var toks = tr.seq.split(/\s+/).filter(function (t) { return t && t !== '|'; }), last = null;
+      toks.forEach(function (t, i) {
+        if (t === '-') { if (last) last.len++; return; }
+        if (t === '.') { last = null; return; }
+        last = { at: i, len: 1, tr: ti, f: t.split('+').map(noteFreq) }; events.push(last);
+      });
+      L = Math.max(L, toks.length);
+    });
+    var drums = [];
+    if (spec.drums) spec.drums.split(/\s+/).filter(function (t) { return t && t !== '|'; }).forEach(function (t, i) { if (t !== '.') drums.push({ at: i, k: t }); L = Math.max(L, i + 1); });
+    var by = []; for (var i = 0; i < L; i++) by.push([]);
+    events.forEach(function (e) { by[e.at].push(e); });
+    drums.forEach(function (d) { by[d.at].push(d); });
+    return { L: L, by: by, spec: spec };
+  },
+  build: function (c) {
+    if (this.bus) return;
+    this.bus = c.createGain(); this.bus.gain.value = 0.0001; this.bus.connect(c.destination);
+    var d = c.createDelay(1); d.delayTime.value = (T.music.echo || .33); var fb = c.createGain(); fb.gain.value = .35;
+    var wet = c.createGain(); wet.gain.value = .45; d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(this.bus);
+    this.echoIn = d;
+    var len = c.sampleRate * .5, buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    this.noise = buf;
+    this.song = this.compile(T.music);
+  },
+  voice: function (c, tr, f, t, dur) {
+    var g = c.createGain(), out = g, vol = tr.vol || .08, a = tr.a || .01, s = tr.s == null ? .7 : tr.s, dc = tr.d || .15, r = tr.r || .08;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + a);
+    g.gain.exponentialRampToValueAtTime(Math.max(vol * s, .0002), t + a + dc);
+    g.gain.setValueAtTime(Math.max(vol * s, .0002), t + Math.max(a + dc, dur));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(a + dc, dur) + r);
+    var dets = tr.det ? [-tr.det, tr.det] : [0];
+    dets.forEach(function (dt) {
+      var o = c.createOscillator(); o.type = tr.wave || 'triangle'; o.frequency.setValueAtTime(f, t); o.detune.value = dt;
+      o.connect(g); o.start(t); o.stop(t + Math.max(a + dc, dur) + r + .05);
+    });
+    if (tr.cut) { var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = tr.cut; g.connect(lp); out = lp; }
+    out.connect(this.bus);
+    if (tr.echo) out.connect(this.echoIn);
+  },
+  drum: function (c, k, t) {
+    var v = (T.music.dvol || .4), g = c.createGain(); g.connect(this.bus);
+    if (k === 'k') {
+      var o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .14);
+      g.gain.setValueAtTime(v * .9, t); g.gain.exponentialRampToValueAtTime(.0001, t + .28); o.connect(g); o.start(t); o.stop(t + .3); return;
+    }
+    var n = c.createBufferSource(); n.buffer = this.noise; var hp = c.createBiquadFilter(); hp.type = 'highpass';
+    hp.frequency.value = k === 's' ? 1200 : 7000; n.connect(hp); hp.connect(g);
+    var dec = k === 's' ? .14 : k === 'o' ? .22 : .045, lv = k === 's' ? v * .45 : v * .22;
+    g.gain.setValueAtTime(lv, t); g.gain.exponentialRampToValueAtTime(.0001, t + dec); n.start(t); n.stop(t + dec + .02);
+    if (k === 's') { var o2 = c.createOscillator(), g2 = c.createGain(); o2.type = 'triangle'; o2.frequency.value = 190; g2.gain.setValueAtTime(v * .3, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .08); o2.connect(g2); g2.connect(this.bus); o2.start(t); o2.stop(t + .1); }
+  },
+  tick: function () {
+    var c = SFX.ctx, self = this, sd = this.song.spec.step / this.rate;
+    while (this.next < c.currentTime + .15) {
+      this.song.by[this.step].forEach(function (e) {
+        if (e.k) self.drum(c, e.k, self.next);
+        else { var tr = self.song.spec.tracks[e.tr]; e.f.forEach(function (f) { if (f) self.voice(c, tr, f, self.next, e.len * sd * .95); }); }
+      });
+      this.next += sd; this.step = (this.step + 1) % this.song.L;
+    }
+  },
+  start: function () {
+    if (!T.music || S.musicOff || this.playing || document.hidden) return;
+    var c = SFX.ensure(); if (!c) return;
+    this.build(c); this.playing = true; this.step = 0; this.next = c.currentTime + .1;
+    this.bus.gain.cancelScheduledValues(c.currentTime); this.bus.gain.setValueAtTime(.0001, c.currentTime);
+    this.bus.gain.exponentialRampToValueAtTime(T.music.vol || .5, c.currentTime + 1.5);
+    var self = this; this.timer = setInterval(function () { self.tick(); }, 30); this.tick();
+  },
+  stop: function () {
+    if (!this.playing) return; var c = SFX.ctx; this.playing = false; clearInterval(this.timer);
+    this.bus.gain.cancelScheduledValues(c.currentTime); this.bus.gain.setValueAtTime(this.bus.gain.value, c.currentTime);
+    this.bus.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .3);
+  },
+  setRate: function (r) { this.rate = r; }
+};
+document.addEventListener('visibilitychange', function () { if (document.hidden) MUSIC.stop(); else MUSIC.start(); });
+
+/* ---------------- confetti ---------------- */
+var FX = {
+  cv: null, c: null, parts: [], run: false,
+  init: function () {
+    this.cv = h('canvas', { id: 'fx' }); document.body.append(this.cv); this.c = this.cv.getContext('2d');
+    var self = this; function rs() { self.cv.width = innerWidth * devicePixelRatio; self.cv.height = innerHeight * devicePixelRatio; }
+    rs(); addEventListener('resize', rs);
+  },
+  burst: function (x, y, n, colors) {
+    if (REDUCED) return; var d = devicePixelRatio; colors = colors || T.confetti;
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 7;
+      this.parts.push({ x: x * d, y: y * d, vx: Math.cos(a) * sp * d, vy: (Math.sin(a) * sp - 5) * d, r: (3 + Math.random() * 5) * d, col: colors[i % colors.length], life: 55 + Math.random() * 45, rot: Math.random() * 6, vr: (Math.random() - .5) * .3, sq: Math.random() < .55 });
+    }
+    if (!this.run) { this.run = true; var self = this; requestAnimationFrame(function () { self.step(); }); }
+  },
+  step: function () {
+    var c = this.c, d = devicePixelRatio, self = this; c.clearRect(0, 0, this.cv.width, this.cv.height);
+    this.parts = this.parts.filter(function (p) { return p.life > 0; });
+    this.parts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += .25 * d; p.vx *= .99; p.rot += p.vr; p.life--;
+      c.save(); c.globalAlpha = Math.min(1, p.life / 30); c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = p.col;
+      if (p.sq) c.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); else { c.beginPath(); c.arc(0, 0, p.r, 0, 7); c.fill(); }
+      c.restore();
+    });
+    if (this.parts.length) requestAnimationFrame(function () { self.step(); }); else this.run = false;
+  },
+  rain: function () { var self = this; for (var i = 0; i < 6; i++) setTimeout(function () { self.burst(Math.random() * innerWidth, innerHeight * .22, 45); }, i * 170); }
+};
+function floater(text, x, y, color) {
+  var f = h('div', { class: 'floater' }, text); f.style.left = (x - 30) + 'px'; f.style.top = (y - 20) + 'px';
+  if (color) f.style.color = color; document.body.append(f); setTimeout(function () { f.remove(); }, 1200);
+}
+function combo(text) {
+  if (REDUCED) return; var c = h('div', { class: 'combo' }, text); document.body.append(c); setTimeout(function () { c.remove(); }, 1150);
+}
+
+/* ---------------- screens ---------------- */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  window.scrollTo(0, 0);
+}
+function soundBtn() {
+  var b = h('button', { class: 'iconbtn sndbtn', 'aria-label': 'Sound effects on/off', title: 'Sound effects on/off' }, S.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A');
+  b.addEventListener('click', function () { S.muted = !S.muted; persist(); document.querySelectorAll('.sndbtn').forEach(function (x) { x.textContent = S.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A'; }); if (!S.muted) SFX.play('click'); });
+  var m = h('button', { class: 'iconbtn musbtn' + (S.musicOff ? ' off' : ''), 'aria-label': 'Music on/off', title: 'Music on/off' }, '\uD83C\uDFB5');
+  m.addEventListener('click', function (ev) {
+    ev.stopPropagation(); S.musicOff = !S.musicOff; persist();
+    document.querySelectorAll('.musbtn').forEach(function (x) { x.classList.toggle('off', !!S.musicOff); });
+    if (S.musicOff) MUSIC.stop(); else MUSIC.start();
+  });
+  return [m, b];
+}
+function stageName(i) { return T.stageNames[i] || (T.stageWord + ' ' + (i + 1)); }
+function stageSub(st) {
+  return SUBJ[st.s] + ' · ' + (st.k === 'boss' ? 'Boss: written questions' : KIND[st.k]) + ' · ' + st.items.length + ' Qs';
+}
+function totalStars() { var t = 0; for (var k in S.stars) t += S.stars[k]; return t; }
+function starStr(n) { var s = ''; for (var i = 0; i < 3; i++) s += i < n ? '★' : '☆'; return s; }
+
+/* ---------------- title ---------------- */
+function renderTitle() {
+  var sc = $('#title'); sc.innerHTML = '';
+  sc.append(
+    h('div', { class: 'hero', html: T.hero() }),
+    h('a', { class: 'backlink', href: '../index.html' }, '← All grades'),
+    h('div', { class: 'topright' }, soundBtn()),
+    h('div', { class: 'title-card' },
+      h('span', { class: 'grade' }, 'Grade ' + G.grade + ' · ICT + Technology'),
+      h('h1', null, T.title),
+      h('p', { class: 'tag' }, T.tagline),
+      h('div', { class: 'menu' },
+        h('button', { class: 'btn', onclick: function () { SFX.play('click'); openMap(); } }, '▶  ' + T.startLabel),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn alt', onclick: quickMix }, '⚡ Quick Mix (15)'),
+          h('button', { class: 'btn alt', onclick: mistakes, disabled: S.missed.length ? null : 'disabled' }, '🔁 Fix Mistakes (' + S.missed.length + ')')),
+        h('button', { class: 'btn alt', onclick: function () { renderBook(); show('book'); } }, '📖 Answer Book — all questions & answers')),
+      h('div', { class: 'stats' },
+        h('span', null, '⭐ ', h('b', null, totalStars() + '/' + G.stages.length * 3)),
+        h('span', null, T.currencyIcon + ' ', h('b', null, fmt(S.pts)), ' ' + T.currency),
+        h('span', null, '✅ ', h('b', null, fmt(S.done)), ' answered')),
+      S.musicOff || (SFX.ctx && SFX.ctx.state === 'running') ? null : h('div', { class: 'muhint' }, '🎵 Tap anywhere to start the music'),
+      h('details', { style: 'margin-top:14px;text-align:left;color:var(--panel-muted)' },
+        h('summary', { style: 'cursor:pointer;font-weight:800' }, 'How to play'),
+        h('ul', { style: 'line-height:1.6;margin:8px 0 0;padding-left:20px' },
+          h('li', null, T.howto),
+          h('li', null, 'Every question comes from your Semester 1 ICT and Technology papers. Written questions are turned into "Boss" multiple-choice questions.'),
+          h('li', null, 'After each answer you see the correct answer and WHY. Read it — that is how you learn!'),
+          h('li', null, 'Streaks give bonus ' + T.currency + '. Use ' + T.lifeline.icon + ' ' + T.lifeline.name + ' (2 per round) to remove two wrong answers.'),
+          h('li', null, 'Wrong answers go to "Fix Mistakes" so you can practise them again. Keys: 1–4 or A–D to answer, Enter for next.')))),
+    h('footer', { class: 'credit' }, 'Tesla Education · Semester 1 review · progress is saved on this device only'));
+}
+
+/* ---------------- map ---------------- */
+function renderMap() {
+  var sc = $('#map'); sc.innerHTML = '';
+  var n = G.stages.length, gap = 165, top = 110, H = top * 2 + (n - 1) * gap;
+  var xs = [50, 26, 72, 30, 70, 28, 66, 40, 60];
+  var pts = G.stages.map(function (_, i) {
+    var row = T.mapUp ? (n - 1 - i) : i;
+    return { x: xs[i % xs.length], y: top + row * gap };
+  });
+  var next = -1; for (var i = 0; i < n; i++) if (!S.stars[i]) { next = i; break; }
+  var board = h('div', { class: 'mapboard' }); board.style.height = H + 'px';
+  var d = 'M' + pts[0].x + ' ' + pts[0].y;
+  for (i = 1; i < n; i++) { var a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2; d += ' C' + a.x + ' ' + my + ' ' + b.x + ' ' + my + ' ' + b.x + ' ' + b.y; }
+  board.innerHTML = '<svg class="mapsvg" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="' + T.mapPath.color + '" stroke-width="' + T.mapPath.width + '" stroke-dasharray="' + T.mapPath.dash + '" stroke-linecap="round" vector-effect="non-scaling-stroke"/><\/svg>';
+  G.stages.forEach(function (st, i) {
+    var stars = S.stars[i] || 0;
+    var starsEl = h('div', { class: 'stars' });
+    for (var k = 0; k < 3; k++) starsEl.append(h('span', { class: k < stars ? '' : 'off' }, '★'));
+    var node = h('button', { class: 'node' + (i === next ? ' next' : ''), 'aria-label': stageName(i) + ', ' + stageSub(st) + ', ' + stars + ' stars', onclick: function () { stageModal(i); } },
+      h('div', { class: 'ico', html: T.nodeIcon(st, i, stars) }),
+      h('div', { class: 'lbl' }, (i + 1) + '. ' + stageName(i), h('small', null, stageSub(st))),
+      starsEl);
+    node.style.left = pts[i].x + '%'; node.style.top = pts[i].y + 'px';
+    board.append(node);
+  });
+  sc.append(
+    h('div', { class: 'maphead' },
+      h('button', { class: 'iconbtn', 'aria-label': 'Game menu', title: 'Game menu', onclick: function () { renderTitle(); show('title'); } }, '←'),
+      h('h2', null, T.mapTitle),
+      h('a', { class: 'iconbtn', href: '../index.html', 'aria-label': 'All grades', title: 'All grades' }, '🏠'),
+      h('span', { class: 'chip' }, '⭐ ' + totalStars() + '/' + n * 3), soundBtn()),
+    h('div', { class: 'legend' },
+      h('span', { class: 'chip ict' }, 'ICT'), h('span', { class: 'chip tech' }, 'Technology'),
+      h('span', { class: 'chip tf' }, 'True/False'), h('span', { class: 'chip boss' }, 'Boss = written questions')),
+    board,
+    h('footer', { class: 'credit' }, T.mapHint));
+}
+function openMap() {
+  renderMap(); show('map');
+  var nx = $('#map .node.next') || (T.mapUp ? $('#map .node') : null);
+  if (nx) setTimeout(function () { var r = nx.getBoundingClientRect(); window.scrollTo(0, Math.max(0, r.top + window.scrollY - innerHeight / 2)); }, 30);
+}
+function stageModal(i) {
+  SFX.play('click');
+  var st = G.stages[i], m = $('#modal'), box = $('.box', m); box.innerHTML = '';
+  box.append(
+    h('div', { style: 'width:110px;height:110px;margin:0 auto', html: T.nodeIcon(st, i, S.stars[i] || 0) }),
+    h('h3', null, stageName(i)),
+    h('div', null, h('span', { class: 'chip ' + (st.s === 'ICT' ? 'ict' : 'tech') }, SUBJ[st.s]), ' ',
+      h('span', { class: 'chip ' + (st.k === 'boss' ? 'boss' : st.k === 'tf' ? 'tf' : '') }, st.k === 'boss' ? 'Boss · written questions' : KIND[st.k])),
+    h('p', null, st.items.length + ' questions · best: ' + starStr(S.stars[i] || 0) + (S.best[i] ? ' · ' + fmt(S.best[i]) + ' ' + T.currency : '')),
+    h('p', { style: 'font-size:14px' }, st.k === 'boss' ? T.bossIntro : st.k === 'tf' ? 'Decide if each statement is TRUE or FALSE. Read the situation carefully!' : 'Choose the ONE correct answer.'),
+    h('div', { class: 'acts' },
+      h('button', { class: 'btn alt', onclick: closeModal }, 'Back'),
+      h('button', { class: 'btn', onclick: function () { closeModal(); startStage(i); } }, '▶ Play')));
+  m.classList.add('on');
+}
+function closeModal() { $('#modal').classList.remove('on'); }
+
+/* ---------------- runs ---------------- */
+var R = null;
+function orderItems(ids, kind) {
+  if (kind === 'tf') {
+    var groups = [], seen = {};
+    ids.forEach(function (id) { var g = byId[id].grp; if (!seen[g]) { seen[g] = []; groups.push(seen[g]); } seen[g].push(id); });
+    return [].concat.apply([], shuffle(groups));
+  }
+  if (kind === 'boss') return ids.slice();
+  return shuffle(ids);
+}
+function startStage(i) {
+  var st = G.stages[i];
+  startRun({ stage: i, title: stageName(i), ids: orderItems(st.items, st.k), kind: st.k });
+}
+function quickMix() {
+  SFX.play('click');
+  startRun({ stage: null, title: 'Quick Mix', ids: shuffle(G.items.map(function (x) { return x.id; })).slice(0, 15), kind: 'mix' });
+}
+function mistakes() {
+  if (!S.missed.length) return; SFX.play('click');
+  startRun({ stage: null, title: 'Fix My Mistakes', ids: shuffle(S.missed).slice(0, 20), kind: 'mistakes' });
+}
+function startRun(cfg) {
+  R = { cfg: cfg, q: cfg.ids.map(function (id) { return byId[id]; }), i: 0, score: 0, streak: 0, bestStreak: 0, correct: 0, wrong: [],
+    lives: T.lives || 0, ll: 2, locked: false, used: false };
+  MUSIC.setRate(cfg.kind === 'boss' ? 1.12 : 1);
+  show('play'); buildPlay(); R.W = sceneW(); T.scene.init($('#scene'), sctx()); renderQ();
+}
+function sceneW() { var s = $('#scene'); if (!s || !s.clientHeight) return 800; return Math.max(400, Math.min(1000, Math.round(170 * s.clientWidth / s.clientHeight))); }
+function sctx() { return { W: R.W, n: R.q.length, i: R.i, correct: R.correct, stage: R.cfg.stage, title: R.cfg.title, lives: R.lives, score: R.score, kind: R.cfg.kind }; }
+function buildPlay() {
+  var sc = $('#play'); sc.innerHTML = '';
+  sc.append(
+    h('div', { class: 'hud' },
+      h('button', { class: 'iconbtn', 'aria-label': 'Quit to map', title: 'Quit', onclick: function () { quitRun(false); } }, '✕'),
+      h('div', { class: 'sname' }, R.cfg.title),
+      h('span', { class: 'pill', id: 'hcount' }, ''),
+      T.lives ? h('span', { class: 'pill hearts', id: 'hlives' }, '') : null,
+      h('span', { class: 'pill streak', id: 'hstreak', title: 'Streak' }, ''),
+      h('span', { class: 'pill', id: 'hscore' }, ''),
+      soundBtn(),
+      h('div', { class: 'progress' }, h('i', { id: 'hprog' }))),
+    h('div', { class: 'scene', id: 'scene' }),
+    h('div', { class: 'qcard', id: 'qcard', 'aria-live': 'polite' }));
+  updHud();
+}
+function updHud() {
+  $('#hcount').textContent = 'Q ' + Math.min(R.i + 1, R.q.length) + '/' + R.q.length;
+  $('#hscore').textContent = T.currencyIcon + ' ' + fmt(R.score);
+  var s = $('#hstreak'); s.textContent = '🔥 ' + R.streak; s.classList.toggle('hot', R.streak >= 3);
+  if (T.lives) { var l = ''; for (var k = 0; k < T.lives; k++) l += k < R.lives ? T.livesIcon : '🖤'; $('#hlives').textContent = l; }
+  $('#hprog').style.width = (100 * R.i / R.q.length) + '%';
+}
+function renderBlocks(blocks) {
+  var d = h('div', { class: 'qbody' });
+  blocks.forEach(function (b) {
+    var t = b[0], c = b[1];
+    if (t === 'p') d.append(h('p', null, c));
+    else if (t === 'code') d.append(h('pre', null, h('code', null, c)));
+    else if (t === 'img') d.append(h('img', { src: c, alt: 'Diagram from the exam paper', loading: 'lazy' }));
+    else if (t === 'table') {
+      var tb = h('table'); c.forEach(function (r) { var tr = h('tr'); r.forEach(function (cell) { tr.append(h('td', { style: 'white-space:pre-line' }, cell)); }); tb.append(tr); });
+      d.append(tb);
+    }
+  });
+  return d;
+}
+function subjChip(it) { return h('span', { class: 'chip ' + (it.s === 'ICT' ? 'ict' : 'tech') }, SUBJ[it.s]); }
+function kindChip(it) { return h('span', { class: 'chip ' + (it.k === 'boss' ? 'boss' : it.k === 'tf' ? 'tf' : '') }, KIND[it.k]); }
+function promptEl(it) {
+  if (it.k === 'tf') return h('div', { class: 'prompt' }, h('span', { class: 'lbl' }, 'Statement ' + it.src.split(' ')[1] + ' — True or False?'), it.prompt);
+  if (it.k === 'boss') return h('div', { class: 'prompt' }, h('span', { class: 'lbl' }, '👑 Boss question · from written ' + it.src), it.prompt);
+  return null;
+}
+function optContent(it, text) { return it.code ? h('pre', null, text) : text; }
+function renderQ() {
+  var it = R.q[R.i], card = $('#qcard'); card.innerHTML = '';
+  R.locked = false; R.used = false;
+  R.order = it.k === 'tf' ? [0, 1] : shuffle(it.opts.map(function (_, i) { return i; }));
+  var opts = h('div', { class: 'opts' + (it.k === 'tf' ? ' tf' : '') });
+  R.order.forEach(function (oi, di) {
+    var label = it.k === 'tf' ? '' : 'ABCD'[di];
+    var b = h('button', { class: 'opt', 'data-oi': oi, onclick: function () { answer(oi, b); } },
+      h('span', { class: 'k' }, label), h('span', { class: 't' }, it.k === 'tf' ? (oi === 0 ? '✔ TRUE' : '✖ FALSE') : optContent(it, it.opts[oi])));
+    opts.append(b);
+  });
+  var tools = h('div', { class: 'tools' });
+  if (it.k !== 'tf') tools.append(h('button', { class: 'btn alt', id: 'll', style: 'padding:8px 14px;font-size:15px', disabled: R.ll > 0 ? null : 'disabled', onclick: lifeline }, T.lifeline.icon + ' ' + T.lifeline.name + ' ×' + R.ll));
+  tools.append(h('span', { class: 'hint' }, it.k === 'tf' ? 'Keys: T / F' : 'Keys: 1–4 or A–D'));
+  add(card, [
+    h('div', { class: 'qmeta' }, subjChip(it), kindChip(it), h('span', { class: 'qno' }, 'Exam ' + it.src)),
+    renderBlocks(it.body), promptEl(it), opts, tools,
+    h('div', { class: 'feedback', id: 'fb' })]);
+  updHud();
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'pop .3s ease';
+}
+function lifeline() {
+  if (R.locked || R.ll <= 0) return;
+  var it = R.q[R.i]; var wrong = shuffle(it.opts.map(function (_, i) { return i; }).filter(function (i) { return i !== it.ans; })).slice(0, 2);
+  document.querySelectorAll('#qcard .opt').forEach(function (b) { if (wrong.indexOf(+b.dataset.oi) >= 0) { b.classList.add('gone'); b.disabled = true; } });
+  R.ll--; R.used = true; SFX.play('hint');
+  var l = $('#ll'); l.disabled = true; l.textContent = T.lifeline.icon + ' ' + T.lifeline.name + ' ×' + R.ll;
+}
+function answer(oi, btn) {
+  if (R.locked) return; R.locked = true;
+  var it = R.q[R.i], ok = oi === it.ans;
+  S.done++;
+  var rect = btn.getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+  document.querySelectorAll('#qcard .opt').forEach(function (b) {
+    b.disabled = true; var o = +b.dataset.oi;
+    if (o === it.ans) b.classList.add('good'); else if (o === oi) b.classList.add('bad');
+  });
+  if ($('#ll')) $('#ll').disabled = true;
+  if (ok) {
+    R.correct++; R.streak++; R.bestStreak = Math.max(R.bestStreak, R.streak);
+    var pts = (R.used ? 50 : 100) + Math.min(R.streak - 1, 5) * 20; R.score += pts;
+    floater('+' + pts, cx, cy); FX.burst(cx, cy, 26);
+    if ([3, 5, 8, 12, 15, 20].indexOf(R.streak) >= 0) { combo(R.streak + ' ' + T.comboWord + '!'); SFX.play('combo'); } else SFX.play('good');
+    var mi = S.missed.indexOf(it.id); if (mi >= 0) S.missed.splice(mi, 1);
+  } else {
+    R.streak = 0; R.wrong.push(it.id); if (S.missed.indexOf(it.id) < 0) S.missed.push(it.id);
+    if (T.lives) R.lives = Math.max(0, R.lives - 1);
+    SFX.play('bad');
+  }
+  persist();
+  T.scene.answer(ok, R.i, sctx());
+  var correctText = it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : 'ABCD'[R.order.indexOf(it.ans)] + '. ' + it.opts[it.ans];
+  var last = R.i === R.q.length - 1;
+  var fb = $('#fb'); fb.className = 'feedback on ' + (ok ? 'good' : 'bad'); fb.innerHTML = '';
+  fb.append(
+    h('div', { class: 'av', html: T.avatar(ok ? 'happy' : 'sad') }),
+    h('div', { class: 'fb' },
+      h('h4', null, ok ? pick(T.say.good) : pick(T.say.bad)),
+      ok ? null : h('p', { class: 'ans' }, 'Correct answer: ', it.code && it.k !== 'tf' ? h('pre', { style: 'margin:6px 0' }, correctText) : correctText),
+      h('p', { class: 'why' }, h('b', null, 'Why?'), it.exp),
+      h('button', { class: 'btn next', id: 'nextbtn', onclick: next }, last ? '🏁 Finish' : 'Next ▶')));
+  updHud();
+  $('#hprog').style.width = (100 * (R.i + 1) / R.q.length) + '%';
+  setTimeout(function () { var n = $('#nextbtn'); if (n) { n.focus({ preventScroll: true }); fb.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'nearest' }); } }, 60);
+}
+function next() {
+  if (!R || !R.locked) return;
+  SFX.play('click');
+  if (T.lives && R.lives <= 0) { knockedOut(); return; }
+  if (R.i >= R.q.length - 1) { finishRun(); return; }
+  R.i++; renderQ(); window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+}
+function knockedOut() {
+  var m = $('#modal'), box = $('.box', m); box.innerHTML = '';
+  box.append(h('div', { style: 'width:110px;height:110px;margin:0 auto', html: T.avatar('sad') }),
+    h('h3', null, T.koTitle), h('p', null, T.koText),
+    h('div', { class: 'acts' },
+      h('button', { class: 'btn alt', onclick: function () { closeModal(); quitRun(true); } }, 'Quit'),
+      h('button', { class: 'btn', onclick: function () { closeModal(); R.lives = T.lives; R.score = Math.max(0, R.score - 300); updHud(); next(); } }, T.reviveLabel + ' (−300)')));
+  m.classList.add('on');
+}
+function quitRun(force) {
+  if (!force && R && R.i > 0 && !confirmQuit()) return;
+  R = null; openMap();
+}
+function confirmQuit() { return window.confirm('Leave this round? Your progress in this round will be lost.'); }
+function finishRun() {
+  var n = R.q.length, acc = R.correct / n;
+  var stars = acc >= .9 ? 3 : acc >= .7 ? 2 : acc >= .4 ? 1 : 0;
+  var st = R.cfg.stage, isNewBest = false;
+  if (st != null) {
+    if (stars > (S.stars[st] || 0)) S.stars[st] = stars;
+    if (R.score > (S.best[st] || 0)) { S.best[st] = R.score; isNewBest = true; }
+  }
+  S.pts += R.score; persist();
+  T.scene.finish(sctx(), stars);
+  SFX.play(stars >= 1 ? 'clear' : 'fail');
+  var run = R;
+  setTimeout(function () { renderResult(run, stars, isNewBest); show('result'); if (stars >= 2) FX.rain(); }, 1100);
+}
+function renderResult(run, stars, isNewBest) {
+  var sc = $('#result'); sc.innerHTML = '';
+  var bs = h('div', { class: 'bigstars', 'aria-label': stars + ' stars' }, h('span', null, '★'), h('span', null, '★'), h('span', null, '★'));
+  var missed = h('div', { class: 'missed' });
+  if (run.wrong.length) {
+    missed.append(h('h3', null, '📝 Review what you missed (' + run.wrong.length + ')'));
+    run.wrong.forEach(function (id) {
+      var it = byId[id];
+      missed.append(h('details', null,
+        h('summary', null, '[' + SUBJ[it.s] + ' ' + it.src + '] ' + shortQ(it)),
+        renderBlocks(it.body), promptEl(it),
+        h('div', { class: 'ca' }, '✔ ', it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : optContent(it, it.opts[it.ans])),
+        h('div', { style: 'color:var(--panel-muted);line-height:1.45' }, it.exp)));
+    });
+  }
+  var st = run.cfg.stage, hasNext = st != null && st < G.stages.length - 1;
+  sc.append(h('div', { class: 'wrap' }, h('div', { class: 'result' },
+    h('div', { style: 'width:120px;height:120px;margin:0 auto', html: T.avatar(stars >= 1 ? 'happy' : 'sad') }),
+    h('h2', null, stars >= 1 ? pick(T.say.clear) : pick(T.say.fail)),
+    h('div', null, run.cfg.title + (isNewBest ? ' · 🏆 New best!' : '')),
+    bs,
+    h('div', { class: 'rgrid' },
+      h('div', null, h('b', null, run.correct + '/' + run.q.length), h('small', null, 'correct')),
+      h('div', null, h('b', null, fmt(run.score)), h('small', null, T.currency)),
+      h('div', null, h('b', null, '🔥 ' + run.bestStreak), h('small', null, 'best streak'))),
+    stars < 3 ? h('p', { style: 'color:var(--panel-muted);margin:4px 0' }, stars === 0 ? 'Read the explanations below, then try again — you need 40% for 1 star.' : 'Get 90% or more for 3 stars!') : null,
+    missed,
+    h('div', { class: 'acts' },
+      h('button', { class: 'btn alt', onclick: function () { openMap(); } }, '🗺 Map'),
+      st != null ? h('button', { class: 'btn alt', onclick: function () { startStage(st); } }, '🔁 Retry') :
+        h('button', { class: 'btn alt', onclick: function () { run.cfg.kind === 'mistakes' ? mistakes() : quickMix(); } }, '🔁 Again'),
+      hasNext ? h('button', { class: 'btn', onclick: function () { startStage(st + 1); } }, 'Next: ' + stageName(st + 1) + ' ▶') :
+        h('button', { class: 'btn', onclick: function () { renderTitle(); show('title'); } }, '☰ Menu')))));
+  setTimeout(function () { var sp = bs.querySelectorAll('span'); for (var k = 0; k < stars; k++) (function (k) { setTimeout(function () { sp[k].classList.add('lit'); SFX.play('hint'); }, k * 330); })(k); }, 250);
+}
+function shortQ(it) {
+  var t = it.prompt || (it.body[0] && it.body[0][1]) || '';
+  return t.length > 110 ? t.slice(0, 107) + '…' : t;
+}
+
+/* ---------------- answer book ---------------- */
+var bookFilter = 'all', bookQuery = '';
+function renderBook() {
+  var sc = $('#book'); sc.innerHTML = '';
+  var list = h('div');
+  var input = h('input', { type: 'search', placeholder: 'Search a word, e.g. "binary", "CSS", "flowchart"…', value: bookQuery });
+  input.addEventListener('input', function () { bookQuery = input.value; fill(); });
+  var fbtns = h('div', { class: 'filters' });
+  [['all', 'All'], ['ICT', 'ICT'], ['TECH', 'Technology'], ['boss', 'Boss (written)'], ['missed', 'My mistakes']].forEach(function (f) {
+    fbtns.append(h('button', { class: 'fbtn' + (bookFilter === f[0] ? ' on' : ''), onclick: function () { bookFilter = f[0]; renderBook(); } }, f[1]));
+  });
+  function fill() {
+    list.innerHTML = ''; var q = bookQuery.trim().toLowerCase(), count = 0;
+    G.stages.forEach(function (st, si) {
+      var items = st.items.map(function (id) { return byId[id]; }).filter(function (it) {
+        if (bookFilter === 'ICT' || bookFilter === 'TECH') { if (it.s !== bookFilter) return false; }
+        if (bookFilter === 'boss' && it.k !== 'boss') return false;
+        if (bookFilter === 'missed' && S.missed.indexOf(it.id) < 0) return false;
+        if (q) { var txt = JSON.stringify([it.body, it.prompt, it.opts, it.exp]).toLowerCase(); if (txt.indexOf(q) < 0) return false; }
+        return true;
+      });
+      if (!items.length) return;
+      list.append(h('div', { class: 'bstage' }, (si + 1) + '. ' + stageName(si) + ' — ' + stageSub(st)));
+      var lastBody = null;
+      items.forEach(function (it) {
+        count++;
+        var bodyKey = JSON.stringify(it.body);
+        var showBody = !(it.k !== 'mcq' && bodyKey === lastBody); lastBody = bodyKey;
+        list.append(h('div', { class: 'bitem' },
+          h('div', { class: 'qmeta' }, subjChip(it), kindChip(it), h('span', { class: 'qno' }, 'Exam ' + it.src)),
+          showBody ? renderBlocks(it.body) : h('p', { style: 'color:var(--card-muted);margin:0 0 6px;font-size:14px' }, '(same situation as above)'),
+          promptEl(it),
+          it.k === 'tf' ? null : h('ol', { type: 'A', style: 'margin:8px 0 0;padding-left:26px;line-height:1.5' }, it.opts.map(function (o, oi) {
+            return h('li', { style: oi === it.ans ? 'font-weight:800;color:var(--good)' : 'color:var(--card-muted)' }, optContent(it, o));
+          })),
+          h('div', { class: 'bans' }, h('b', null, '✔ Answer: '), it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : optContent(it, it.opts[it.ans]),
+            h('p', { class: 'bexp' }, it.exp))));
+      });
+    });
+    if (!count) list.append(h('div', { class: 'empty' }, 'No questions match.'));
+  }
+  fill();
+  sc.append(
+    h('div', { class: 'maphead' },
+      h('button', { class: 'iconbtn', 'aria-label': 'Game menu', title: 'Game menu', onclick: function () { renderTitle(); show('title'); } }, '←'),
+      h('h2', null, '📖 Answer Book'), soundBtn()),
+    h('div', { class: 'book' },
+      h('p', { style: 'color:var(--page-ink,#fff);opacity:.85;margin:4px 0 12px' }, 'Every question with its correct answer and the reason. In the exam, Boss questions are written answers — learn the key points in the explanation.'),
+      h('div', { class: 'filters' }, input), fbtns, list));
+}
+
+/* ---------------- keys ---------------- */
+document.addEventListener('keydown', function (e) {
+  if ($('#modal').classList.contains('on')) { if (e.key === 'Escape') closeModal(); return; }
+  if (!$('#play').classList.contains('on') || !R) return;
+  if (e.target && e.target.tagName === 'INPUT') return;
+  var k = e.key.toLowerCase(), it = R.q[R.i];
+  if (!R.locked) {
+    var idx = -1;
+    if (it.k === 'tf') { if (k === 't' || k === '1') idx = 0; if (k === 'f' || k === '2') idx = 1; }
+    else { idx = '1234'.indexOf(k); if (idx < 0) idx = 'abcd'.indexOf(k); }
+    if (idx >= 0) { var b = document.querySelectorAll('#qcard .opt')[idx]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+  } else if ((k === 'enter' || k === ' ') && document.activeElement && document.activeElement.id !== 'nextbtn') { e.preventDefault(); next(); }
+});
+
+/* ---------------- boot ---------------- */
+document.title = T.title + ' · Grade ' + G.grade + ' Review';
+FX.init();
+var modal = h('div', { class: 'modal', id: 'modal', role: 'dialog', 'aria-modal': 'true', onclick: function (e) { if (e.target === modal) closeModal(); } }, h('div', { class: 'box' }));
+document.body.append(modal);
+renderTitle(); show('title');
+if (!S.musicOff) { MUSIC.start(); setTimeout(function () { if (SFX.ctx && SFX.ctx.state === 'running') document.querySelectorAll('.muhint').forEach(function (x) { x.remove(); }); }, 400); }
+window.__game = { MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) { var b = document.querySelector('#qcard .opt[data-oi="' + oi + '"]'); if (b) b.click(); }, next: next, R: function () { return R; } };
+})();
+</script>
+</body>
+</html>

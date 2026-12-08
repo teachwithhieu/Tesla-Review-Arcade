@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Defender · Grade 9 ICT + Technology Review</title>
+<meta name="description" content="Grade 9 Semester 1 review game for ICT and Technology (Tesla Education).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Share+Tech+Mono&display=swap">
+<style>
+:root{--font-display:'Share Tech Mono',monospace;
+      --bg:#05080f;--page-ink:#cfe3ff;--panel:#0d1526;--panel-ink:#e6f1ff;--panel-muted:#8aa4c8;
+      --accent:#19d27a;--accent-dark:#0b7a45;--accent-ink:#04120a;--title-ink:#19ff8c;
+      --card:#0f1a2e;--card-ink:#e6f1ff;--card-muted:#8aa4c8;--good:#19d27a;--bad:#ff4d6d;
+      --good-bg:rgba(25,210,122,.13);--bad-bg:rgba(255,77,109,.13);--opt-bg:#13223b;--opt-line:rgba(0,229,255,.25);
+      --key-bg:rgba(0,229,255,.15);--prompt-bg:rgba(0,229,255,.08);--tbl-line:rgba(255,255,255,.22);--tbl-head:rgba(255,255,255,.07);
+      --code-bg:#050a14;--chip:rgba(0,229,255,.14);--head-bg:rgba(5,8,15,.9);--head-ink:#cfe3ff;
+      --btn2:#1d2a44;--btn2-ink:#e6f1ff;--btn2-dark:#0a1222;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-body,'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+.screen{display:none;min-height:100vh;position:relative}
+.screen.on{display:block;animation:screenIn .35s ease}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.disp{font-family:var(--font-display);letter-spacing:.5px}
+.btn{border:0;border-radius:14px;padding:14px 22px;font-size:17px;font-weight:800;background:var(--accent);color:var(--accent-ink,#fff);box-shadow:0 5px 0 var(--accent-dark,rgba(0,0,0,.35));transition:transform .08s,box-shadow .08s,filter .15s;display:inline-flex;align-items:center;gap:10px;justify-content:center}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--accent-dark,rgba(0,0,0,.35))}
+.btn.alt{background:var(--btn2,#fff);color:var(--btn2-ink,#222);box-shadow:0 5px 0 var(--btn2-dark,rgba(0,0,0,.25))}
+.btn.ghost{background:transparent;color:inherit;box-shadow:none;border:2px solid currentColor;padding:10px 16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.iconbtn{border:0;background:var(--chip,rgba(255,255,255,.15));color:inherit;border-radius:12px;width:44px;height:44px;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800;background:var(--chip,rgba(255,255,255,.15))}
+.chip.ict{background:#2f80ed;color:#fff}.chip.tech{background:#f2994a;color:#fff}.chip.boss{background:#c0392b;color:#fff}.chip.tf{background:#6c5ce7;color:#fff}
+/* ---------- title ---------- */
+#title{display:none;flex-direction:column;overflow:hidden}
+#title.on{display:flex}
+.hero{position:relative;width:100%;height:min(56vh,460px);overflow:hidden}
+.hero svg{width:100%;height:100%;display:block}
+.title-card{position:relative;margin:-70px auto 30px;max-width:640px;width:calc(100% - 32px);background:var(--panel);color:var(--panel-ink);border-radius:26px;padding:26px 24px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:2}
+.title-card .grade{display:inline-block;font-weight:900;font-size:14px;letter-spacing:2px;text-transform:uppercase;background:var(--accent);color:var(--accent-ink,#fff);padding:5px 14px;border-radius:999px}
+.title-card h1{font-family:var(--font-display);font-size:clamp(34px,7vw,58px);line-height:1;margin:14px 0 6px;color:var(--title-ink,var(--accent))}
+.title-card p.tag{margin:0 0 18px;font-size:17px;color:var(--panel-muted)}
+.menu{display:grid;gap:12px}
+.menu .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats{display:flex;justify-content:center;gap:18px;margin-top:16px;font-weight:800;color:var(--panel-muted);flex-wrap:wrap}
+.stats b{color:var(--panel-ink)}
+.topright{position:absolute;top:14px;right:14px;z-index:5;display:flex;gap:8px}
+.backlink{position:absolute;top:14px;left:14px;z-index:5;color:#fff;text-decoration:none;font-weight:800;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:12px;font-size:14px}
+/* ---------- map ---------- */
+#map{background:var(--map-bg,var(--bg))}
+.maphead{display:flex;align-items:center;gap:12px;padding:14px 16px;position:sticky;top:0;z-index:4;background:var(--head-bg,rgba(0,0,0,.25));backdrop-filter:blur(6px);color:var(--head-ink,#fff)}
+.maphead h2{margin:0;font-family:var(--font-display);font-size:24px;flex:1}
+.mapboard{position:relative;max-width:760px;margin:0 auto}
+.mapboard>svg.mapsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--node-ink,#fff);width:150px;padding:0}
+.node .ico{width:92px;height:92px;transition:transform .2s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.node:hover .ico,.node:focus-visible .ico{transform:scale(1.08) rotate(-3deg)}
+.node .lbl{font-weight:900;font-size:15px;background:var(--node-lbl-bg,rgba(0,0,0,.5));padding:4px 10px;border-radius:10px;text-align:center;line-height:1.15}
+.node .lbl small{display:block;font-weight:700;font-size:11.5px;opacity:.85}
+.node .stars{font-size:18px;letter-spacing:1px;color:#ffd34d;text-shadow:0 2px 0 rgba(0,0,0,.4);min-height:22px}
+.node .stars .off{color:rgba(255,255,255,.35)}
+.node.next .ico{animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 16px 24px;color:var(--page-ink,#fff)}
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex;animation:screenIn .25s}
+.modal .box{background:var(--panel);color:var(--panel-ink);border-radius:22px;padding:24px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal h3{font-family:var(--font-display);font-size:28px;margin:6px 0 8px;color:var(--title-ink,var(--accent))}
+.modal p{color:var(--panel-muted);margin:6px 0 16px}
+.modal .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* ---------- play ---------- */
+#play{padding-bottom:40px}
+.hud{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--head-bg,rgba(0,0,0,.25));color:var(--head-ink,#fff);position:sticky;top:0;z-index:6;backdrop-filter:blur(6px);flex-wrap:wrap}
+.hud .sname{font-family:var(--font-display);font-size:19px;flex:1;min-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .pill{display:inline-flex;align-items:center;gap:6px;font-weight:900;background:rgba(0,0,0,.25);padding:6px 10px;border-radius:999px;font-size:15px}
+.hud .streak{transition:transform .2s}
+.hud .streak.hot{color:#ffb020;transform:scale(1.15)}
+.hearts{letter-spacing:2px}
+.progress{height:8px;background:rgba(0,0,0,.25);border-radius:99px;overflow:hidden;width:100%}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s ease;border-radius:99px}
+.scene{position:relative;height:170px;overflow:hidden;border-radius:0 0 22px 22px;margin:0 auto;max-width:980px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.scene svg{width:100%;height:100%;display:block}
+.qcard{background:var(--card);color:var(--card-ink);border-radius:22px;padding:20px 20px 18px;margin:18px auto 0;max-width:860px;box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.qmeta .qno{margin-left:auto;font-weight:800;color:var(--card-muted);font-size:14px}
+.qbody p{font-size:18px;line-height:1.5;margin:0 0 10px}
+.qbody p:first-child{font-weight:700}
+.qbody img{max-width:100%;max-height:340px;display:block;margin:8px auto 12px;border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,.1)}
+.qbody pre,.opt pre{font-family:'JetBrains Mono','Fira Code',Consolas,Menlo,monospace;font-size:15px;line-height:1.45;background:var(--code-bg,#1e2235);color:var(--code-ink,#e8ecff);padding:12px 14px;border-radius:12px;margin:6px 0 12px;overflow-x:auto;white-space:pre}
+.qbody table{border-collapse:collapse;margin:6px 0 14px;font-size:15px;width:auto;max-width:100%;display:block;overflow-x:auto}
+.qbody td{border:1px solid var(--tbl-line,rgba(0,0,0,.2));padding:6px 10px;vertical-align:top}
+.qbody tr:first-child td{font-weight:800;background:var(--tbl-head,rgba(0,0,0,.06))}
+.prompt{font-size:19px;font-weight:800;line-height:1.45;margin:6px 0 4px;padding:12px 14px;border-radius:14px;background:var(--prompt-bg,rgba(0,0,0,.05));border-left:6px solid var(--accent)}
+.prompt .lbl{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--card-muted);margin-bottom:4px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:flex-start;gap:12px;text-align:left;border:2px solid var(--opt-line,rgba(0,0,0,.12));background:var(--opt-bg,#fff);color:var(--card-ink);border-radius:16px;padding:12px 14px;font-size:17px;line-height:1.4;font-weight:600;transition:transform .1s,border-color .15s,background .15s;position:relative;min-height:56px}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.opt .k{flex:0 0 34px;height:34px;border-radius:10px;background:var(--key-bg,rgba(0,0,0,.08));display:flex;align-items:center;justify-content:center;font-weight:900}
+.opt .t{flex:1;min-width:0}
+.opt pre{margin:0;font-size:14px}
+.opts.tf .opt{justify-content:center;font-size:22px;font-weight:900;padding:18px}
+.opts.tf .opt .k{display:none}
+.opt.good{border-color:var(--good);background:var(--good-bg,#e6f9ee)}
+.opt.good .k{background:var(--good);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg,#fdeaea);animation:shake .4s}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.gone{opacity:.25;filter:grayscale(1)}
+.opt:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.tools{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.tools .hint{font-size:13px;color:var(--card-muted);margin-left:auto}
+.feedback{display:none;margin-top:16px;border-radius:18px;padding:16px;gap:14px;align-items:flex-start;animation:pop .3s ease}
+.feedback.on{display:flex}
+.feedback.good{background:var(--good-bg,#e6f9ee);border:2px solid var(--good)}
+.feedback.bad{background:var(--bad-bg,#fdeaea);border:2px solid var(--bad)}
+.feedback .av{flex:0 0 64px;width:64px;height:64px}
+.feedback .fb{flex:1;min-width:0}
+.feedback h4{margin:0 0 6px;font-size:20px;font-family:var(--font-display)}
+.feedback.good h4{color:var(--good)}.feedback.bad h4{color:var(--bad)}
+.feedback .ans{font-weight:800;margin:0 0 6px}
+.feedback .why{margin:0;line-height:1.5;color:var(--card-ink)}
+.feedback .why b{color:var(--card-muted);font-size:12px;letter-spacing:1px;text-transform:uppercase;display:block}
+.feedback .next{margin-top:12px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.floater{position:fixed;font-weight:900;font-size:26px;pointer-events:none;z-index:60;color:var(--good);text-shadow:0 2px 0 #fff,0 0 12px rgba(0,0,0,.25);animation:floatUp 1.1s ease-out forwards}
+@keyframes floatUp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-70px) scale(1.3)}}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
+.combo{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-family:var(--font-display);font-size:clamp(34px,8vw,64px);color:#ffcf33;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 30px rgba(255,200,0,.6);pointer-events:none;z-index:58;animation:comboIn 1.1s ease forwards;white-space:nowrap}
+@keyframes comboIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-8deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(3deg)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) scale(.9)}}
+/* ---------- result ---------- */
+.result{max-width:720px;margin:26px auto;background:var(--panel);color:var(--panel-ink);border-radius:26px;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.result h2{font-family:var(--font-display);font-size:clamp(30px,6vw,46px);margin:6px 0;color:var(--title-ink,var(--accent))}
+.bigstars{font-size:56px;letter-spacing:6px;margin:6px 0}
+.bigstars span{display:inline-block;color:rgba(0,0,0,.15);transform:scale(.3);transition:all .4s cubic-bezier(.3,1.8,.5,1)}
+.bigstars span.lit{color:#ffc61a;transform:scale(1);text-shadow:0 4px 0 #d18b00}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rgrid div{background:var(--prompt-bg,rgba(0,0,0,.05));border-radius:14px;padding:10px}
+.rgrid b{display:block;font-size:26px}
+.rgrid small{color:var(--panel-muted);font-weight:700}
+.missed{text-align:left;margin-top:14px}
+.missed h3{font-size:18px;margin:0 0 8px}
+.missed details{background:var(--prompt-bg,rgba(0,0,0,.05));border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.missed summary{cursor:pointer;font-weight:700}
+.missed .ca{color:var(--good);font-weight:800;margin:8px 0 4px}
+.result .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+/* ---------- book ---------- */
+.book{max-width:900px;margin:0 auto;padding:16px}
+.book .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.book input{flex:1;min-width:200px;padding:12px 14px;border-radius:12px;border:2px solid rgba(0,0,0,.15);font-size:16px}
+.book .fbtn{border:2px solid var(--accent);background:transparent;color:var(--page-ink,#fff);border-radius:999px;padding:8px 14px;font-weight:800}
+.book .fbtn.on{background:var(--accent);color:var(--accent-ink,#fff)}
+.bitem{background:var(--card);color:var(--card-ink);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.bitem .qbody p{font-size:16px}
+.bitem .prompt{font-size:16px}
+.bitem .bans{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--good-bg,#e6f9ee);border-left:5px solid var(--good)}
+.bitem .bans b{color:var(--good)}
+.bitem .bexp{margin:6px 0 0;color:var(--card-muted);line-height:1.45}
+.bstage{color:var(--page-ink,#fff);font-family:var(--font-display);font-size:22px;margin:20px 0 10px}
+.empty{color:var(--page-ink,#fff);text-align:center;padding:40px;opacity:.8}
+footer.credit{text-align:center;font-size:12.5px;opacity:.75;padding:16px;color:var(--page-ink,#fff)}
+@media (max-width:640px){
+ .hero{height:270px}
+ .hud{gap:6px;padding:8px 10px}.hud .sname{min-width:0;flex:1 1 50px;font-size:15px}.hud .pill{font-size:13px;padding:5px 8px}.hud .sndbtn{display:none}.hud .iconbtn{width:36px;height:36px;font-size:16px}
+ .title-card{margin-top:-50px;padding:20px 16px 18px}
+ .qcard{border-radius:18px;padding:16px 14px;margin:12px 8px 0}
+ .qbody p{font-size:16.5px}.prompt{font-size:17px}.opt{font-size:16px}
+ .scene{height:130px;border-radius:0}
+ .menu .row{grid-template-columns:1fr}
+ .node{width:120px}.node .ico{width:74px;height:74px}.node .lbl{font-size:13px}
+ .hud .sname{font-size:16px}
+ .opts.tf .opt{font-size:19px;padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.musbtn{position:relative}.musbtn.off{opacity:.45}.musbtn.off::after{content:'';position:absolute;left:9px;right:9px;top:50%;height:3px;background:currentColor;transform:rotate(-40deg);border-radius:2px}
+a.iconbtn{text-decoration:none}.muhint{margin-top:10px;font-weight:800;font-size:14px;color:var(--panel-muted);animation:bounce 1.6s infinite}
+
+body{background:#05080f}
+      #map{background-color:#060b16;background-image:linear-gradient(rgba(0,229,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.08) 1px,transparent 1px);background-size:40px 40px}
+      .title-card{border:1px solid rgba(0,229,255,.35)}.qcard{border:1px solid rgba(0,229,255,.25)}.book input{background:#0f1a2e;color:#e6f1ff;border-color:#2a4a6e}
+</style>
+</head>
+<body>
+<section class="screen" id="title"></section>
+<section class="screen" id="map"></section>
+<section class="screen" id="play"></section>
+<section class="screen" id="result"></section>
+<section class="screen" id="book"></section>
+<noscript><p style="padding:20px;color:#fff">Please turn on JavaScript to play.</p></noscript>
+<script>window.GAME={"grade":9,"items":[{"id":"ICT9-Q1","s":"ICT","k":"mcq","src":"Q1","lv":"Foundational","body":[["p","Which part of the CPU carries out arithmetic calculations and logical comparisons?"]],"opts":["The arithmetic logic unit (ALU)","The program counter","The hard disk drive","The control unit (CU)"],"ans":0,"exp":"The ALU performs arithmetic and logic; the CU coordinates; the program counter holds an address."},{"id":"ICT9-Q2","s":"ICT","k":"mcq","src":"Q2","lv":"Developing","body":[["p","What happens during the FETCH stage of the fetch-decode-execute cycle?"]],"opts":["The result is saved to the solid-state drive","The ALU carries out the instruction","The control unit works out what the instruction means","The next instruction is copied from main memory (RAM) into the CPU"],"ans":3,"exp":"Fetch = bring the next instruction from memory; decode = interpret; execute = carry out."},{"id":"ICT9-Q3","s":"ICT","k":"mcq","src":"Q3","lv":"Foundational","body":[["p","What type of software is an operating system?"]],"opts":["Application software","A programming language","System software","Hardware"],"ans":2,"exp":"The OS is system software: it manages hardware and provides services to application programs."},{"id":"ICT9-Q4","s":"ICT","k":"mcq","src":"Q4","lv":"Proficient","body":[["p","This Little Man Computer program is run, and the user inputs 7 and then 5. What is output?"],["code","INP\nSTA 90\nINP\nADD 90\nOUT\nHLT"]],"opts":["2","5","12","35"],"ans":2,"exp":"INP 7, STA stores 7 in box 90, INP 5, ADD 90 gives 5 + 7 = 12, OUT outputs 12."},{"id":"ICT9-Q5","s":"ICT","k":"mcq","src":"Q5","lv":"Foundational","body":[["p","Which kind of loop is the most suitable when the number of repetitions is known before the loop starts?"]],"opts":["An if statement","A for loop","A while loop","An elif statement"],"ans":1,"exp":"A count-controlled for loop repeats a known number of times; a while loop repeats until a condition changes."},{"id":"ICT9-Q6","s":"ICT","k":"mcq","src":"Q6","lv":"Developing","body":[["p","How many times does this program print \"Hi\"?"],["code","for i in range(4):\n    print(\"Hi\")"]],"opts":["1","3","4","5"],"ans":2,"exp":"range(4) gives 0, 1, 2, 3: four repetitions."},{"id":"ICT9-Q7","s":"ICT","k":"mcq","src":"Q7","lv":"Developing","body":[["p","The PE teacher uses this program to plan the lesson. What is its output?"],["code","temp = 31\nrain = False\nif temp > 30:\n    if rain:\n        print(\"Indoor PE\")\n    else:\n        print(\"Outdoor PE with water break\")\nelse:\n    print(\"Normal PE\")"]],"opts":["Outdoor PE with water break","Normal PE","Indoor PE and then Normal PE","Indoor PE"],"ans":0,"exp":"temp > 30 is True, so the inner if runs; rain is False, so its else branch prints \"Outdoor PE with water break\"."},{"id":"ICT9-Q8","s":"ICT","k":"mcq","src":"Q8","lv":"Proficient","body":[["p","a = 3 and b = 4. What is the value of the expression  not (a > 5 or b < 2) ?"]],"opts":["An error","True","False","3"],"ans":1,"exp":"a > 5 is False and b < 2 is False, so (False or False) is False; not False is True."},{"id":"ICT9-Q9","s":"ICT","k":"mcq","src":"Q9","lv":"Foundational","body":[["p","A program must accept an exam mark only if it is between 0 and 10. Which validation check does this?"]],"opts":["A range check","A format check for an e-mail address","A presence check","A length check"],"ans":0,"exp":"A range check tests that a value lies between a lower and an upper limit."},{"id":"ICT9-Q10","s":"ICT","k":"mcq","src":"Q10","lv":"Proficient","body":[["p","A mark must be a whole number from 0 to 10. Which set of test data is the most complete?"]],"opts":["5, 6, 7, 8, 9","5, 0, 10, -1, 11, \"abc\"","100, 200, 300","1, 2, 3, 4"],"ans":1,"exp":"It contains normal (5), boundary (0, 10) and invalid/erroneous data (-1, 11, \"abc\")."},{"id":"ICT9-Q11","s":"ICT","k":"mcq","src":"Q11","lv":"Proficient","body":[["p","Which first line completes this program so that it prints 5, 4, 3, 2, 1?"],["code","..............................\n    print(i)"]],"opts":["for i in range(5, 0):","for i in range(1, 6):","for i in range(5, 1, -1):","for i in range(5, 0, -1):"],"ans":3,"exp":"range(5, 0, -1) counts down from 5 and stops before 0. range(5, 1, -1) stops at 2; range(1, 6) counts up; range(5, 0) is empty."},{"id":"ICT9-Q12","s":"ICT","k":"mcq","src":"Q12","lv":"Developing","body":[["p","What happens when this program is run?"],["code","n = 10\nwhile n > 0:\n    print(n)\n    n = n + 1"],["p","2. True/False (4.0 points)"],["p","Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each question has 4 statements; each correct choice: 0.25 points."]],"opts":["It prints 10, 9, 8, ..., 1 and stops","It gives an error before printing anything","It prints 10 once and stops","It never stops, because n keeps getting bigger"],"ans":3,"exp":"n starts at 10 and increases, so n > 0 is always true: an infinite loop."},{"id":"ICT9-Q13a","s":"ICT","k":"tf","src":"Q13 a)","lv":"Foundational","body":[["p","A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."]],"prompt":"An embedded system carries out one dedicated function inside a larger device.","opts":["True","False"],"ans":0,"exp":"Definition of an embedded system.","grp":"ICT9-Q13"},{"id":"ICT9-Q13b","s":"ICT","k":"tf","src":"Q13 b)","lv":"Foundational","body":[["p","A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."]],"prompt":"RAM is volatile: its contents are lost when the power is switched off.","opts":["True","False"],"ans":0,"exp":"RAM needs power to keep data.","grp":"ICT9-Q13"},{"id":"ICT9-Q13c","s":"ICT","k":"tf","src":"Q13 c)","lv":"Developing","body":[["p","A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."]],"prompt":"A larger cache can improve performance because the CPU waits less often for data from RAM.","opts":["True","False"],"ans":0,"exp":"Cache is faster memory close to the CPU that holds frequently used data and instructions.","grp":"ICT9-Q13"},{"id":"ICT9-Q13d","s":"ICT","k":"tf","src":"Q13 d)","lv":"Advanced","body":[["p","A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."]],"prompt":"A CPU with more cores will always run a single task that cannot be split into parts faster than a CPU with fewer cores.","opts":["True","False"],"ans":1,"exp":"Extra cores only help when work can be done in parallel; a single non-parallel task uses one core.","grp":"ICT9-Q13"},{"id":"ICT9-Q14a","s":"ICT","k":"tf","src":"Q14 a)","lv":"Developing","body":[["p","Study this program."],["code","total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"]],"prompt":"The for loop repeats its indented block five times.","opts":["True","False"],"ans":0,"exp":"range(1, 6) gives 1, 2, 3, 4, 5.","grp":"ICT9-Q14"},{"id":"ICT9-Q14b","s":"ICT","k":"tf","src":"Q14 b)","lv":"Proficient","body":[["p","Study this program."],["code","total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"]],"prompt":"The program outputs 6.","opts":["True","False"],"ans":0,"exp":"Only the even values 2 and 4 are added: 2 + 4 = 6.","grp":"ICT9-Q14"},{"id":"ICT9-Q14c","s":"ICT","k":"tf","src":"Q14 c)","lv":"Foundational","body":[["p","Study this program."],["code","total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"]],"prompt":"range(1, 6) includes the number 6.","opts":["True","False"],"ans":1,"exp":"The stop value is not included.","grp":"ICT9-Q14"},{"id":"ICT9-Q14d","s":"ICT","k":"tf","src":"Q14 d)","lv":"Advanced","body":[["p","Study this program."],["code","total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"]],"prompt":"If  k % 2 == 0  is changed to  k % 2 == 1 , the program outputs 9.","opts":["True","False"],"ans":0,"exp":"The odd values are added: 1 + 3 + 5 = 9.","grp":"ICT9-Q14"},{"id":"ICT9-Q15a","s":"ICT","k":"tf","src":"Q15 a)","lv":"Foundational","body":[["p","A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."]],"prompt":"Checking that the ISBN has exactly 13 characters is a length check.","opts":["True","False"],"ans":0,"exp":"Length check = number of characters.","grp":"ICT9-Q15"},{"id":"ICT9-Q15b","s":"ICT","k":"tf","src":"Q15 b)","lv":"Developing","body":[["p","A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."]],"prompt":"Checking that the number of days is a whole number is a type check.","opts":["True","False"],"ans":0,"exp":"Type check = correct data type.","grp":"ICT9-Q15"},{"id":"ICT9-Q15c","s":"ICT","k":"tf","src":"Q15 c)","lv":"Proficient","body":[["p","A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."]],"prompt":"Validation guarantees that the data entered is correct, for example that it is the right ISBN for the book.","opts":["True","False"],"ans":1,"exp":"Validation only checks that data is reasonable/allowed; a valid ISBN can still be the wrong book.","grp":"ICT9-Q15"},{"id":"ICT9-Q15d","s":"ICT","k":"tf","src":"Q15 d)","lv":"Proficient","body":[["p","A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."]],"prompt":"A for loop with range(3) is the best way to keep asking until the user enters a valid number of days, however many attempts are needed.","opts":["True","False"],"ans":1,"exp":"The number of attempts is unknown, so a condition-controlled while loop is needed.","grp":"ICT9-Q15"},{"id":"ICT9-Q16a","s":"ICT","k":"tf","src":"Q16 a)","lv":"Developing","body":[["p","Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."],["code","secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"The loop body runs 3 times.","opts":["True","False"],"ans":0,"exp":"Three guesses are entered before guess = secret.","grp":"ICT9-Q16"},{"id":"ICT9-Q16b","s":"ICT","k":"tf","src":"Q16 b)","lv":"Developing","body":[["p","Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."],["code","secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"The second output is \"Too low\".","opts":["True","False"],"ans":0,"exp":"First guess 9 > 7 gives \"Too high\"; second guess 4 < 7 gives \"Too low\".","grp":"ICT9-Q16"},{"id":"ICT9-Q16c","s":"ICT","k":"tf","src":"Q16 c)","lv":"Proficient","body":[["p","Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."],["code","secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"The final output is \"Correct in 2 guesses\".","opts":["True","False"],"ans":1,"exp":"guesses is 3 when the loop ends.","grp":"ICT9-Q16"},{"id":"ICT9-Q16d","s":"ICT","k":"tf","src":"Q16 d)","lv":"Advanced","body":[["p","Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."],["code","secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"The loop body always runs at least once, because the condition is checked at the end of the loop.","opts":["True","False"],"ans":0,"exp":"REPEAT ... UNTIL is a post-condition loop.","grp":"ICT9-Q16"},{"id":"ICT9-W17-0","s":"ICT","k":"boss","src":"Q17","lv":"Written","body":[["p","A theatre allows each customer to book from 1 to 6 tickets."]],"prompt":"Which program keeps asking until a number from 1 to 6 is entered, then prints \"Booked:\" and the number?","opts":["tickets = int(input(\"Tickets: \"))\nif tickets < 1 or tickets > 6:\n    tickets = int(input(\"Tickets: \"))\nprint(\"Booked:\", tickets)","tickets = int(input(\"Tickets: \"))\nwhile tickets < 1 or tickets > 6:\n    tickets = int(input(\"Tickets: \"))\nprint(\"Booked:\", tickets)","tickets = int(input(\"Tickets: \"))\nwhile tickets < 1 or tickets > 6:\n    print(\"Booked:\", tickets)","tickets = int(input(\"Tickets: \"))\nwhile tickets < 1 and tickets > 6:\n    tickets = int(input(\"Tickets: \"))\nprint(\"Booked:\", tickets)"],"ans":1,"exp":"int(input()) (0.25); while tickets < 1 or tickets > 6 (0.25); ask again INSIDE the loop (0.25); print after the loop (0.25). \"and\" can never be true here; \"if\" asks only once. Also accepted: while not (1 <= tickets <= 6), or while True with break.","code":true},{"id":"ICT9-W18a-1","s":"ICT","k":"boss","src":"Q18a","lv":"Written","body":[["p","Study this program."],["code","x = 3\ny = 1\nwhile x > 0:\n    y = y * 2\n    x = x - 1\nprint(y)"]],"prompt":"Which trace table is correct?","opts":["x: 3, 2, 1, 0 · y: 1, 2, 4, 8 · Output: 8","x: 3, 2, 1, 0 · y: 1, 2, 4, 8 · Output: 16","x: 3, 2, 1 · y: 1, 2, 4 · Output: 4","x: 3, 2, 1, 0 · y: 1, 3, 5, 7 · Output: 7"],"ans":0,"exp":"x: 3, 2, 1, 0 (0.25); y doubles each time: 1, 2, 4, 8 (0.25); output 8 (0.25).","code":false},{"id":"ICT9-W18b-2","s":"ICT","k":"boss","src":"Q18b","lv":"Written","body":[["p","Study this program."],["code","x = 3\ny = 1\nwhile x > 0:\n    y = y * 2\n    x = x - 1\nprint(y)"]],"prompt":"In general, what does this program calculate from the starting value of x?","opts":["x squared (x × x)","x × 2","x + 2","2 to the power of x (2^x)"],"ans":3,"exp":"y starts at 1 and is doubled x times, so y = 2^x (0.25).","code":false},{"id":"ICT9-W19-3","s":"ICT","k":"boss","src":"Q19","lv":"Written","body":[["p","A weather station records 5 temperatures each afternoon."]],"prompt":"Which algorithm inputs the 5 temperatures and outputs how many are ABOVE 35 degrees?","opts":["count = 0\nfor i in range(5):\n    t = float(input(\"Temp: \"))\n    if t >= 35:\n        count = count + 1\nprint(count)","count = 0\nt = float(input(\"Temp: \"))\nfor i in range(5):\n    if t > 35:\n        count = count + 1\nprint(count)","count = 0\nfor i in range(5):\n    t = float(input(\"Temp: \"))\n    if t > 35:\n        count = count + 1\nprint(count)","for i in range(5):\n    count = 0\n    t = float(input(\"Temp: \"))\n    if t > 35:\n        count = count + 1\nprint(count)"],"ans":2,"exp":"Counter = 0 BEFORE the loop (0.25); a loop that runs 5 times with the input INSIDE it (0.25); if temperature > 35 add 1 (0.25); output the counter after the loop (0.25).","code":true},{"id":"TECH9-Q1","s":"TECH","k":"mcq","src":"Q1","lv":"Developing","body":[["p","Which use case most needs a low-cost, low-power embedded system?"]],"opts":["A server that stores files for the whole school","A video-editing workstation","A home weather station that records the temperature every 10 minutes","A computer for playing the newest games"],"ans":2,"exp":"A single, simple job where cost and power use matter most suits an embedded system."},{"id":"TECH9-Q2","s":"TECH","k":"mcq","src":"Q2","lv":"Proficient","body":[["p","A laptop is carried between classrooms every day. Which storage device is the most suitable for it?"]],"opts":["A solid-state drive, because it has no moving parts and resists knocks","A magnetic hard disk, because it is the most robust when moved","An optical disc, because it is the fastest storage","A floppy disk, because it holds the most data"],"ans":0,"exp":"Durability and portability criteria favour solid-state storage."},{"id":"TECH9-Q3","s":"TECH","k":"mcq","src":"Q3","lv":"Foundational","body":[["p","Which job mainly writes, tests and fixes program code?"]],"opts":["Journalist","Software developer (programmer)","Accountant","Architect"],"ans":1,"exp":"Programmers write and debug code."},{"id":"TECH9-Q4","s":"TECH","k":"mcq","src":"Q4","lv":"Developing","body":[["p","Which pair of qualities is the most important for a software tester?"]],"opts":["Attention to detail and clear communication of problems","Being able to work without any instructions","Physical strength and speed","Drawing skill and a good singing voice"],"ans":0,"exp":"Testers must notice small errors and report them clearly."},{"id":"TECH9-Q5","s":"TECH","k":"mcq","src":"Q5","lv":"Developing","body":[["p","In a software team, which role mainly designs how the screens and menus look and how easy they are to use?"]],"opts":["Hardware engineer","UI/UX designer","Network technician","Database administrator"],"ans":1,"exp":"UI/UX designers plan the interface and the user experience."},{"id":"TECH9-Q6","s":"TECH","k":"mcq","src":"Q6","lv":"Developing","body":[["p","Why is a working prototype at the end of week 2 useful?"]],"opts":["It means the project is finished","The team can get feedback and find problems early, while there is still time to change","It makes the code shorter","It removes the need for final testing"],"ans":1,"exp":"Early prototypes allow iteration based on feedback."},{"id":"TECH9-Q7","s":"TECH","k":"mcq","src":"Q7","lv":"Foundational","body":[["p","Why does the teacher set progress checkpoints during the project?"]],"opts":["To give the team extra homework","To decide the colour of the program","To check progress and help the team solve problems before the deadline","To choose the programming language"],"ans":2,"exp":"Checkpoints monitor the plan and allow early correction."},{"id":"TECH9-Q8","s":"TECH","k":"mcq","src":"Q8","lv":"Proficient","body":[["p","One team member is ill during week 3. Which earlier decision reduces the damage to the project the most?"]],"opts":["Keeping the code and documents in a shared folder so that others can continue the work","Not making a plan","Letting each member keep their code private","Writing no comments in the code"],"ans":0,"exp":"Shared, documented work reduces the risk of one person being absent."},{"id":"TECH9-Q9","s":"TECH","k":"mcq","src":"Q9","lv":"Foundational","body":[["p","A student uses a code example from a tutorial website in the project. What must the student do?"]],"opts":["Change the variable names so that nobody notices","Delete the code before handing in","Nothing, because code on the Internet is free","Acknowledge the source and be able to explain how the code works"],"ans":3,"exp":"Academic honesty: acknowledge external resources and show understanding."},{"id":"TECH9-Q10","s":"TECH","k":"mcq","src":"Q10","lv":"Advanced","body":[["p","Robot Navigation Simulator: idea A uses typed commands and is quick to build; idea B uses a graphical grid, looks better, but may take two extra weeks. The project lasts four weeks and must be finished and tested. Which justification is the best?"]],"opts":["Choose B, because it looks better, even if it is not finished","Choose B, because testing is not important","Choose A, because it can be finished and tested on time; B could be a future improvement","Choose A, because typed commands are always better"],"ans":2,"exp":"A justified choice balances the specification with the time and resources available."},{"id":"TECH9-Q11","s":"TECH","k":"mcq","src":"Q11","lv":"Developing","body":[["p","Which error message is the most helpful for the user?"]],"opts":["\"Please enter a number from 1 to 3.\"","\"Invalid!!!\"","\"Error 404\"","\"Wrong.\""],"ans":0,"exp":"A good message explains what to do next."},{"id":"TECH9-Q12","s":"TECH","k":"mcq","src":"Q12","lv":"Proficient","body":[["p","Which test best checks the criterion \"A Grade 6 student can finish a round of 10 questions without asking for help\"?"]],"opts":["Count the lines of code in the game","Ask the programmer whether the game is easy","Watch several Grade 6 students play one round and record how many finish without help","Check the size of the program file"],"ans":2,"exp":"The test method must generate data that matches the criterion and involves the target users."},{"id":"TECH9-Q13","s":"TECH","k":"mcq","src":"Q13","lv":"Foundational","body":[["p","In a test plan, which column records what the program SHOULD do, written before the test is run?"]],"opts":["Test number","Date of the test","Actual result","Expected result"],"ans":3,"exp":"Expected results are predicted in advance and then compared with the actual results."},{"id":"TECH9-Q14","s":"TECH","k":"mcq","src":"Q14","lv":"Foundational","body":[["p","Why should programmers add comments to their code?"]],"opts":["Because the computer needs comments to run","To hide errors","To make the program run faster","To explain what parts of the code do, so others can understand and maintain it"],"ans":3,"exp":"Comments are documentation for people."},{"id":"TECH9-Q15","s":"TECH","k":"mcq","src":"Q15","lv":"Proficient","body":[["p","Testers say that the quiz feedback disappears too quickly to read. What is the best response?"]],"opts":["Make the feedback stay until the user presses Enter, then test again with users","Remove the feedback completely","Make the text smaller","Tell the testers to read faster"],"ans":0,"exp":"Iterate the design in response to user testing, then retest."},{"id":"TECH9-Q16","s":"TECH","k":"mcq","src":"Q16","lv":"Foundational","body":[["p","An evaluation of the final program should compare the program with ..."]],"opts":["the team's favourite game","the design specification and its success criteria","programs made by other schools","the first idea only"],"ans":1,"exp":"Success is judged against the specification."},{"id":"TECH9-Q17","s":"TECH","k":"mcq","src":"Q17","lv":"Proficient","body":[["p","Which is a possible NEGATIVE impact of a Personal Budget Calculator that the designers should consider?"]],"opts":["Users can see their spending more clearly","Users can plan their money for the month","Users save time when adding up costs","If a user types an amount wrongly, they may trust a wrong total and overspend"],"ans":3,"exp":"Evaluating impact includes possible harm; the other options are positive impacts."},{"id":"TECH9-Q18","s":"TECH","k":"mcq","src":"Q18","lv":"Developing","body":[["p","In a group project, how can a student best show their own understanding?"]],"opts":["Hand in the longest file","Explain the important sections of the code and how the program handles errors","Say that the group did everything together","Copy the comments of a teammate"],"ans":1,"exp":"Individual accountability requires each member to explain the solution."},{"id":"TECH9-Q19","s":"TECH","k":"mcq","src":"Q19","lv":"Foundational","body":[["p","Why is Python a suitable language for a first school programming project?"]],"opts":["It runs only on one type of computer","It cannot make mistakes","Its code is easy to read and it has many ready-made libraries","It does not need any planning"],"ans":2,"exp":"Readability and libraries make Python suitable for beginners."},{"id":"TECH9-Q20","s":"TECH","k":"mcq","src":"Q20","lv":"Advanced","body":[["p","In week 4 the canteen manager asks for a completely new feature. What is the best response from the team?"],["p","PART B. WRITTEN QUESTIONS (5.0 points)"]],"opts":["Add the feature without telling anyone","Refuse to talk to the manager","Stop testing and start the new feature immediately","Discuss how much time it needs, agree with the manager, and record it as a future improvement if it cannot fit"],"ans":3,"exp":"Managing client changes: assess impact on time, agree, and document."},{"id":"TECH9-W21a-0","s":"TECH","k":"boss","src":"Q21a","lv":"Written","body":[["p","A school wants a specification for a computer-lab machine used for coursework and light coding. The budget is 12,000,000 VND per machine. The other parts (case, motherboard, power supply and monitor) cost 5,600,000 VND."],["table",[["Part","Option","Price (VND)"],["Processor","A: 4 cores, 3.0 GHz","3,500,000"],["Processor","B: 8 cores, 3.6 GHz","6,500,000"],["Memory (RAM)","8 GB","900,000"],["Memory (RAM)","16 GB","1,700,000"],["Storage","512 GB solid-state drive (SSD)","1,200,000"],["Storage","2 TB magnetic hard disk (HDD)","1,300,000"]]]],"prompt":"Which combination keeps the total cost within the 12,000,000 VND budget?","opts":["Processor B + 8 GB RAM + 512 GB SSD = 14,200,000 VND","Processor A + 16 GB RAM + 512 GB SSD = 12,000,000 VND","Processor B + 8 GB RAM + 2 TB HDD = 14,300,000 VND","Processor B + 16 GB RAM + 2 TB HDD = 15,100,000 VND"],"ans":1,"exp":"Remember to add the other parts (5,600,000). A + 16 GB + SSD = 3.5 + 1.7 + 1.2 + 5.6 = 12.0 million. Also within budget: A + 8 GB + SSD (11.2 m) or A + 8 GB + HDD (11.3 m). Any choice with Processor B is over budget.","code":false},{"id":"TECH9-W21b-1","s":"TECH","k":"boss","src":"Q21b","lv":"Written","body":[["p","A school wants a specification for a computer-lab machine used for coursework and light coding. The budget is 12,000,000 VND per machine. The other parts (case, motherboard, power supply and monitor) cost 5,600,000 VND."],["table",[["Part","Option","Price (VND)"],["Processor","A: 4 cores, 3.0 GHz","3,500,000"],["Processor","B: 8 cores, 3.6 GHz","6,500,000"],["Memory (RAM)","8 GB","900,000"],["Memory (RAM)","16 GB","1,700,000"],["Storage","512 GB solid-state drive (SSD)","1,200,000"],["Storage","2 TB magnetic hard disk (HDD)","1,300,000"]]]],"prompt":"Which justification fits this use case (coursework and light coding)?","opts":["Processor A is enough for coursework and leaves money for 16 GB RAM; an SSD starts up fast and has no moving parts.","8 GB RAM, because RAM keeps the files when the power is off.","Processor B, because more cores always make every task faster.","A 2 TB HDD, because more storage always makes the computer faster."],"ans":0,"exp":"Name each choice (0.25) and justify it with the use case/budget (0.25). RAM is volatile; extra cores do not speed up every task.","code":false},{"id":"TECH9-W22a-2","s":"TECH","k":"boss","src":"Q22a","lv":"Written","body":[["p","In the Programming Foundations project, teams have four roles: project manager, programmer, designer, and tester/researcher."]],"prompt":"Which TWO tasks belong to the TESTER/RESEARCHER role?","opts":["Sets deadlines and runs the team meetings.","Writes all the program code; chooses the colours of the screens.","Designs the logo and the layout of the menus.","Plans test data and records the test results; researches what users need."],"ans":3,"exp":"Two tasks correct for the chosen role (0.25 each). Deadlines/meetings = project manager; screens/menus = designer; code = programmer.","code":false},{"id":"TECH9-W22b-3","s":"TECH","k":"boss","src":"Q22b","lv":"Written","body":[["p","In the Programming Foundations project, teams have four roles: project manager, programmer, designer, and tester/researcher."]],"prompt":"Which skills/qualities does a PROGRAMMER need, with a realistic way to develop one?","opts":["No skills, because the computer does all the work.","Drawing skills only; buy a new tablet.","Logical problem-solving and patience when debugging; practise short coding challenges every week.","Fast typing and a good singing voice; join the school choir."],"ans":2,"exp":"Two relevant skills/qualities (0.25) + a realistic way to develop one of them (0.25).","code":false},{"id":"TECH9-W22c-4","s":"TECH","k":"boss","src":"Q22c","lv":"Written","body":[["p","In the Programming Foundations project, teams have four roles: project manager, programmer, designer, and tester/researcher."]],"prompt":"Which technology career is correctly linked to the skills of the TESTER role?","opts":["Laptop sales assistant: sells computers in a shop.","Software tester (QA engineer): plans tests, finds bugs and reports them so the product works for users.","Network cable installer: writes test plans for apps.","Graphic designer: tests program code for errors every day."],"ans":1,"exp":"A relevant technology career (0.25) with the link to the skills explained (0.25).","code":false},{"id":"TECH9-W23a-5","s":"TECH","k":"boss","src":"Q23a","lv":"Written","body":[["p","Your team will design an Interactive Quiz Game in Python for Grade 6 students learning English vocabulary."]],"prompt":"Which are three MEASURABLE things that would prove the quiz game works well for Grade 6?","opts":["It checks answers correctly in 20 of 20 tests; a new player starts a game within 30 seconds; at least 8 of 10 Grade 6 testers say the instructions are clear.","The teacher likes it; it is colourful; it is long.","It uses Python; it has a title; it has questions.","It is fun; it is good; it looks nice."],"ans":0,"exp":"Each criterion must be measurable (0.25 each): a number, a time, or a count of users.","code":false},{"id":"TECH9-W23b-6","s":"TECH","k":"boss","src":"Q23b","lv":"Written","body":[["p","Your team will design an Interactive Quiz Game in Python for Grade 6 students learning English vocabulary."]],"prompt":"Which logic is correct for the main part of the game (10 questions, check, score, show score at the end)?","opts":["REPEAT 10 TIMES\n    score ← 0\n    ask question, INPUT answer\n    IF answer = correct THEN\n        score ← score + 1\nOUTPUT score","score ← 0\nREPEAT 10 TIMES\n    ask question, INPUT answer\n    score ← score + 1\nOUTPUT score","score ← 0\nask question, INPUT answer\nIF answer = correct THEN\n    score ← score + 10\nOUTPUT score","score ← 0\nREPEAT 10 TIMES\n    ask question, INPUT answer\n    IF answer = correct THEN\n        score ← score + 1\nOUTPUT score"],"ans":3,"exp":"A loop for 10 questions (0.25); a decision that checks the answer and adds 1 (0.25); output the score AFTER the loop with correct symbols (0.25).","code":true},{"id":"TECH9-W23c-7","s":"TECH","k":"boss","src":"Q23c","lv":"Written","body":[["p","Your team will design an Interactive Quiz Game in Python for Grade 6 students learning English vocabulary."]],"prompt":"How would you TEST the criterion \"checks answers correctly in 20 of 20 tests\"?","opts":["Run the game once and check that it does not crash.","Count the lines of code.","Enter 10 correct and 10 wrong answers, compare the score shown with the expected score, and record each result.","Ask a friend whether the game is fun."],"ans":2,"exp":"A test method linked to the stated criterion (0.25) + the data/result that would show it is met (0.25).","code":false}],"stages":[{"s":"ICT","k":"mcq","items":["ICT9-Q1","ICT9-Q2","ICT9-Q3","ICT9-Q4","ICT9-Q5","ICT9-Q6","ICT9-Q7","ICT9-Q8","ICT9-Q9","ICT9-Q10","ICT9-Q11","ICT9-Q12"]},{"s":"TECH","k":"mcq","items":["TECH9-Q1","TECH9-Q2","TECH9-Q3","TECH9-Q4","TECH9-Q5","TECH9-Q6","TECH9-Q7","TECH9-Q8","TECH9-Q9","TECH9-Q10"]},{"s":"ICT","k":"tf","items":["ICT9-Q13a","ICT9-Q13b","ICT9-Q13c","ICT9-Q13d","ICT9-Q14a","ICT9-Q14b","ICT9-Q14c","ICT9-Q14d"]},{"s":"TECH","k":"mcq","items":["TECH9-Q11","TECH9-Q12","TECH9-Q13","TECH9-Q14","TECH9-Q15","TECH9-Q16","TECH9-Q17","TECH9-Q18","TECH9-Q19","TECH9-Q20"]},{"s":"ICT","k":"tf","items":["ICT9-Q15a","ICT9-Q15b","ICT9-Q15c","ICT9-Q15d","ICT9-Q16a","ICT9-Q16b","ICT9-Q16c","ICT9-Q16d"]},{"s":"ICT","k":"boss","items":["ICT9-W17-0","ICT9-W18a-1","ICT9-W18b-2","ICT9-W19-3"]},{"s":"TECH","k":"boss","items":["TECH9-W21a-0","TECH9-W21b-1","TECH9-W22a-2","TECH9-W22b-3","TECH9-W22c-4","TECH9-W23a-5","TECH9-W23b-6","TECH9-W23c-7"]}]};</script>
+<script>window.THEME = (function () {
+var NEON = '#19ff8c', CY = '#00e5ff', MG = '#ff2bd6', RED = '#ff4d6d';
+function robot(mood) {
+  var sad = mood === 'sad';
+  return '<g><rect x="-4" y="-62" width="8" height="16" fill="#5b6b8c"/><circle cy="-64" r="7" fill="' + (sad ? RED : NEON) + '"/>' +
+    '<rect x="-46" y="-46" width="92" height="78" rx="18" fill="#1d2a44" stroke="' + CY + '" stroke-width="4"/>' +
+    '<rect x="-36" y="-36" width="72" height="50" rx="10" fill="#08111f"/>' +
+    (sad ? '<path d="M-24 -22 l12 12 M-12 -22 l-12 12 M12 -22 l12 12 M24 -22 l-12 12" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/><path d="M-14 6 q14 -10 28 0" stroke="' + RED + '" stroke-width="4" fill="none"/>'
+      : '<rect x="-24" y="-24" width="12" height="14" rx="3" fill="' + NEON + '"/><rect x="12" y="-24" width="12" height="14" rx="3" fill="' + NEON + '"/><path d="M-16 0 q16 12 32 0" stroke="' + NEON + '" stroke-width="5" fill="none" stroke-linecap="round"/>') +
+    '<rect x="-56" y="-20" width="10" height="26" rx="4" fill="#5b6b8c"/><rect x="46" y="-20" width="10" height="26" rx="4" fill="#5b6b8c"/>' +
+    '<rect x="-28" y="34" width="56" height="16" rx="6" fill="#1d2a44" stroke="' + CY + '" stroke-width="3"/><circle cx="-12" cy="42" r="3" fill="' + MG + '"/><circle cy="42" r="3" fill="' + NEON + '"/><circle cx="12" cy="42" r="3" fill="' + CY + '"/><\/g>';
+}
+function rack(x, y, w, h, on) {
+  var s = '<g transform="translate(' + x + ' ' + y + ')"><rect width="' + w + '" height="' + h + '" rx="6" fill="#0d1a2e" stroke="#2a4a6e" stroke-width="2"/>';
+  for (var k = 8; k < h - 8; k += 14) s += '<rect x="6" y="' + k + '" width="' + (w - 12) + '" height="9" rx="2" fill="#13243d"/><circle class="g9-led" cx="' + (w - 12) + '" cy="' + (k + 4.5) + '" r="2.4" fill="' + (on ? NEON : RED) + '" style="animation-delay:' + ((k * 37) % 100) / 100 + 's"/>';
+  return s + '<\/g>';
+}
+function virus(s) {
+  var legs = ''; for (var a = 0; a < 8; a++) { var r = a * Math.PI / 4; legs += '<path d="M' + (Math.cos(r) * 26).toFixed(1) + ' ' + (Math.sin(r) * 26).toFixed(1) + ' L' + (Math.cos(r) * 40).toFixed(1) + ' ' + (Math.sin(r) * 40).toFixed(1) + '" stroke="' + MG + '" stroke-width="5" stroke-linecap="round"/><circle cx="' + (Math.cos(r) * 42).toFixed(1) + '" cy="' + (Math.sin(r) * 42).toFixed(1) + '" r="5" fill="' + MG + '"/>'; }
+  return '<g transform="scale(' + s + ')">' + legs + '<circle r="28" fill="#3a0a3a" stroke="' + MG + '" stroke-width="5"/><path d="M-12 -6 l8 4 M12 -6 l-8 4" stroke="' + MG + '" stroke-width="4"/><circle cx="-9" cy="4" r="4" fill="' + MG + '"/><circle cx="9" cy="4" r="4" fill="' + MG + '"/><path d="M-10 14 l4 -3 4 3 4 -3 4 3 4 -3" stroke="' + MG + '" stroke-width="3" fill="none"/><\/g>';
+}
+function grid(w, h, y0) {
+  var s = '<g stroke="' + CY + '" stroke-opacity=".22" stroke-width="1.5">';
+  for (var i = 0; i < 14; i++) { var y = y0 + Math.pow(i / 13, 1.8) * (h - y0); s += '<path d="M0 ' + y.toFixed(1) + ' H' + w + '"/>'; }
+  for (var x = -w; x <= 2 * w; x += 80) s += '<path d="M' + (w / 2) + ' ' + y0 + ' L' + x + ' ' + h + '"/>';
+  return s + '<\/g>';
+}
+function binRain(w, h, n) {
+  var s = '', seed = 5;
+  function r() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  for (var i = 0; i < n; i++) {
+    var x = (r() * w).toFixed(0), txt = ''; for (var k = 0; k < 8; k++) txt += r() < .5 ? '0' : '1';
+    s += '<text class="g9-rain" x="' + x + '" y="0" font-family="monospace" font-size="16" fill="' + NEON + '" opacity="' + (r() * .35 + .15).toFixed(2) + '" writing-mode="tb" style="animation-duration:' + (4 + r() * 6).toFixed(1) + 's;animation-delay:-' + (r() * 8).toFixed(1) + 's">' + txt + '<\/text>';
+  }
+  return s;
+}
+var css = '' +
+  '.g9-led{animation:g9blink 1.2s steps(2) infinite}@keyframes g9blink{50%{opacity:.25}}' +
+  '.g9-rain{animation:g9rain linear infinite}@keyframes g9rain{from{transform:translateY(-160px)}to{transform:translateY(520px)}}' +
+  '.g9-pulse{animation:g9pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes g9pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}' +
+  '.g9-node rect.b{transition:fill .3s,stroke .3s}' +
+  '.g9-scan{opacity:0}.g9-ok .g9-scan{animation:g9scan .6s}@keyframes g9scan{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(90px)}}' +
+  '.g9-glitch svg{animation:g9gl .45s steps(3)}@keyframes g9gl{0%{transform:translate(0)}25%{transform:translate(-6px,2px);filter:hue-rotate(90deg)}50%{transform:translate(5px,-2px)}75%{transform:translate(-3px,1px);filter:invert(.15)}100%{transform:none}}' +
+  '#g9virus{transition:transform .6s cubic-bezier(.4,1.6,.5,1)}' +
+  '.g9-cursor{animation:g9cur .8s steps(2) infinite}@keyframes g9cur{50%{opacity:0}}' +
+  '.g9-win{opacity:0;transition:opacity .4s .3s}.g9-done .g9-win{opacity:1}';
+var T = {
+  id: 'g9', title: 'Cyber Defender', tagline: 'A virus has locked the school mainframe. Answer correctly to reboot every server!',
+  startLabel: 'Boot Up', mapTitle: '🖥 Network Map', mapHint: 'Restore every server. The last two cores are Boss servers (written questions).',
+  currency: 'Power', currencyIcon: '⚡', stageWord: 'Server', comboWord: 'x CHAIN', lives: 0,
+  lifeline: { name: 'Debugger', icon: '🔍' },
+  stageNames: ['Login Gate', 'Proxy Node', 'Data Vault', 'Kernel Core', 'Firewall Hub', 'Virus Nest', 'Mainframe Core'],
+  bossIntro: 'BOSS SERVER! Built from the written questions. Pick the answer that would get full marks.',
+  howto: 'Choose a server on the network map. Each correct answer unlocks one block of the server and shrinks the virus.',
+  confetti: [NEON, CY, MG, '#ffffff', '#ffe14d'],
+  sfx: { wave: 'square' },
+  mapPath: { color: CY, width: 3, dash: '8 6' },
+  say: {
+    good: ['ACCESS GRANTED', 'Block decrypted ✔', 'Clean code!', 'Exploit patched!', 'System stable.'],
+    bad: ['ACCESS DENIED', 'Error 404: answer not found', 'Bug detected — read the log.', 'Firewall breach!'],
+    clear: ['SERVER RESTORED', 'System rebooted!', 'Virus deleted!'],
+    fail: ['VIRUS PERSISTS', 'Reboot failed — retry!']
+  },
+  hero: function () {
+    return '<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
+      '<linearGradient id="g9sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#05080f"/><stop offset="1" stop-color="#0b1a33"/><\/linearGradient>' +
+      '<radialGradient id="g9glow"><stop offset="0" stop-color="' + NEON + '" stop-opacity=".35"/><stop offset="1" stop-color="' + NEON + '" stop-opacity="0"/><\/radialGradient><\/defs>' +
+      '<rect width="1200" height="460" fill="url(#g9sky)"/>' + binRain(1200, 460, 46) + grid(1200, 460, 300) +
+      rack(120, 120, 90, 200, true) + rack(230, 160, 70, 160, false) + rack(900, 130, 90, 190, false) + rack(1010, 170, 70, 150, true) +
+      '<circle cx="600" cy="200" r="190" fill="url(#g9glow)"/>' +
+      '<g class="g9-pulse"><path d="M600 70 L700 110 V200 Q700 280 600 330 Q500 280 500 200 V110Z" fill="#0d1a2e" stroke="' + NEON + '" stroke-width="8"/>' +
+      '<rect x="565" y="190" width="70" height="60" rx="8" fill="' + NEON + '"/><path d="M578 190 V170 Q600 140 622 170 V190" stroke="' + NEON + '" stroke-width="10" fill="none"/><circle cx="600" cy="215" r="8" fill="#05080f"/><rect x="596" y="218" width="8" height="18" fill="#05080f"/><\/g>' +
+      '<g transform="translate(820 360)">' + virus(.9) + '<\/g><g transform="translate(360 370)"><g transform="scale(1.2)">' + robot('happy') + '<\/g><\/g>' +
+      '<text x="600" y="420" text-anchor="middle" font-family="monospace" font-size="20" fill="' + NEON + '">&gt; mainframe.lock = TRUE <tspan class="g9-cursor">_<\/tspan><\/text><\/svg>';
+  },
+  avatar: function (mood) { return '<svg viewBox="-60 -76 120 134" aria-hidden="true">' + robot(mood) + '<\/svg>'; },
+  nodeIcon: function (st, i, s) {
+    var boss = st.k === 'boss', col = s ? NEON : (boss ? MG : CY);
+    var inner = boss && !s ? virus(.6) : '<rect x="-20" y="-12" width="40" height="30" rx="6" fill="' + col + '"/><path d="M-12 -12 V-24 Q0 -40 12 -24 V-12" stroke="' + col + '" stroke-width="7" fill="none"' + (s ? ' transform="rotate(-25 12 -12)"' : '') + '/><circle cy="0" r="4" fill="#05080f"/>';
+    var pins = ''; for (var k = -30; k <= 30; k += 15) pins += '<rect x="' + (k - 3) + '" y="-56" width="6" height="12" fill="#6b7a99"/><rect x="' + (k - 3) + '" y="44" width="6" height="12" fill="#6b7a99"/><rect x="-56" y="' + (k - 3) + '" width="12" height="6" fill="#6b7a99"/><rect x="44" y="' + (k - 3) + '" width="12" height="6" fill="#6b7a99"/>';
+    return '<svg viewBox="-60 -60 120 120">' + pins + '<rect x="-46" y="-46" width="92" height="92" rx="12" fill="#0d1a2e" stroke="' + col + '" stroke-width="4"/>' + inner + '<\/svg>';
+  },
+  scene: (function () {
+    var root, n, W, logEl, lines = [];
+    function log(t) { lines.push(t); lines = lines.slice(-2); logEl.innerHTML = ''; lines.forEach(function (l, k) { var e = document.createElementNS('http://www.w3.org/2000/svg', 'text'); e.setAttribute('x', 20); e.setAttribute('y', 130 + k * 17); e.setAttribute('font-family', 'monospace'); e.setAttribute('font-size', 13); e.setAttribute('fill', l.indexOf('DENIED') >= 0 || l.indexOf('FAILED') >= 0 ? RED : NEON); e.textContent = l; logEl.append(e); }); }
+    return {
+      init: function (el, ctx) {
+        root = el; n = ctx.n; W = ctx.W || 800; lines = [];
+        var area = W - 230, w = Math.min(30, area / n - 4), s = '';
+        for (var k = 0; k < n; k++) s += '<g class="g9-node" id="g9n' + k + '" transform="translate(' + (20 + k * (w + 4)) + ' 44)"><rect class="b" width="' + w + '" height="56" rx="4" fill="#2a0f1e" stroke="' + RED + '" stroke-width="2"/><rect x="' + (w / 2 - 3) + '" y="8" width="6" height="6" fill="' + RED + '"/>' + (w > 16 ? '<text x="' + (w / 2) + '" y="46" text-anchor="middle" font-family="monospace" font-size="10" fill="#cfe3ff">' + (k + 1) + '<\/text>' : '') + '<\/g>';
+        el.innerHTML = '<svg viewBox="0 0 ' + W + ' 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="' + W + '" height="170" fill="#060b16"/>' + grid(W, 170, 110) +
+          '<text x="20" y="30" font-family="monospace" font-size="13" fill="' + CY + '">// ' + ctx.title.toUpperCase() + ' — decrypt all blocks<\/text>' + s +
+          '<rect class="g9-scan" x="10" y="40" width="' + area + '" height="4" fill="' + NEON + '"/>' +
+          '<g id="g9log"><\/g>' +
+          '<g id="g9virus" style="transform:translate(' + (W - 110) + 'px,82px)"><g class="g9-pulse">' + virus(1) + '<\/g><\/g>' +
+          '<text class="g9-win" x="' + (W - 110) + '" y="156" text-anchor="middle" font-family="monospace" font-size="14" font-weight="900" fill="' + NEON + '">VIRUS DELETED<\/text><\/svg>';
+        logEl = el.querySelector('#g9log'); log('> boot sequence started_');
+      },
+      answer: function (ok, i, ctx) {
+        var nd = root.querySelector('#g9n' + i);
+        if (nd) { var b = nd.querySelector('rect.b'); b.setAttribute('fill', ok ? '#0c3324' : '#3a0a16'); b.setAttribute('stroke', ok ? NEON : RED); nd.querySelectorAll('rect')[1].setAttribute('fill', ok ? NEON : MG); }
+        var sc = Math.max(.25, 1 - .75 * ctx.correct / n);
+        root.querySelector('#g9virus').style.transform = 'translate(' + (W - 110) + 'px,82px) scale(' + sc + ')';
+        var cls = ok ? 'g9-ok' : 'g9-glitch';
+        root.classList.remove('g9-ok', 'g9-glitch'); void root.offsetWidth; root.classList.add(cls);
+        setTimeout(function () { root.classList.remove(cls); }, 700);
+        log(ok ? '> block ' + (i + 1) + ' decrypted ........ [OK]' : '> block ' + (i + 1) + ' ACCESS DENIED ... retry later');
+      },
+      finish: function (ctx, s) {
+        if (s >= 1) { root.querySelector('#g9virus').style.transform = 'translate(' + (W - 110) + 'px,82px) scale(0)'; root.classList.add('g9-done'); log('> SYSTEM RESTORED. ' + ctx.correct + '/' + n + ' blocks clean.'); }
+        else log('> REBOOT FAILED — try again.');
+      }
+    };
+  })(),
+  music: (function () {
+    var C = [['A', 'C', 'E'], ['F', 'A', 'C'], ['C', 'E', 'G'], ['G', 'B', 'D']], ARP = [['A4', 'C5', 'E5', 'A5'], ['F4', 'A4', 'C5', 'F5'], ['C5', 'E5', 'G5', 'C6'], ['G4', 'B4', 'D5', 'G5']];
+    var I = [0, 1, 2, 3, 2, 1, 0, 1, 0, 1, 2, 3, 2, 1, 2, 3], bass = [], arp = [];
+    for (var b = 0; b < 8; b++) {
+      var r = C[b % 4][0];
+      for (var k = 0; k < 16; k++) bass.push(r + (k % 2 ? 2 : 1));
+      I.forEach(function (i) { arp.push(ARP[b % 4][i]); });
+    }
+    var rest = Array(65).join('. ');
+    var lead = rest + 'E5 - - - D5 - C5 - B4 - C5 - - - A4 - | A4 - - - C5 - D5 - C5 - - - A4 - G4 - | G4 - - - E5 - - - D5 - C5 - D5 - E5 - | D5 - - - - - B4 - G4 - - - . . . .';
+    return {
+      step: .121, vol: .62, dvol: .4, echo: .363,
+      tracks: [
+        { seq: bass.join(' '), wave: 'sawtooth', vol: .07, s: .5, d: .08, r: .03, cut: 650 },
+        { seq: arp.join(' '), wave: 'square', vol: .022, s: .3, d: .06, r: .03, cut: 2600, echo: true },
+        { seq: lead, wave: 'sawtooth', vol: .04, s: .75, d: .1, r: .12, det: 9, cut: 3200, echo: true }
+      ],
+      drums: 'k . h . . . h . k . h . . . h . | k . h . . . h . k . h . . . h h | ' + Array(7).join('k . h . s . h . k . h k s . h h ')
+    };
+  })(),
+  css: css
+};
+var st = document.createElement('style'); st.textContent = T.css; document.head.append(st);
+return T;
+})();
+</script>
+<script>(function () {
+'use strict';
+var G = window.GAME, T = window.THEME;
+var byId = {}; G.items.forEach(function (it) { byId[it.id] = it; });
+var SKEY = 'tesla-review-g' + G.grade + '-v1';
+var S = {};
+try { S = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { S = {}; }
+S.stars = S.stars || {}; S.best = S.best || {}; S.missed = S.missed || []; S.pts = S.pts || 0; S.done = S.done || 0;
+S.missed = S.missed.filter(function (id) { return byId[id]; });
+function persist() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { } }
+var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function $(s, r) { return (r || document).querySelector(s); }
+function h(tag, props) {
+  var e = document.createElement(tag);
+  if (props) for (var k in props) {
+    var v = props[k]; if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
+  return e;
+}
+function add(e, c) {
+  if (c == null || c === false) return;
+  if (Array.isArray(c)) { c.forEach(function (x) { add(e, x); }); return; }
+  e.append(c.nodeType ? c : document.createTextNode(String(c)));
+}
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function fmt(n) { return n.toLocaleString('en-US'); }
+var SUBJ = { ICT: 'ICT', TECH: 'Technology' };
+var KIND = { mcq: 'Multiple choice', tf: 'True / False', boss: 'Boss · Written' };
+
+/* ---------------- sound ---------------- */
+var SFX = {
+  ctx: null,
+  ensure: function () {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone: function (f, t0, d, type, vol) {
+    var c = this.ctx, o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+    o.type = type || (T.sfx && T.sfx.wave) || 'triangle';
+    o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.16, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.05);
+  },
+  play: function (name) {
+    if (S.muted) return; var c = this.ensure(); if (!c) return;
+    var self = this, w = T.sfx && T.sfx.wave;
+    var seq = {
+      good: [[660, 0, .12], [880, .09, .2]],
+      bad: [[220, 0, .2, 'sawtooth', .09], [150, .13, .3, 'sawtooth', .08]],
+      combo: [[523, 0, .14], [659, .07, .14], [784, .14, .14], [1047, .21, .25]],
+      clear: [[523, 0, .18], [659, .12, .18], [784, .24, .18], [659, .36, .14], [784, .46, .18], [1047, .58, .45]],
+      fail: [[392, 0, .25], [349, .16, .25], [311, .32, .25], [262, .5, .5]],
+      click: [[520, 0, .05, 'square', .05]],
+      hint: [[880, 0, .08], [1175, .06, .12]]
+    }[name] || [];
+    seq.forEach(function (s) { self.tone(s[0], s[1], s[2], s[3] || w, s[4]); });
+  }
+};
+function wake() {
+  if (S.muted && S.musicOff) return;
+  var c = SFX.ensure(); MUSIC.start();
+  function hide() { document.querySelectorAll('.muhint').forEach(function (x) { x.remove(); }); }
+  if (c && c.state === 'running') hide(); else if (c && c.resume) c.resume().then(hide, function () { });
+}
+['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { document.addEventListener(ev, wake, { passive: true }); });
+
+/* ---------------- background music (synthesised, no audio files) ---------------- */
+var NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function noteFreq(n) {
+  var m = /^([A-G])([#b]?)(-?\d)$/.exec(n); if (!m) return 0;
+  var midi = 12 * (+m[3] + 1) + NOTE[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+var MUSIC = {
+  playing: false, timer: null, bus: null, song: null, step: 0, next: 0, rate: 1, noise: null,
+  compile: function (spec) {
+    var events = [], L = 0;
+    spec.tracks.forEach(function (tr, ti) {
+      var toks = tr.seq.split(/\s+/).filter(function (t) { return t && t !== '|'; }), last = null;
+      toks.forEach(function (t, i) {
+        if (t === '-') { if (last) last.len++; return; }
+        if (t === '.') { last = null; return; }
+        last = { at: i, len: 1, tr: ti, f: t.split('+').map(noteFreq) }; events.push(last);
+      });
+      L = Math.max(L, toks.length);
+    });
+    var drums = [];
+    if (spec.drums) spec.drums.split(/\s+/).filter(function (t) { return t && t !== '|'; }).forEach(function (t, i) { if (t !== '.') drums.push({ at: i, k: t }); L = Math.max(L, i + 1); });
+    var by = []; for (var i = 0; i < L; i++) by.push([]);
+    events.forEach(function (e) { by[e.at].push(e); });
+    drums.forEach(function (d) { by[d.at].push(d); });
+    return { L: L, by: by, spec: spec };
+  },
+  build: function (c) {
+    if (this.bus) return;
+    this.bus = c.createGain(); this.bus.gain.value = 0.0001; this.bus.connect(c.destination);
+    var d = c.createDelay(1); d.delayTime.value = (T.music.echo || .33); var fb = c.createGain(); fb.gain.value = .35;
+    var wet = c.createGain(); wet.gain.value = .45; d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(this.bus);
+    this.echoIn = d;
+    var len = c.sampleRate * .5, buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    this.noise = buf;
+    this.song = this.compile(T.music);
+  },
+  voice: function (c, tr, f, t, dur) {
+    var g = c.createGain(), out = g, vol = tr.vol || .08, a = tr.a || .01, s = tr.s == null ? .7 : tr.s, dc = tr.d || .15, r = tr.r || .08;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + a);
+    g.gain.exponentialRampToValueAtTime(Math.max(vol * s, .0002), t + a + dc);
+    g.gain.setValueAtTime(Math.max(vol * s, .0002), t + Math.max(a + dc, dur));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(a + dc, dur) + r);
+    var dets = tr.det ? [-tr.det, tr.det] : [0];
+    dets.forEach(function (dt) {
+      var o = c.createOscillator(); o.type = tr.wave || 'triangle'; o.frequency.setValueAtTime(f, t); o.detune.value = dt;
+      o.connect(g); o.start(t); o.stop(t + Math.max(a + dc, dur) + r + .05);
+    });
+    if (tr.cut) { var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = tr.cut; g.connect(lp); out = lp; }
+    out.connect(this.bus);
+    if (tr.echo) out.connect(this.echoIn);
+  },
+  drum: function (c, k, t) {
+    var v = (T.music.dvol || .4), g = c.createGain(); g.connect(this.bus);
+    if (k === 'k') {
+      var o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .14);
+      g.gain.setValueAtTime(v * .9, t); g.gain.exponentialRampToValueAtTime(.0001, t + .28); o.connect(g); o.start(t); o.stop(t + .3); return;
+    }
+    var n = c.createBufferSource(); n.buffer = this.noise; var hp = c.createBiquadFilter(); hp.type = 'highpass';
+    hp.frequency.value = k === 's' ? 1200 : 7000; n.connect(hp); hp.connect(g);
+    var dec = k === 's' ? .14 : k === 'o' ? .22 : .045, lv = k === 's' ? v * .45 : v * .22;
+    g.gain.setValueAtTime(lv, t); g.gain.exponentialRampToValueAtTime(.0001, t + dec); n.start(t); n.stop(t + dec + .02);
+    if (k === 's') { var o2 = c.createOscillator(), g2 = c.createGain(); o2.type = 'triangle'; o2.frequency.value = 190; g2.gain.setValueAtTime(v * .3, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .08); o2.connect(g2); g2.connect(this.bus); o2.start(t); o2.stop(t + .1); }
+  },
+  tick: function () {
+    var c = SFX.ctx, self = this, sd = this.song.spec.step / this.rate;
+    while (this.next < c.currentTime + .15) {
+      this.song.by[this.step].forEach(function (e) {
+        if (e.k) self.drum(c, e.k, self.next);
+        else { var tr = self.song.spec.tracks[e.tr]; e.f.forEach(function (f) { if (f) self.voice(c, tr, f, self.next, e.len * sd * .95); }); }
+      });
+      this.next += sd; this.step = (this.step + 1) % this.song.L;
+    }
+  },
+  start: function () {
+    if (!T.music || S.musicOff || this.playing || document.hidden) return;
+    var c = SFX.ensure(); if (!c) return;
+    this.build(c); this.playing = true; this.step = 0; this.next = c.currentTime + .1;
+    this.bus.gain.cancelScheduledValues(c.currentTime); this.bus.gain.setValueAtTime(.0001, c.currentTime);
+    this.bus.gain.exponentialRampToValueAtTime(T.music.vol || .5, c.currentTime + 1.5);
+    var self = this; this.timer = setInterval(function () { self.tick(); }, 30); this.tick();
+  },
+  stop: function () {
+    if (!this.playing) return; var c = SFX.ctx; this.playing = false; clearInterval(this.timer);
+    this.bus.gain.cancelScheduledValues(c.currentTime); this.bus.gain.setValueAtTime(this.bus.gain.value, c.currentTime);
+    this.bus.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .3);
+  },
+  setRate: function (r) { this.rate = r; }
+};
+document.addEventListener('visibilitychange', function () { if (document.hidden) MUSIC.stop(); else MUSIC.start(); });
+
+/* ---------------- confetti ---------------- */
+var FX = {
+  cv: null, c: null, parts: [], run: false,
+  init: function () {
+    this.cv = h('canvas', { id: 'fx' }); document.body.append(this.cv); this.c = this.cv.getContext('2d');
+    var self = this; function rs() { self.cv.width = innerWidth * devicePixelRatio; self.cv.height = innerHeight * devicePixelRatio; }
+    rs(); addEventListener('resize', rs);
+  },
+  burst: function (x, y, n, colors) {
+    if (REDUCED) return; var d = devicePixelRatio; colors = colors || T.confetti;
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 7;
+      this.parts.push({ x: x * d, y: y * d, vx: Math.cos(a) * sp * d, vy: (Math.sin(a) * sp - 5) * d, r: (3 + Math.random() * 5) * d, col: colors[i % colors.length], life: 55 + Math.random() * 45, rot: Math.random() * 6, vr: (Math.random() - .5) * .3, sq: Math.random() < .55 });
+    }
+    if (!this.run) { this.run = true; var self = this; requestAnimationFrame(function () { self.step(); }); }
+  },
+  step: function () {
+    var c = this.c, d = devicePixelRatio, self = this; c.clearRect(0, 0, this.cv.width, this.cv.height);
+    this.parts = this.parts.filter(function (p) { return p.life > 0; });
+    this.parts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += .25 * d; p.vx *= .99; p.rot += p.vr; p.life--;
+      c.save(); c.globalAlpha = Math.min(1, p.life / 30); c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = p.col;
+      if (p.sq) c.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); else { c.beginPath(); c.arc(0, 0, p.r, 0, 7); c.fill(); }
+      c.restore();
+    });
+    if (this.parts.length) requestAnimationFrame(function () { self.step(); }); else this.run = false;
+  },
+  rain: function () { var self = this; for (var i = 0; i < 6; i++) setTimeout(function () { self.burst(Math.random() * innerWidth, innerHeight * .22, 45); }, i * 170); }
+};
+function floater(text, x, y, color) {
+  var f = h('div', { class: 'floater' }, text); f.style.left = (x - 30) + 'px'; f.style.top = (y - 20) + 'px';
+  if (color) f.style.color = color; document.body.append(f); setTimeout(function () { f.remove(); }, 1200);
+}
+function combo(text) {
+  if (REDUCED) return; var c = h('div', { class: 'combo' }, text); document.body.append(c); setTimeout(function () { c.remove(); }, 1150);
+}
+
+/* ---------------- screens ---------------- */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  window.scrollTo(0, 0);
+}
+function soundBtn() {
+  var b = h('button', { class: 'iconbtn sndbtn', 'aria-label': 'Sound effects on/off', title: 'Sound effects on/off' }, S.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A');
+  b.addEventListener('click', function () { S.muted = !S.muted; persist(); document.querySelectorAll('.sndbtn').forEach(function (x) { x.textContent = S.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A'; }); if (!S.muted) SFX.play('click'); });
+  var m = h('button', { class: 'iconbtn musbtn' + (S.musicOff ? ' off' : ''), 'aria-label': 'Music on/off', title: 'Music on/off' }, '\uD83C\uDFB5');
+  m.addEventListener('click', function (ev) {
+    ev.stopPropagation(); S.musicOff = !S.musicOff; persist();
+    document.querySelectorAll('.musbtn').forEach(function (x) { x.classList.toggle('off', !!S.musicOff); });
+    if (S.musicOff) MUSIC.stop(); else MUSIC.start();
+  });
+  return [m, b];
+}
+function stageName(i) { return T.stageNames[i] || (T.stageWord + ' ' + (i + 1)); }
+function stageSub(st) {
+  return SUBJ[st.s] + ' · ' + (st.k === 'boss' ? 'Boss: written questions' : KIND[st.k]) + ' · ' + st.items.length + ' Qs';
+}
+function totalStars() { var t = 0; for (var k in S.stars) t += S.stars[k]; return t; }
+function starStr(n) { var s = ''; for (var i = 0; i < 3; i++) s += i < n ? '★' : '☆'; return s; }
+
+/* ---------------- title ---------------- */
+function renderTitle() {
+  var sc = $('#title'); sc.innerHTML = '';
+  sc.append(
+    h('div', { class: 'hero', html: T.hero() }),
+    h('a', { class: 'backlink', href: '../index.html' }, '← All grades'),
+    h('div', { class: 'topright' }, soundBtn()),
+    h('div', { class: 'title-card' },
+      h('span', { class: 'grade' }, 'Grade ' + G.grade + ' · ICT + Technology'),
+      h('h1', null, T.title),
+      h('p', { class: 'tag' }, T.tagline),
+      h('div', { class: 'menu' },
+        h('button', { class: 'btn', onclick: function () { SFX.play('click'); openMap(); } }, '▶  ' + T.startLabel),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn alt', onclick: quickMix }, '⚡ Quick Mix (15)'),
+          h('button', { class: 'btn alt', onclick: mistakes, disabled: S.missed.length ? null : 'disabled' }, '🔁 Fix Mistakes (' + S.missed.length + ')')),
+        h('button', { class: 'btn alt', onclick: function () { renderBook(); show('book'); } }, '📖 Answer Book — all questions & answers')),
+      h('div', { class: 'stats' },
+        h('span', null, '⭐ ', h('b', null, totalStars() + '/' + G.stages.length * 3)),
+        h('span', null, T.currencyIcon + ' ', h('b', null, fmt(S.pts)), ' ' + T.currency),
+        h('span', null, '✅ ', h('b', null, fmt(S.done)), ' answered')),
+      S.musicOff || (SFX.ctx && SFX.ctx.state === 'running') ? null : h('div', { class: 'muhint' }, '🎵 Tap anywhere to start the music'),
+      h('details', { style: 'margin-top:14px;text-align:left;color:var(--panel-muted)' },
+        h('summary', { style: 'cursor:pointer;font-weight:800' }, 'How to play'),
+        h('ul', { style: 'line-height:1.6;margin:8px 0 0;padding-left:20px' },
+          h('li', null, T.howto),
+          h('li', null, 'Every question comes from your Semester 1 ICT and Technology papers. Written questions are turned into "Boss" multiple-choice questions.'),
+          h('li', null, 'After each answer you see the correct answer and WHY. Read it — that is how you learn!'),
+          h('li', null, 'Streaks give bonus ' + T.currency + '. Use ' + T.lifeline.icon + ' ' + T.lifeline.name + ' (2 per round) to remove two wrong answers.'),
+          h('li', null, 'Wrong answers go to "Fix Mistakes" so you can practise them again. Keys: 1–4 or A–D to answer, Enter for next.')))),
+    h('footer', { class: 'credit' }, 'Tesla Education · Semester 1 review · progress is saved on this device only'));
+}
+
+/* ---------------- map ---------------- */
+function renderMap() {
+  var sc = $('#map'); sc.innerHTML = '';
+  var n = G.stages.length, gap = 165, top = 110, H = top * 2 + (n - 1) * gap;
+  var xs = [50, 26, 72, 30, 70, 28, 66, 40, 60];
+  var pts = G.stages.map(function (_, i) {
+    var row = T.mapUp ? (n - 1 - i) : i;
+    return { x: xs[i % xs.length], y: top + row * gap };
+  });
+  var next = -1; for (var i = 0; i < n; i++) if (!S.stars[i]) { next = i; break; }
+  var board = h('div', { class: 'mapboard' }); board.style.height = H + 'px';
+  var d = 'M' + pts[0].x + ' ' + pts[0].y;
+  for (i = 1; i < n; i++) { var a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2; d += ' C' + a.x + ' ' + my + ' ' + b.x + ' ' + my + ' ' + b.x + ' ' + b.y; }
+  board.innerHTML = '<svg class="mapsvg" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="' + T.mapPath.color + '" stroke-width="' + T.mapPath.width + '" stroke-dasharray="' + T.mapPath.dash + '" stroke-linecap="round" vector-effect="non-scaling-stroke"/><\/svg>';
+  G.stages.forEach(function (st, i) {
+    var stars = S.stars[i] || 0;
+    var starsEl = h('div', { class: 'stars' });
+    for (var k = 0; k < 3; k++) starsEl.append(h('span', { class: k < stars ? '' : 'off' }, '★'));
+    var node = h('button', { class: 'node' + (i === next ? ' next' : ''), 'aria-label': stageName(i) + ', ' + stageSub(st) + ', ' + stars + ' stars', onclick: function () { stageModal(i); } },
+      h('div', { class: 'ico', html: T.nodeIcon(st, i, stars) }),
+      h('div', { class: 'lbl' }, (i + 1) + '. ' + stageName(i), h('small', null, stageSub(st))),
+      starsEl);
+    node.style.left = pts[i].x + '%'; node.style.top = pts[i].y + 'px';
+    board.append(node);
+  });
+  sc.append(
+    h('div', { class: 'maphead' },
+      h('button', { class: 'iconbtn', 'aria-label': 'Game menu', title: 'Game menu', onclick: function () { renderTitle(); show('title'); } }, '←'),
+      h('h2', null, T.mapTitle),
+      h('a', { class: 'iconbtn', href: '../index.html', 'aria-label': 'All grades', title: 'All grades' }, '🏠'),
+      h('span', { class: 'chip' }, '⭐ ' + totalStars() + '/' + n * 3), soundBtn()),
+    h('div', { class: 'legend' },
+      h('span', { class: 'chip ict' }, 'ICT'), h('span', { class: 'chip tech' }, 'Technology'),
+      h('span', { class: 'chip tf' }, 'True/False'), h('span', { class: 'chip boss' }, 'Boss = written questions')),
+    board,
+    h('footer', { class: 'credit' }, T.mapHint));
+}
+function openMap() {
+  renderMap(); show('map');
+  var nx = $('#map .node.next') || (T.mapUp ? $('#map .node') : null);
+  if (nx) setTimeout(function () { var r = nx.getBoundingClientRect(); window.scrollTo(0, Math.max(0, r.top + window.scrollY - innerHeight / 2)); }, 30);
+}
+function stageModal(i) {
+  SFX.play('click');
+  var st = G.stages[i], m = $('#modal'), box = $('.box', m); box.innerHTML = '';
+  box.append(
+    h('div', { style: 'width:110px;height:110px;margin:0 auto', html: T.nodeIcon(st, i, S.stars[i] || 0) }),
+    h('h3', null, stageName(i)),
+    h('div', null, h('span', { class: 'chip ' + (st.s === 'ICT' ? 'ict' : 'tech') }, SUBJ[st.s]), ' ',
+      h('span', { class: 'chip ' + (st.k === 'boss' ? 'boss' : st.k === 'tf' ? 'tf' : '') }, st.k === 'boss' ? 'Boss · written questions' : KIND[st.k])),
+    h('p', null, st.items.length + ' questions · best: ' + starStr(S.stars[i] || 0) + (S.best[i] ? ' · ' + fmt(S.best[i]) + ' ' + T.currency : '')),
+    h('p', { style: 'font-size:14px' }, st.k === 'boss' ? T.bossIntro : st.k === 'tf' ? 'Decide if each statement is TRUE or FALSE. Read the situation carefully!' : 'Choose the ONE correct answer.'),
+    h('div', { class: 'acts' },
+      h('button', { class: 'btn alt', onclick: closeModal }, 'Back'),
+      h('button', { class: 'btn', onclick: function () { closeModal(); startStage(i); } }, '▶ Play')));
+  m.classList.add('on');
+}
+function closeModal() { $('#modal').classList.remove('on'); }
+
+/* ---------------- runs ---------------- */
+var R = null;
+function orderItems(ids, kind) {
+  if (kind === 'tf') {
+    var groups = [], seen = {};
+    ids.forEach(function (id) { var g = byId[id].grp; if (!seen[g]) { seen[g] = []; groups.push(seen[g]); } seen[g].push(id); });
+    return [].concat.apply([], shuffle(groups));
+  }
+  if (kind === 'boss') return ids.slice();
+  return shuffle(ids);
+}
+function startStage(i) {
+  var st = G.stages[i];
+  startRun({ stage: i, title: stageName(i), ids: orderItems(st.items, st.k), kind: st.k });
+}
+function quickMix() {
+  SFX.play('click');
+  startRun({ stage: null, title: 'Quick Mix', ids: shuffle(G.items.map(function (x) { return x.id; })).slice(0, 15), kind: 'mix' });
+}
+function mistakes() {
+  if (!S.missed.length) return; SFX.play('click');
+  startRun({ stage: null, title: 'Fix My Mistakes', ids: shuffle(S.missed).slice(0, 20), kind: 'mistakes' });
+}
+function startRun(cfg) {
+  R = { cfg: cfg, q: cfg.ids.map(function (id) { return byId[id]; }), i: 0, score: 0, streak: 0, bestStreak: 0, correct: 0, wrong: [],
+    lives: T.lives || 0, ll: 2, locked: false, used: false };
+  MUSIC.setRate(cfg.kind === 'boss' ? 1.12 : 1);
+  show('play'); buildPlay(); R.W = sceneW(); T.scene.init($('#scene'), sctx()); renderQ();
+}
+function sceneW() { var s = $('#scene'); if (!s || !s.clientHeight) return 800; return Math.max(400, Math.min(1000, Math.round(170 * s.clientWidth / s.clientHeight))); }
+function sctx() { return { W: R.W, n: R.q.length, i: R.i, correct: R.correct, stage: R.cfg.stage, title: R.cfg.title, lives: R.lives, score: R.score, kind: R.cfg.kind }; }
+function buildPlay() {
+  var sc = $('#play'); sc.innerHTML = '';
+  sc.append(
+    h('div', { class: 'hud' },
+      h('button', { class: 'iconbtn', 'aria-label': 'Quit to map', title: 'Quit', onclick: function () { quitRun(false); } }, '✕'),
+      h('div', { class: 'sname' }, R.cfg.title),
+      h('span', { class: 'pill', id: 'hcount' }, ''),
+      T.lives ? h('span', { class: 'pill hearts', id: 'hlives' }, '') : null,
+      h('span', { class: 'pill streak', id: 'hstreak', title: 'Streak' }, ''),
+      h('span', { class: 'pill', id: 'hscore' }, ''),
+      soundBtn(),
+      h('div', { class: 'progress' }, h('i', { id: 'hprog' }))),
+    h('div', { class: 'scene', id: 'scene' }),
+    h('div', { class: 'qcard', id: 'qcard', 'aria-live': 'polite' }));
+  updHud();
+}
+function updHud() {
+  $('#hcount').textContent = 'Q ' + Math.min(R.i + 1, R.q.length) + '/' + R.q.length;
+  $('#hscore').textContent = T.currencyIcon + ' ' + fmt(R.score);
+  var s = $('#hstreak'); s.textContent = '🔥 ' + R.streak; s.classList.toggle('hot', R.streak >= 3);
+  if (T.lives) { var l = ''; for (var k = 0; k < T.lives; k++) l += k < R.lives ? T.livesIcon : '🖤'; $('#hlives').textContent = l; }
+  $('#hprog').style.width = (100 * R.i / R.q.length) + '%';
+}
+function renderBlocks(blocks) {
+  var d = h('div', { class: 'qbody' });
+  blocks.forEach(function (b) {
+    var t = b[0], c = b[1];
+    if (t === 'p') d.append(h('p', null, c));
+    else if (t === 'code') d.append(h('pre', null, h('code', null, c)));
+    else if (t === 'img') d.append(h('img', { src: c, alt: 'Diagram from the exam paper', loading: 'lazy' }));
+    else if (t === 'table') {
+      var tb = h('table'); c.forEach(function (r) { var tr = h('tr'); r.forEach(function (cell) { tr.append(h('td', { style: 'white-space:pre-line' }, cell)); }); tb.append(tr); });
+      d.append(tb);
+    }
+  });
+  return d;
+}
+function subjChip(it) { return h('span', { class: 'chip ' + (it.s === 'ICT' ? 'ict' : 'tech') }, SUBJ[it.s]); }
+function kindChip(it) { return h('span', { class: 'chip ' + (it.k === 'boss' ? 'boss' : it.k === 'tf' ? 'tf' : '') }, KIND[it.k]); }
+function promptEl(it) {
+  if (it.k === 'tf') return h('div', { class: 'prompt' }, h('span', { class: 'lbl' }, 'Statement ' + it.src.split(' ')[1] + ' — True or False?'), it.prompt);
+  if (it.k === 'boss') return h('div', { class: 'prompt' }, h('span', { class: 'lbl' }, '👑 Boss question · from written ' + it.src), it.prompt);
+  return null;
+}
+function optContent(it, text) { return it.code ? h('pre', null, text) : text; }
+function renderQ() {
+  var it = R.q[R.i], card = $('#qcard'); card.innerHTML = '';
+  R.locked = false; R.used = false;
+  R.order = it.k === 'tf' ? [0, 1] : shuffle(it.opts.map(function (_, i) { return i; }));
+  var opts = h('div', { class: 'opts' + (it.k === 'tf' ? ' tf' : '') });
+  R.order.forEach(function (oi, di) {
+    var label = it.k === 'tf' ? '' : 'ABCD'[di];
+    var b = h('button', { class: 'opt', 'data-oi': oi, onclick: function () { answer(oi, b); } },
+      h('span', { class: 'k' }, label), h('span', { class: 't' }, it.k === 'tf' ? (oi === 0 ? '✔ TRUE' : '✖ FALSE') : optContent(it, it.opts[oi])));
+    opts.append(b);
+  });
+  var tools = h('div', { class: 'tools' });
+  if (it.k !== 'tf') tools.append(h('button', { class: 'btn alt', id: 'll', style: 'padding:8px 14px;font-size:15px', disabled: R.ll > 0 ? null : 'disabled', onclick: lifeline }, T.lifeline.icon + ' ' + T.lifeline.name + ' ×' + R.ll));
+  tools.append(h('span', { class: 'hint' }, it.k === 'tf' ? 'Keys: T / F' : 'Keys: 1–4 or A–D'));
+  add(card, [
+    h('div', { class: 'qmeta' }, subjChip(it), kindChip(it), h('span', { class: 'qno' }, 'Exam ' + it.src)),
+    renderBlocks(it.body), promptEl(it), opts, tools,
+    h('div', { class: 'feedback', id: 'fb' })]);
+  updHud();
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'pop .3s ease';
+}
+function lifeline() {
+  if (R.locked || R.ll <= 0) return;
+  var it = R.q[R.i]; var wrong = shuffle(it.opts.map(function (_, i) { return i; }).filter(function (i) { return i !== it.ans; })).slice(0, 2);
+  document.querySelectorAll('#qcard .opt').forEach(function (b) { if (wrong.indexOf(+b.dataset.oi) >= 0) { b.classList.add('gone'); b.disabled = true; } });
+  R.ll--; R.used = true; SFX.play('hint');
+  var l = $('#ll'); l.disabled = true; l.textContent = T.lifeline.icon + ' ' + T.lifeline.name + ' ×' + R.ll;
+}
+function answer(oi, btn) {
+  if (R.locked) return; R.locked = true;
+  var it = R.q[R.i], ok = oi === it.ans;
+  S.done++;
+  var rect = btn.getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+  document.querySelectorAll('#qcard .opt').forEach(function (b) {
+    b.disabled = true; var o = +b.dataset.oi;
+    if (o === it.ans) b.classList.add('good'); else if (o === oi) b.classList.add('bad');
+  });
+  if ($('#ll')) $('#ll').disabled = true;
+  if (ok) {
+    R.correct++; R.streak++; R.bestStreak = Math.max(R.bestStreak, R.streak);
+    var pts = (R.used ? 50 : 100) + Math.min(R.streak - 1, 5) * 20; R.score += pts;
+    floater('+' + pts, cx, cy); FX.burst(cx, cy, 26);
+    if ([3, 5, 8, 12, 15, 20].indexOf(R.streak) >= 0) { combo(R.streak + ' ' + T.comboWord + '!'); SFX.play('combo'); } else SFX.play('good');
+    var mi = S.missed.indexOf(it.id); if (mi >= 0) S.missed.splice(mi, 1);
+  } else {
+    R.streak = 0; R.wrong.push(it.id); if (S.missed.indexOf(it.id) < 0) S.missed.push(it.id);
+    if (T.lives) R.lives = Math.max(0, R.lives - 1);
+    SFX.play('bad');
+  }
+  persist();
+  T.scene.answer(ok, R.i, sctx());
+  var correctText = it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : 'ABCD'[R.order.indexOf(it.ans)] + '. ' + it.opts[it.ans];
+  var last = R.i === R.q.length - 1;
+  var fb = $('#fb'); fb.className = 'feedback on ' + (ok ? 'good' : 'bad'); fb.innerHTML = '';
+  fb.append(
+    h('div', { class: 'av', html: T.avatar(ok ? 'happy' : 'sad') }),
+    h('div', { class: 'fb' },
+      h('h4', null, ok ? pick(T.say.good) : pick(T.say.bad)),
+      ok ? null : h('p', { class: 'ans' }, 'Correct answer: ', it.code && it.k !== 'tf' ? h('pre', { style: 'margin:6px 0' }, correctText) : correctText),
+      h('p', { class: 'why' }, h('b', null, 'Why?'), it.exp),
+      h('button', { class: 'btn next', id: 'nextbtn', onclick: next }, last ? '🏁 Finish' : 'Next ▶')));
+  updHud();
+  $('#hprog').style.width = (100 * (R.i + 1) / R.q.length) + '%';
+  setTimeout(function () { var n = $('#nextbtn'); if (n) { n.focus({ preventScroll: true }); fb.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'nearest' }); } }, 60);
+}
+function next() {
+  if (!R || !R.locked) return;
+  SFX.play('click');
+  if (T.lives && R.lives <= 0) { knockedOut(); return; }
+  if (R.i >= R.q.length - 1) { finishRun(); return; }
+  R.i++; renderQ(); window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+}
+function knockedOut() {
+  var m = $('#modal'), box = $('.box', m); box.innerHTML = '';
+  box.append(h('div', { style: 'width:110px;height:110px;margin:0 auto', html: T.avatar('sad') }),
+    h('h3', null, T.koTitle), h('p', null, T.koText),
+    h('div', { class: 'acts' },
+      h('button', { class: 'btn alt', onclick: function () { closeModal(); quitRun(true); } }, 'Quit'),
+      h('button', { class: 'btn', onclick: function () { closeModal(); R.lives = T.lives; R.score = Math.max(0, R.score - 300); updHud(); next(); } }, T.reviveLabel + ' (−300)')));
+  m.classList.add('on');
+}
+function quitRun(force) {
+  if (!force && R && R.i > 0 && !confirmQuit()) return;
+  R = null; openMap();
+}
+function confirmQuit() { return window.confirm('Leave this round? Your progress in this round will be lost.'); }
+function finishRun() {
+  var n = R.q.length, acc = R.correct / n;
+  var stars = acc >= .9 ? 3 : acc >= .7 ? 2 : acc >= .4 ? 1 : 0;
+  var st = R.cfg.stage, isNewBest = false;
+  if (st != null) {
+    if (stars > (S.stars[st] || 0)) S.stars[st] = stars;
+    if (R.score > (S.best[st] || 0)) { S.best[st] = R.score; isNewBest = true; }
+  }
+  S.pts += R.score; persist();
+  T.scene.finish(sctx(), stars);
+  SFX.play(stars >= 1 ? 'clear' : 'fail');
+  var run = R;
+  setTimeout(function () { renderResult(run, stars, isNewBest); show('result'); if (stars >= 2) FX.rain(); }, 1100);
+}
+function renderResult(run, stars, isNewBest) {
+  var sc = $('#result'); sc.innerHTML = '';
+  var bs = h('div', { class: 'bigstars', 'aria-label': stars + ' stars' }, h('span', null, '★'), h('span', null, '★'), h('span', null, '★'));
+  var missed = h('div', { class: 'missed' });
+  if (run.wrong.length) {
+    missed.append(h('h3', null, '📝 Review what you missed (' + run.wrong.length + ')'));
+    run.wrong.forEach(function (id) {
+      var it = byId[id];
+      missed.append(h('details', null,
+        h('summary', null, '[' + SUBJ[it.s] + ' ' + it.src + '] ' + shortQ(it)),
+        renderBlocks(it.body), promptEl(it),
+        h('div', { class: 'ca' }, '✔ ', it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : optContent(it, it.opts[it.ans])),
+        h('div', { style: 'color:var(--panel-muted);line-height:1.45' }, it.exp)));
+    });
+  }
+  var st = run.cfg.stage, hasNext = st != null && st < G.stages.length - 1;
+  sc.append(h('div', { class: 'wrap' }, h('div', { class: 'result' },
+    h('div', { style: 'width:120px;height:120px;margin:0 auto', html: T.avatar(stars >= 1 ? 'happy' : 'sad') }),
+    h('h2', null, stars >= 1 ? pick(T.say.clear) : pick(T.say.fail)),
+    h('div', null, run.cfg.title + (isNewBest ? ' · 🏆 New best!' : '')),
+    bs,
+    h('div', { class: 'rgrid' },
+      h('div', null, h('b', null, run.correct + '/' + run.q.length), h('small', null, 'correct')),
+      h('div', null, h('b', null, fmt(run.score)), h('small', null, T.currency)),
+      h('div', null, h('b', null, '🔥 ' + run.bestStreak), h('small', null, 'best streak'))),
+    stars < 3 ? h('p', { style: 'color:var(--panel-muted);margin:4px 0' }, stars === 0 ? 'Read the explanations below, then try again — you need 40% for 1 star.' : 'Get 90% or more for 3 stars!') : null,
+    missed,
+    h('div', { class: 'acts' },
+      h('button', { class: 'btn alt', onclick: function () { openMap(); } }, '🗺 Map'),
+      st != null ? h('button', { class: 'btn alt', onclick: function () { startStage(st); } }, '🔁 Retry') :
+        h('button', { class: 'btn alt', onclick: function () { run.cfg.kind === 'mistakes' ? mistakes() : quickMix(); } }, '🔁 Again'),
+      hasNext ? h('button', { class: 'btn', onclick: function () { startStage(st + 1); } }, 'Next: ' + stageName(st + 1) + ' ▶') :
+        h('button', { class: 'btn', onclick: function () { renderTitle(); show('title'); } }, '☰ Menu')))));
+  setTimeout(function () { var sp = bs.querySelectorAll('span'); for (var k = 0; k < stars; k++) (function (k) { setTimeout(function () { sp[k].classList.add('lit'); SFX.play('hint'); }, k * 330); })(k); }, 250);
+}
+function shortQ(it) {
+  var t = it.prompt || (it.body[0] && it.body[0][1]) || '';
+  return t.length > 110 ? t.slice(0, 107) + '…' : t;
+}
+
+/* ---------------- answer book ---------------- */
+var bookFilter = 'all', bookQuery = '';
+function renderBook() {
+  var sc = $('#book'); sc.innerHTML = '';
+  var list = h('div');
+  var input = h('input', { type: 'search', placeholder: 'Search a word, e.g. "binary", "CSS", "flowchart"…', value: bookQuery });
+  input.addEventListener('input', function () { bookQuery = input.value; fill(); });
+  var fbtns = h('div', { class: 'filters' });
+  [['all', 'All'], ['ICT', 'ICT'], ['TECH', 'Technology'], ['boss', 'Boss (written)'], ['missed', 'My mistakes']].forEach(function (f) {
+    fbtns.append(h('button', { class: 'fbtn' + (bookFilter === f[0] ? ' on' : ''), onclick: function () { bookFilter = f[0]; renderBook(); } }, f[1]));
+  });
+  function fill() {
+    list.innerHTML = ''; var q = bookQuery.trim().toLowerCase(), count = 0;
+    G.stages.forEach(function (st, si) {
+      var items = st.items.map(function (id) { return byId[id]; }).filter(function (it) {
+        if (bookFilter === 'ICT' || bookFilter === 'TECH') { if (it.s !== bookFilter) return false; }
+        if (bookFilter === 'boss' && it.k !== 'boss') return false;
+        if (bookFilter === 'missed' && S.missed.indexOf(it.id) < 0) return false;
+        if (q) { var txt = JSON.stringify([it.body, it.prompt, it.opts, it.exp]).toLowerCase(); if (txt.indexOf(q) < 0) return false; }
+        return true;
+      });
+      if (!items.length) return;
+      list.append(h('div', { class: 'bstage' }, (si + 1) + '. ' + stageName(si) + ' — ' + stageSub(st)));
+      var lastBody = null;
+      items.forEach(function (it) {
+        count++;
+        var bodyKey = JSON.stringify(it.body);
+        var showBody = !(it.k !== 'mcq' && bodyKey === lastBody); lastBody = bodyKey;
+        list.append(h('div', { class: 'bitem' },
+          h('div', { class: 'qmeta' }, subjChip(it), kindChip(it), h('span', { class: 'qno' }, 'Exam ' + it.src)),
+          showBody ? renderBlocks(it.body) : h('p', { style: 'color:var(--card-muted);margin:0 0 6px;font-size:14px' }, '(same situation as above)'),
+          promptEl(it),
+          it.k === 'tf' ? null : h('ol', { type: 'A', style: 'margin:8px 0 0;padding-left:26px;line-height:1.5' }, it.opts.map(function (o, oi) {
+            return h('li', { style: oi === it.ans ? 'font-weight:800;color:var(--good)' : 'color:var(--card-muted)' }, optContent(it, o));
+          })),
+          h('div', { class: 'bans' }, h('b', null, '✔ Answer: '), it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : optContent(it, it.opts[it.ans]),
+            h('p', { class: 'bexp' }, it.exp))));
+      });
+    });
+    if (!count) list.append(h('div', { class: 'empty' }, 'No questions match.'));
+  }
+  fill();
+  sc.append(
+    h('div', { class: 'maphead' },
+      h('button', { class: 'iconbtn', 'aria-label': 'Game menu', title: 'Game menu', onclick: function () { renderTitle(); show('title'); } }, '←'),
+      h('h2', null, '📖 Answer Book'), soundBtn()),
+    h('div', { class: 'book' },
+      h('p', { style: 'color:var(--page-ink,#fff);opacity:.85;margin:4px 0 12px' }, 'Every question with its correct answer and the reason. In the exam, Boss questions are written answers — learn the key points in the explanation.'),
+      h('div', { class: 'filters' }, input), fbtns, list));
+}
+
+/* ---------------- keys ---------------- */
+document.addEventListener('keydown', function (e) {
+  if ($('#modal').classList.contains('on')) { if (e.key === 'Escape') closeModal(); return; }
+  if (!$('#play').classList.contains('on') || !R) return;
+  if (e.target && e.target.tagName === 'INPUT') return;
+  var k = e.key.toLowerCase(), it = R.q[R.i];
+  if (!R.locked) {
+    var idx = -1;
+    if (it.k === 'tf') { if (k === 't' || k === '1') idx = 0; if (k === 'f' || k === '2') idx = 1; }
+    else { idx = '1234'.indexOf(k); if (idx < 0) idx = 'abcd'.indexOf(k); }
+    if (idx >= 0) { var b = document.querySelectorAll('#qcard .opt')[idx]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+  } else if ((k === 'enter' || k === ' ') && document.activeElement && document.activeElement.id !== 'nextbtn') { e.preventDefault(); next(); }
+});
+
+/* ---------------- boot ---------------- */
+document.title = T.title + ' · Grade ' + G.grade + ' Review';
+FX.init();
+var modal = h('div', { class: 'modal', id: 'modal', role: 'dialog', 'aria-modal': 'true', onclick: function (e) { if (e.target === modal) closeModal(); } }, h('div', { class: 'box' }));
+document.body.append(modal);
+renderTitle(); show('title');
+if (!S.musicOff) { MUSIC.start(); setTimeout(function () { if (SFX.ctx && SFX.ctx.state === 'running') document.querySelectorAll('.muhint').forEach(function (x) { x.remove(); }); }, 400); }
+window.__game = { MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) { var b = document.querySelector('#qcard .opt[data-oi="' + oi + '"]'); if (b) b.click(); }, next: next, R: function () { return R; } };
+})();
+</script>
+</body>
+</html>

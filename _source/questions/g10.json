@@ -1,0 +1,1784 @@
+{
+ "grade": 10,
+ "items": [
+  {
+   "id": "ICT10-Q1",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q1",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "The list [5, 1, 4, 2] is sorted into ascending order with bubble sort. What is the list after the FIRST pass?"
+    ]
+   ],
+   "opts": [
+    "[1, 4, 2, 5]",
+    "[1, 5, 4, 2]",
+    "[1, 2, 4, 5]",
+    "[5, 4, 2, 1]"
+   ],
+   "ans": 0,
+   "exp": "Compare-and-swap pairs: (5,1) swap, (5,4) swap, (5,2) swap, giving [1, 4, 2, 5]; the largest value has moved to the end."
+  },
+  {
+   "id": "ICT10-Q2",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q2",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A shop stores its stock in a dictionary. What is printed by this program?"
+    ],
+    [
+     "code",
+     "stock = {\"pen\": 12, \"ruler\": 5}\nstock[\"ruler\"] = stock[\"ruler\"] + 3\nprint(stock[\"ruler\"])"
+    ]
+   ],
+   "opts": [
+    "3",
+    "5",
+    "8",
+    "15"
+   ],
+   "ans": 2,
+   "exp": "The value for the key \"ruler\" changes from 5 to 5 + 3 = 8."
+  },
+  {
+   "id": "ICT10-Q3",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q3",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A cinema stores its seat map as a 2D list. What is printed by this program?"
+    ],
+    [
+     "code",
+     "seats = [[\"A1\", \"A2\", \"A3\"],\n         [\"B1\", \"B2\", \"B3\"]]\nprint(seats[1][0])"
+    ]
+   ],
+   "opts": [
+    "B1",
+    "A2",
+    "A1",
+    "B2"
+   ],
+   "ans": 0,
+   "exp": "seats[1] is the second row [\"B1\", \"B2\", \"B3\"]; index [0] is its first item, B1."
+  },
+  {
+   "id": "ICT10-Q4",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q4",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "In object-oriented programming, what is a class?"
+    ]
+   ],
+   "opts": [
+    "A template that defines the attributes and methods that its objects will have",
+    "A single value stored in a variable",
+    "A loop that repeats a fixed number of times",
+    "A file that stores records separated by commas"
+   ],
+   "ans": 0,
+   "exp": "Objects are created from a class, which defines their data (attributes) and behaviour (methods)."
+  },
+  {
+   "id": "ICT10-Q5",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q5",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Why do designers using GIMP usually put different parts of an image on separate layers?"
+    ]
+   ],
+   "opts": [
+    "Layers are needed before an image can be printed",
+    "Layers reduce the number of pixels in the image",
+    "Layers turn a raster image into a vector image",
+    "Each part can be edited, moved or hidden without changing the other parts"
+   ],
+   "ans": 3,
+   "exp": "Layers keep elements independent, which allows non-destructive editing."
+  },
+  {
+   "id": "ICT10-Q6",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q6",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A logo must sit on a coloured app background without a white rectangle around it. What must the logo image file have?"
+    ]
+   ],
+   "opts": [
+    "A higher frame rate",
+    "Transparent pixels stored in an alpha channel (for example a PNG with a transparent background)",
+    "All its layers merged into one white layer",
+    "The highest JPEG quality setting"
+   ],
+   "ans": 1,
+   "exp": "The alpha channel stores the transparency of each pixel; JPEG has no transparency."
+  },
+  {
+   "id": "ICT10-Q7",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q7",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "An image uses a colour depth of 8 bits per pixel. How many different colours can each pixel have?"
+    ]
+   ],
+   "opts": [
+    "8",
+    "16",
+    "256",
+    "65,536"
+   ],
+   "ans": 2,
+   "exp": "2^8 = 256 combinations."
+  },
+  {
+   "id": "ICT10-Q8",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q8",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "A 400 × 400-pixel raster image is enlarged to 1600 × 1600 pixels in a raster editor. What usually happens?"
+    ]
+   ],
+   "opts": [
+    "The image becomes sharper because it has more pixels",
+    "The editor has to invent new pixels, so the image looks blurred or blocky",
+    "Nothing changes, because raster images can be resized without any loss",
+    "The image turns into a vector image"
+   ],
+   "ans": 1,
+   "exp": "Upscaling interpolates new pixels from existing ones; no real detail is added."
+  },
+  {
+   "id": "ICT10-Q9",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q9",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A video clip lasts 10 seconds and is recorded at 25 frames per second. How many frames does it contain?"
+    ]
+   ],
+   "opts": [
+    "25",
+    "35",
+    "250",
+    "2,500"
+   ],
+   "ans": 2,
+   "exp": "10 s × 25 frames/s = 250 frames."
+  },
+  {
+   "id": "ICT10-Q10",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q10",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Which of these is a common video file format?"
+    ]
+   ],
+   "opts": [
+    "HTML",
+    "MP4",
+    "PNG",
+    "CSV"
+   ],
+   "ans": 1,
+   "exp": "MP4 is a video container format; PNG is an image, CSV is data, HTML is a web page."
+  },
+  {
+   "id": "ICT10-Q11",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q11",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "In Figma, the colour of a main button component is changed. What happens to the instances of this button on the app screens?"
+    ]
+   ],
+   "opts": [
+    "They turn into images that can no longer be edited",
+    "They keep the old colour until each one is redrawn by hand",
+    "They are deleted",
+    "They update automatically to the new colour (unless that property was overridden)"
+   ],
+   "ans": 3,
+   "exp": "Instances inherit changes from the main component."
+  },
+  {
+   "id": "ICT10-Q12",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q12",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "An icon must stay perfectly sharp on every screen size of a web page. Which export format is the most suitable?"
+    ],
+    [
+     "p",
+     "2. True/False (4.0 points)"
+    ],
+    [
+     "p",
+     "Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each question has 4 statements; each correct choice: 0.25 points."
+    ]
+   ],
+   "opts": [
+    "PNG exported at 1× size only",
+    "JPG",
+    "GIF",
+    "SVG"
+   ],
+   "ans": 3,
+   "exp": "SVG is a vector format that scales without loss; the others are raster formats."
+  },
+  {
+   "id": "ICT10-Q13a",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q13 a)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."
+    ]
+   ],
+   "prompt": "A CSV file stores each record on its own line, with the fields separated by commas.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Comma-separated values.",
+   "grp": "ICT10-Q13"
+  },
+  {
+   "id": "ICT10-Q13b",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q13 b)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."
+    ]
+   ],
+   "prompt": "Opening the file in \"w\" mode to add today's orders keeps yesterday's orders in the file.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "\"w\" overwrites the file; \"a\" (append) adds to the end.",
+   "grp": "ICT10-Q13"
+  },
+  {
+   "id": "ICT10-Q13c",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q13 c)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."
+    ]
+   ],
+   "prompt": "Insertion sort builds a sorted part of the list one item at a time, inserting each new item into its correct place.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Description of insertion sort.",
+   "grp": "ICT10-Q13"
+  },
+  {
+   "id": "ICT10-Q13d",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q13 d)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."
+    ]
+   ],
+   "prompt": "For a list that is already sorted, an improved bubble sort that stops when a pass makes no swaps needs only one pass.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "The first pass makes no swaps, so the algorithm stops.",
+   "grp": "ICT10-Q13"
+  },
+  {
+   "id": "ICT10-Q14a",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q14 a)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."
+    ]
+   ],
+   "prompt": "In RGB colour, each pixel's colour is made by mixing red, green and blue light.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "RGB additive colour.",
+   "grp": "ICT10-Q14"
+  },
+  {
+   "id": "ICT10-Q14b",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q14 b)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."
+    ]
+   ],
+   "prompt": "A 24-bit image can show more different colours than an 8-bit image.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "2^24 > 2^8.",
+   "grp": "ICT10-Q14"
+  },
+  {
+   "id": "ICT10-Q14c",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q14 c)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."
+    ]
+   ],
+   "prompt": "Saving a photo again and again as a JPEG can slowly reduce its quality, because JPEG uses lossy compression.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Each lossy save discards some detail.",
+   "grp": "ICT10-Q14"
+  },
+  {
+   "id": "ICT10-Q14d",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q14 d)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."
+    ]
+   ],
+   "prompt": "Converting a raster photo into a vector image in Inkscape always keeps every detail of the photo exactly.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "Tracing a bitmap simplifies it into shapes; detail is lost.",
+   "grp": "ICT10-Q14"
+  },
+  {
+   "id": "ICT10-Q15a",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q15 a)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A group builds a web page for a school event. It will be viewed on phones as well as laptops."
+    ]
+   ],
+   "prompt": "Using relative sizes, such as percentages, helps the layout adapt to different screen widths.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Responsive design.",
+   "grp": "ICT10-Q15"
+  },
+  {
+   "id": "ICT10-Q15b",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q15 b)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A group builds a web page for a school event. It will be viewed on phones as well as laptops."
+    ]
+   ],
+   "prompt": "Very large uncompressed images make a web page load more slowly on mobile data.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "More data to download.",
+   "grp": "ICT10-Q15"
+  },
+  {
+   "id": "ICT10-Q15c",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q15 c)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "A group builds a web page for a school event. It will be viewed on phones as well as laptops."
+    ]
+   ],
+   "prompt": "Showing error messages only in red text is enough for all users, including users with colour blindness.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "Colour alone is not accessible; add text or icons.",
+   "grp": "ICT10-Q15"
+  },
+  {
+   "id": "ICT10-Q15d",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q15 d)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A group builds a web page for a school event. It will be viewed on phones as well as laptops."
+    ]
+   ],
+   "prompt": "A page that looks correct in one browser on one laptop has been fully tested for all users.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "Testing must cover other browsers, devices and screen sizes.",
+   "grp": "ICT10-Q15"
+  },
+  {
+   "id": "ICT10-Q16a",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q16 a)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Three students build a clickable prototype of a school app in Figma."
+    ],
+    [
+     "p",
+     "PART II. WRITTEN QUESTIONS (3.0 points)"
+    ]
+   ],
+   "prompt": "A frame in Figma can represent one screen of a mobile app.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Frames are the screens/artboards.",
+   "grp": "ICT10-Q16"
+  },
+  {
+   "id": "ICT10-Q16b",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q16 b)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Three students build a clickable prototype of a school app in Figma."
+    ],
+    [
+     "p",
+     "PART II. WRITTEN QUESTIONS (3.0 points)"
+    ]
+   ],
+   "prompt": "Prototype connections between frames let testers click through the app without any code.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Prototyping mode links frames with interactions.",
+   "grp": "ICT10-Q16"
+  },
+  {
+   "id": "ICT10-Q16c",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q16 c)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Three students build a clickable prototype of a school app in Figma."
+    ],
+    [
+     "p",
+     "PART II. WRITTEN QUESTIONS (3.0 points)"
+    ]
+   ],
+   "prompt": "A shared library of styles and components helps the three students keep colours and buttons the same on every screen.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Shared styles/components keep a design consistent.",
+   "grp": "ICT10-Q16"
+  },
+  {
+   "id": "ICT10-Q16d",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q16 d)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Three students build a clickable prototype of a school app in Figma."
+    ],
+    [
+     "p",
+     "PART II. WRITTEN QUESTIONS (3.0 points)"
+    ]
+   ],
+   "prompt": "Exporting a frame as a PNG image keeps its prototype interactions working when the PNG is opened.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "A PNG is a flat image; interactions exist only in the prototype.",
+   "grp": "ICT10-Q16"
+  },
+  {
+   "id": "ICT10-W17a-0",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q17a",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "A photo for the school app is 1200 × 800 pixels and uses 24-bit colour."
+    ]
+   ],
+   "prompt": "What is the UNCOMPRESSED file size of the photo?",
+   "opts": [
+    "2,880 bytes = 0.00288 MB",
+    "2,880,000 bytes = 2.88 MB",
+    "23,040,000 bytes = 23.04 MB",
+    "960,000 bytes = 0.96 MB"
+   ],
+   "ans": 1,
+   "exp": "1200 × 800 = 960,000 pixels; 24 bits = 3 bytes per pixel (0.25); 960,000 × 3 = 2,880,000 bytes = 2.88 MB (0.25).",
+   "code": false
+  },
+  {
+   "id": "ICT10-W17b-1",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q17b",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "A photo for the school app is 1200 × 800 pixels and uses 24-bit colour."
+    ]
+   ],
+   "prompt": "After JPEG compression the file is 0.48 MB. By what FACTOR has the size been reduced?",
+   "opts": [
+    "6 times smaller (6 : 1)",
+    "60 times smaller",
+    "2.4 times smaller",
+    "0.17 times smaller"
+   ],
+   "ans": 0,
+   "exp": "2.88 ÷ 0.48 = 6 (0.25).",
+   "code": false
+  },
+  {
+   "id": "ICT10-W17c-2",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q17c",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "A photo for the school app is 1200 × 800 pixels and uses 24-bit colour."
+    ]
+   ],
+   "prompt": "Why is LOSSY compression acceptable for the photo but less suitable for a logo with sharp text?",
+   "opts": [
+    "Lossy compression adds extra colours to logos.",
+    "Logos are always bigger files than photos.",
+    "Lossy compression only works on photos taken with phones.",
+    "Small losses are hard to see in a photo, but lossy compression creates visible blur and artefacts around sharp edges and text."
+   ],
+   "ans": 3,
+   "exp": "Small losses are hard to notice in photos; around sharp edges and text they show as blur/artefacts (0.25).",
+   "code": false
+  },
+  {
+   "id": "ICT10-W18a-3",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q18a",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "A group records a 30-second promotional video for its app at 1920 × 1080 pixels and 30 frames per second."
+    ]
+   ],
+   "prompt": "How many FRAMES does the 30-second video contain?",
+   "opts": [
+    "60",
+    "1,800",
+    "900",
+    "1,080"
+   ],
+   "ans": 2,
+   "exp": "30 seconds × 30 frames per second = 900 frames (0.25).",
+   "code": false
+  },
+  {
+   "id": "ICT10-W18b-4",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q18b",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "A group records a 30-second promotional video for its app at 1920 × 1080 pixels and 30 frames per second."
+    ]
+   ],
+   "prompt": "One uncompressed frame is 6,220,800 bytes. Estimate the uncompressed size of the whole video.",
+   "opts": [
+    "About 56 GB",
+    "About 5.6 GB",
+    "About 6.2 MB",
+    "About 0.19 GB"
+   ],
+   "ans": 1,
+   "exp": "900 × 6,220,800 = 5,598,720,000 bytes ≈ 5.6 GB (0.25).",
+   "code": false
+  },
+  {
+   "id": "ICT10-W18c-5",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q18c",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "A group records a 30-second promotional video for its app at 1920 × 1080 pixels and 30 frames per second."
+    ]
+   ],
+   "prompt": "Which TWO export settings could bring the video under the 200 MB limit?",
+   "opts": [
+    "Export as a compressed MP4 (H.264) and lower the resolution to 720p.",
+    "Raise the frame rate to 60 fps and export uncompressed.",
+    "Make the clip longer and raise the bit rate.",
+    "Rename the file and change its title."
+   ],
+   "ans": 0,
+   "exp": "Valid settings (0.25 each): compressed format/codec such as MP4 (H.264), lower bit rate, lower resolution (720p), lower frame rate, shorter clip.",
+   "code": false
+  },
+  {
+   "id": "ICT10-W19a-6",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q19a",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "The sign-up page of the club website needs a link that looks like a button."
+    ]
+   ],
+   "prompt": "Which line of HTML makes a link with the text \"Sign up\" that opens signup.html and has the class name btn?",
+   "opts": [
+    "<button href=\"signup.html\">btn</button>",
+    "<a class=\"signup.html\" href=\"btn\">Sign up</a>",
+    "<a src=\"signup.html\" class=\"btn\">Sign up</a>",
+    "<a href=\"signup.html\" class=\"btn\">Sign up</a>"
+   ],
+   "ans": 3,
+   "exp": "<a href=\"signup.html\">…</a> with the text Sign up (0.25) + class=\"btn\" inside the opening tag (0.25).",
+   "code": true
+  },
+  {
+   "id": "ICT10-W19b-7",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q19b",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "The sign-up page of the club website needs a link that looks like a button."
+    ]
+   ],
+   "prompt": "Which CSS rule gives the class btn a blue background and white text?",
+   "opts": [
+    "btn { background: blue; text: white; }",
+    "#btn { background-color: blue; color: white; }",
+    ".btn { background-color: blue; color: white; }",
+    ".btn { color: blue; background-color: white; }"
+   ],
+   "ans": 2,
+   "exp": "Class selector .btn with braces (0.25) + background-color: blue; color: white; (0.25). \"#\" selects an id; \"color\" sets the TEXT colour.",
+   "code": true
+  },
+  {
+   "id": "TECH10-Q1",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q1",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Developers are told to \"adapt rather than memorise\". Which is the best example of this?"
+    ]
+   ],
+   "opts": [
+    "Choosing insertion sort for a small, almost-sorted list of orders after comparing it with other options",
+    "Always using the first algorithm learned, whatever the problem",
+    "Choosing the longest algorithm because it looks advanced",
+    "Copying a whole program from the Internet without changes"
+   ],
+   "ans": 0,
+   "exp": "Adapting means selecting and justifying a technique for the needs of the problem."
+  },
+  {
+   "id": "TECH10-Q2",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q2",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Which of the following belongs in a design brief for a Library Circulation System?"
+    ]
+   ],
+   "opts": [
+    "The need of the library, who will use the system, and the main limits such as time and budget",
+    "The marks the team expects",
+    "The test results",
+    "The final Python code"
+   ],
+   "ans": 0,
+   "exp": "A design brief summarises the need, the users and the constraints."
+  },
+  {
+   "id": "TECH10-Q3",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q3",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Which design choice makes a program easier for other developers to extend later?"
+    ]
+   ],
+   "opts": [
+    "Variable names such as a1, a2, a3 for everything",
+    "All the code in one very long block",
+    "Clear, well-named functions or classes with comments",
+    "No documentation at all"
+   ],
+   "ans": 2,
+   "exp": "Modular, documented code is adaptable."
+  },
+  {
+   "id": "TECH10-Q4",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q4",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Why should an Esports Tournament Manager save completed matches to a CSV file instead of keeping them only in a list in memory?"
+    ]
+   ],
+   "opts": [
+    "CSV files make the program run without Python",
+    "Lists cannot store text",
+    "A CSV file automatically sorts the data",
+    "The data is kept after the program closes and can be opened in other software, such as a spreadsheet"
+   ],
+   "ans": 3,
+   "exp": "Files give persistent storage that other tools can read."
+  },
+  {
+   "id": "TECH10-Q5",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q5",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "UX (user experience) design is mainly about ..."
+    ]
+   ],
+   "opts": [
+    "the size of the app file only",
+    "how easy, useful and satisfying a product is to use",
+    "the price of the phone the app runs on",
+    "the speed of the Internet connection"
+   ],
+   "ans": 1,
+   "exp": "UX covers the whole experience of using a product."
+  },
+  {
+   "id": "TECH10-Q6",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q6",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Which research best identifies the real problem with club sign-up at Tesla?"
+    ]
+   ],
+   "opts": [
+    "Asking only the designers in the group",
+    "Interviewing and surveying students and teachers who use the current sign-up process",
+    "Guessing what students want",
+    "Copying a sign-up app from another school"
+   ],
+   "ans": 1,
+   "exp": "Primary research with real users reveals their needs."
+  },
+  {
+   "id": "TECH10-Q7",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q7",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Why is a low-fidelity wireframe useful at the start of an app design?"
+    ]
+   ],
+   "opts": [
+    "It is the final version of the app",
+    "It contains all the final colours and photos",
+    "It can be published in the app store",
+    "It is quick and cheap to change, so many layout ideas can be tried before detailed design"
+   ],
+   "ans": 3,
+   "exp": "Low-fidelity prototypes support fast iteration."
+  },
+  {
+   "id": "TECH10-Q8",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q8",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Which choice creates a clear visual hierarchy on an app screen?"
+    ]
+   ],
+   "opts": [
+    "A different font for every line",
+    "Different sizes and weights for the title, subheadings and body text",
+    "The same size and weight for all text",
+    "All text in capital letters"
+   ],
+   "ans": 1,
+   "exp": "Hierarchy is created by contrast in size and weight."
+  },
+  {
+   "id": "TECH10-Q9",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q9",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Which use of colour is the most suitable for a school bus tracker app?"
+    ]
+   ],
+   "opts": [
+    "A small, consistent colour palette with one strong accent colour for the main actions",
+    "As many colours as possible on each button",
+    "A different background colour on every screen",
+    "Red for all text so that it stands out"
+   ],
+   "ans": 0,
+   "exp": "Consistent colour with a clear accent guides users."
+  },
+  {
+   "id": "TECH10-Q10",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q10",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Before filming a promotional video for the app, the group makes a storyboard. The storyboard mainly helps the group to ..."
+    ]
+   ],
+   "opts": [
+    "choose the frame rate of the camera",
+    "upload the video to the website",
+    "plan the shots, their order and timing before filming",
+    "compress the video file"
+   ],
+   "ans": 2,
+   "exp": "Storyboards are planning drawings for media products."
+  },
+  {
+   "id": "TECH10-Q11",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q11",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "The Student Council compares two app concepts. Which of these is an ECONOMIC criterion?"
+    ]
+   ],
+   "opts": [
+    "How quickly the app responds",
+    "How much energy the servers use",
+    "How the app affects students' friendships",
+    "The cost of developing and maintaining the app"
+   ],
+   "ans": 3,
+   "exp": "Economic criteria concern costs; the others are technical, social and environmental criteria."
+  },
+  {
+   "id": "TECH10-Q12",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q12",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "During testing, 4 out of 5 users could not find the \"Book room\" button. What is the best conclusion?"
+    ],
+    [
+     "p",
+     "PART II. TRUE/FALSE (4 questions, 4.0 points)"
+    ],
+    [
+     "p",
+     "Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each correct choice: 0.25 points."
+    ]
+   ],
+   "opts": [
+    "The app is finished",
+    "The users were not clever enough",
+    "The button's position or label needs to be redesigned and then tested again",
+    "The test should be repeated until users find it"
+   ],
+   "ans": 2,
+   "exp": "Usability problems found by most users point to a design issue."
+  },
+  {
+   "id": "TECH10-Q13a",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q13 a)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Minh writes a design specification for a Canteen Pre-Order and Queue System."
+    ]
+   ],
+   "prompt": "\"Sort the orders by the time they were placed\" is a requirement that the system must carry out.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "It states a function of the system.",
+   "grp": "TECH10-Q13"
+  },
+  {
+   "id": "TECH10-Q13b",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q13 b)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Minh writes a design specification for a Canteen Pre-Order and Queue System."
+    ]
+   ],
+   "prompt": "\"The system should be good\" is a measurable success criterion.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "It cannot be tested.",
+   "grp": "TECH10-Q13"
+  },
+  {
+   "id": "TECH10-Q13c",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q13 c)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Minh writes a design specification for a Canteen Pre-Order and Queue System."
+    ]
+   ],
+   "prompt": "Analysing an existing program, such as Battle Boats, can show how data is stored and searched in a way that Minh could adapt.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Analysis of existing solutions informs design.",
+   "grp": "TECH10-Q13"
+  },
+  {
+   "id": "TECH10-Q13d",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q13 d)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Minh writes a design specification for a Canteen Pre-Order and Queue System."
+    ]
+   ],
+   "prompt": "Choosing the most complicated algorithm is always the best design decision, whatever the amount of data and the client's needs.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "The best choice fits the problem; complexity has costs.",
+   "grp": "TECH10-Q13"
+  },
+  {
+   "id": "TECH10-Q14a",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q14 a)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A group is designing a Library Book Booking app for Tesla students."
+    ]
+   ],
+   "prompt": "Light grey text on a white background is harder to read, especially outdoors.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Low contrast reduces readability.",
+   "grp": "TECH10-Q14"
+  },
+  {
+   "id": "TECH10-Q14b",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q14 b)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A group is designing a Library Book Booking app for Tesla students."
+    ]
+   ],
+   "prompt": "Using many different fonts on each screen makes the app look more professional.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "Too many fonts look inconsistent.",
+   "grp": "TECH10-Q14"
+  },
+  {
+   "id": "TECH10-Q14c",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q14 c)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A group is designing a Library Book Booking app for Tesla students."
+    ]
+   ],
+   "prompt": "Placing related items close together helps users see that they belong together.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Principle of proximity.",
+   "grp": "TECH10-Q14"
+  },
+  {
+   "id": "TECH10-Q14d",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q14 d)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A group is designing a Library Book Booking app for Tesla students."
+    ]
+   ],
+   "prompt": "On a phone, buttons should be large enough to tap easily with a finger.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Touch-target size is a usability rule.",
+   "grp": "TECH10-Q14"
+  },
+  {
+   "id": "TECH10-Q15a",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q15 a)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."
+    ]
+   ],
+   "prompt": "Evaluating a technology includes its cost, how well it works, and its effects on people and the environment.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Economic, technical, social and environmental criteria.",
+   "grp": "TECH10-Q15"
+  },
+  {
+   "id": "TECH10-Q15b",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q15 b)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."
+    ]
+   ],
+   "prompt": "If the app works on the designer's own phone, it has been fully evaluated.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "One device and one user is not a full evaluation.",
+   "grp": "TECH10-Q15"
+  },
+  {
+   "id": "TECH10-Q15c",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q15 c)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."
+    ]
+   ],
+   "prompt": "Showing students' live locations to the public is a privacy concern that should count against the concept.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "A social/ethical criterion.",
+   "grp": "TECH10-Q15"
+  },
+  {
+   "id": "TECH10-Q15d",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q15 d)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."
+    ]
+   ],
+   "prompt": "The cheapest concept should always be chosen, even if it does not solve the users' problem.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "Cost is one criterion; the solution must meet the need.",
+   "grp": "TECH10-Q15"
+  },
+  {
+   "id": "TECH10-Q16a",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q16 a)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Three students test their high-fidelity Lost and Found app prototype with five users."
+    ],
+    [
+     "p",
+     "PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"
+    ]
+   ],
+   "prompt": "Testing with real target users, such as students and parents, gives more useful feedback than testing only with the designers.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Designers know how their app works; real users reveal problems.",
+   "grp": "TECH10-Q16"
+  },
+  {
+   "id": "TECH10-Q16b",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q16 b)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Three students test their high-fidelity Lost and Found app prototype with five users."
+    ],
+    [
+     "p",
+     "PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"
+    ]
+   ],
+   "prompt": "Asking users \"Do you like it?\" is the best way to find out whether they can complete a task.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "Task-based testing with observation measures usability.",
+   "grp": "TECH10-Q16"
+  },
+  {
+   "id": "TECH10-Q16c",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q16 c)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Three students test their high-fidelity Lost and Found app prototype with five users."
+    ],
+    [
+     "p",
+     "PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"
+    ]
+   ],
+   "prompt": "Recording how long each user takes to complete a task gives data that can be compared after improvements are made.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Quantitative data allows before/after comparison.",
+   "grp": "TECH10-Q16"
+  },
+  {
+   "id": "TECH10-Q16d",
+   "s": "TECH",
+   "k": "tf",
+   "src": "Q16 d)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Three students test their high-fidelity Lost and Found app prototype with five users."
+    ],
+    [
+     "p",
+     "PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"
+    ]
+   ],
+   "prompt": "After one round of user testing, the design is finished and no more changes are needed.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "Design is iterative.",
+   "grp": "TECH10-Q16"
+  },
+  {
+   "id": "TECH10-W17a-0",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q17a",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "Design a \"Lost and Found\" app for Tesla students. Students use it to report lost items and to search for found items."
+    ]
+   ],
+   "prompt": "Your home-screen wireframe must label FOUR different elements. Which set suits a Lost and Found app best?",
+   "opts": [
+    "Background music, animated intro, advertisement banner, settings icon",
+    "Title, search bar, \"Report a lost item\" button, list of recently found items",
+    "Long welcome paragraph, school history, terms and conditions, postal address",
+    "A school map game, a chat room, a clock, a weather widget"
+   ],
+   "ans": 1,
+   "exp": "Four elements drawn and labelled, with a clear and usable layout (0.25 each).",
+   "code": false
+  },
+  {
+   "id": "TECH10-W17b-1",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q17b",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "Design a \"Lost and Found\" app for Tesla students. Students use it to report lost items and to search for found items."
+    ]
+   ],
+   "prompt": "Which design decision is best JUSTIFIED for Tesla students?",
+   "opts": [
+    "Large, high-contrast \"Report\" and \"Search\" buttons near the top, because students use phones quickly between classes and need the main tasks to be easy to find.",
+    "Very small buttons, so more items fit on one screen.",
+    "Six different fonts, so the screen looks exciting.",
+    "Red for every button, so everything looks important."
+   ],
+   "ans": 0,
+   "exp": "Each decision justified with a design principle AND the audience (0.25 each).",
+   "code": false
+  },
+  {
+   "id": "TECH10-W17c-2",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q17c",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "Design a \"Lost and Found\" app for Tesla students. Students use it to report lost items and to search for found items."
+    ]
+   ],
+   "prompt": "Which is a realistic USABILITY TEST task, with suitable data to collect?",
+   "opts": [
+    "Check that the app icon is square.",
+    "Ask users whether they like the name of the app.",
+    "Ask the developer to use the app once.",
+    "Ask users to \"report a lost water bottle\"; record time taken, success rate, errors and comments."
+   ],
+   "ans": 3,
+   "exp": "A realistic task (0.25) + the data collected: time, success rate, errors, comments (0.25).",
+   "code": false
+  },
+  {
+   "id": "TECH10-W18-3",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q18",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "The Student Council has money for ONE app. Compare the two concepts in the table below."
+    ],
+    [
+     "table",
+     [
+      [
+       "",
+       "Concept A: Club Sign-up app",
+       "Concept B: School Bus Tracker app"
+      ],
+      [
+       "Cost to build",
+       "15,000,000 VND",
+       "60,000,000 VND (includes GPS devices)"
+      ],
+      [
+       "Cost each year",
+       "2,000,000 VND",
+       "12,000,000 VND"
+      ],
+      [
+       "Technical needs",
+       "Works on any phone; no extra devices",
+       "GPS device on every bus; needs mobile data"
+      ],
+      [
+       "Users",
+       "About 600 students who join clubs",
+       "About 250 students and their parents"
+      ],
+      [
+       "Other points",
+       "Ends paper forms and long queues",
+       "Live location of children must be kept private"
+      ]
+     ]
+    ]
+   ],
+   "prompt": "Which ECONOMIC and TECHNICAL comparison is correct?",
+   "opts": [
+    "Both cost the same; both need GPS devices.",
+    "B is cheaper to build; A needs a GPS device on every phone.",
+    "A is cheaper to build and to run each year, and works on any phone; B needs a GPS device on every bus and mobile data.",
+    "A costs 60,000,000 VND to build; B works without any extra devices."
+   ],
+   "ans": 2,
+   "exp": "Economic: A is cheaper to build and maintain (0.25). Technical: A needs no extra devices; B needs GPS on every bus (0.25).",
+   "code": false
+  },
+  {
+   "id": "TECH10-W18-4",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q18",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "The Student Council has money for ONE app. Compare the two concepts in the table below."
+    ],
+    [
+     "table",
+     [
+      [
+       "",
+       "Concept A: Club Sign-up app",
+       "Concept B: School Bus Tracker app"
+      ],
+      [
+       "Cost to build",
+       "15,000,000 VND",
+       "60,000,000 VND (includes GPS devices)"
+      ],
+      [
+       "Cost each year",
+       "2,000,000 VND",
+       "12,000,000 VND"
+      ],
+      [
+       "Technical needs",
+       "Works on any phone; no extra devices",
+       "GPS device on every bus; needs mobile data"
+      ],
+      [
+       "Users",
+       "About 600 students who join clubs",
+       "About 250 students and their parents"
+      ],
+      [
+       "Other points",
+       "Ends paper forms and long queues",
+       "Live location of children must be kept private"
+      ]
+     ]
+    ]
+   ],
+   "prompt": "Which SOCIAL comparison is correct?",
+   "opts": [
+    "Only A raises privacy concerns, because it stores club names.",
+    "B helps parents and student safety but raises privacy concerns about children’s live location; A helps about 600 students join clubs and ends paper forms and queues.",
+    "B helps more students than A.",
+    "Neither concept has any social impact."
+   ],
+   "ans": 1,
+   "exp": "Social comparison: safety and privacy for B; reaching many students and ending queues for A (0.25).",
+   "code": false
+  },
+  {
+   "id": "TECH10-W18-5",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q18",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "The Student Council has money for ONE app. Compare the two concepts in the table below."
+    ],
+    [
+     "table",
+     [
+      [
+       "",
+       "Concept A: Club Sign-up app",
+       "Concept B: School Bus Tracker app"
+      ],
+      [
+       "Cost to build",
+       "15,000,000 VND",
+       "60,000,000 VND (includes GPS devices)"
+      ],
+      [
+       "Cost each year",
+       "2,000,000 VND",
+       "12,000,000 VND"
+      ],
+      [
+       "Technical needs",
+       "Works on any phone; no extra devices",
+       "GPS device on every bus; needs mobile data"
+      ],
+      [
+       "Users",
+       "About 600 students who join clubs",
+       "About 250 students and their parents"
+      ],
+      [
+       "Other points",
+       "Ends paper forms and long queues",
+       "Live location of children must be kept private"
+      ]
+     ]
+    ]
+   ],
+   "prompt": "Which RECOMMENDATION would earn the final mark?",
+   "opts": [
+    "Concept A, because it is cheaper to build and run, works on any phone without extra devices, and helps about 600 students.",
+    "Concept B, because it is more expensive, so it must be better.",
+    "Neither, because apps should not be compared.",
+    "Concept A, because its name is shorter."
+   ],
+   "ans": 0,
+   "exp": "A recommendation justified by the economic, technical and social comparison (0.25). In the exam either concept can earn the mark if the comparison supports it; the other options here give no real reason.",
+   "code": false
+  }
+ ],
+ "stages": [
+  {
+   "s": "ICT",
+   "k": "mcq",
+   "items": [
+    "ICT10-Q1",
+    "ICT10-Q2",
+    "ICT10-Q3",
+    "ICT10-Q4",
+    "ICT10-Q5",
+    "ICT10-Q6",
+    "ICT10-Q7",
+    "ICT10-Q8",
+    "ICT10-Q9",
+    "ICT10-Q10",
+    "ICT10-Q11",
+    "ICT10-Q12"
+   ]
+  },
+  {
+   "s": "TECH",
+   "k": "mcq",
+   "items": [
+    "TECH10-Q1",
+    "TECH10-Q2",
+    "TECH10-Q3",
+    "TECH10-Q4",
+    "TECH10-Q5",
+    "TECH10-Q6",
+    "TECH10-Q7",
+    "TECH10-Q8",
+    "TECH10-Q9",
+    "TECH10-Q10",
+    "TECH10-Q11",
+    "TECH10-Q12"
+   ]
+  },
+  {
+   "s": "ICT",
+   "k": "tf",
+   "items": [
+    "ICT10-Q13a",
+    "ICT10-Q13b",
+    "ICT10-Q13c",
+    "ICT10-Q13d",
+    "ICT10-Q14a",
+    "ICT10-Q14b",
+    "ICT10-Q14c",
+    "ICT10-Q14d"
+   ]
+  },
+  {
+   "s": "TECH",
+   "k": "tf",
+   "items": [
+    "TECH10-Q13a",
+    "TECH10-Q13b",
+    "TECH10-Q13c",
+    "TECH10-Q13d",
+    "TECH10-Q14a",
+    "TECH10-Q14b",
+    "TECH10-Q14c",
+    "TECH10-Q14d"
+   ]
+  },
+  {
+   "s": "ICT",
+   "k": "tf",
+   "items": [
+    "ICT10-Q15a",
+    "ICT10-Q15b",
+    "ICT10-Q15c",
+    "ICT10-Q15d",
+    "ICT10-Q16a",
+    "ICT10-Q16b",
+    "ICT10-Q16c",
+    "ICT10-Q16d"
+   ]
+  },
+  {
+   "s": "TECH",
+   "k": "tf",
+   "items": [
+    "TECH10-Q15a",
+    "TECH10-Q15b",
+    "TECH10-Q15c",
+    "TECH10-Q15d",
+    "TECH10-Q16a",
+    "TECH10-Q16b",
+    "TECH10-Q16c",
+    "TECH10-Q16d"
+   ]
+  },
+  {
+   "s": "ICT",
+   "k": "boss",
+   "items": [
+    "ICT10-W17a-0",
+    "ICT10-W17b-1",
+    "ICT10-W17c-2",
+    "ICT10-W18a-3",
+    "ICT10-W18b-4",
+    "ICT10-W18c-5",
+    "ICT10-W19a-6",
+    "ICT10-W19b-7"
+   ]
+  },
+  {
+   "s": "TECH",
+   "k": "boss",
+   "items": [
+    "TECH10-W17a-0",
+    "TECH10-W17b-1",
+    "TECH10-W17c-2",
+    "TECH10-W18-3",
+    "TECH10-W18-4",
+    "TECH10-W18-5"
+   ]
+  }
+ ]
+}

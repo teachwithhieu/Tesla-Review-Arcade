@@ -1,0 +1,1561 @@
+{
+ "grade": 9,
+ "items": [
+  {
+   "id": "ICT9-Q1",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q1",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Which part of the CPU carries out arithmetic calculations and logical comparisons?"
+    ]
+   ],
+   "opts": [
+    "The arithmetic logic unit (ALU)",
+    "The program counter",
+    "The hard disk drive",
+    "The control unit (CU)"
+   ],
+   "ans": 0,
+   "exp": "The ALU performs arithmetic and logic; the CU coordinates; the program counter holds an address."
+  },
+  {
+   "id": "ICT9-Q2",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q2",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "What happens during the FETCH stage of the fetch-decode-execute cycle?"
+    ]
+   ],
+   "opts": [
+    "The result is saved to the solid-state drive",
+    "The ALU carries out the instruction",
+    "The control unit works out what the instruction means",
+    "The next instruction is copied from main memory (RAM) into the CPU"
+   ],
+   "ans": 3,
+   "exp": "Fetch = bring the next instruction from memory; decode = interpret; execute = carry out."
+  },
+  {
+   "id": "ICT9-Q3",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q3",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "What type of software is an operating system?"
+    ]
+   ],
+   "opts": [
+    "Application software",
+    "A programming language",
+    "System software",
+    "Hardware"
+   ],
+   "ans": 2,
+   "exp": "The OS is system software: it manages hardware and provides services to application programs."
+  },
+  {
+   "id": "ICT9-Q4",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q4",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "This Little Man Computer program is run, and the user inputs 7 and then 5. What is output?"
+    ],
+    [
+     "code",
+     "INP\nSTA 90\nINP\nADD 90\nOUT\nHLT"
+    ]
+   ],
+   "opts": [
+    "2",
+    "5",
+    "12",
+    "35"
+   ],
+   "ans": 2,
+   "exp": "INP 7, STA stores 7 in box 90, INP 5, ADD 90 gives 5 + 7 = 12, OUT outputs 12."
+  },
+  {
+   "id": "ICT9-Q5",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q5",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Which kind of loop is the most suitable when the number of repetitions is known before the loop starts?"
+    ]
+   ],
+   "opts": [
+    "An if statement",
+    "A for loop",
+    "A while loop",
+    "An elif statement"
+   ],
+   "ans": 1,
+   "exp": "A count-controlled for loop repeats a known number of times; a while loop repeats until a condition changes."
+  },
+  {
+   "id": "ICT9-Q6",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q6",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "How many times does this program print \"Hi\"?"
+    ],
+    [
+     "code",
+     "for i in range(4):\n    print(\"Hi\")"
+    ]
+   ],
+   "opts": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ],
+   "ans": 2,
+   "exp": "range(4) gives 0, 1, 2, 3: four repetitions."
+  },
+  {
+   "id": "ICT9-Q7",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q7",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "The PE teacher uses this program to plan the lesson. What is its output?"
+    ],
+    [
+     "code",
+     "temp = 31\nrain = False\nif temp > 30:\n    if rain:\n        print(\"Indoor PE\")\n    else:\n        print(\"Outdoor PE with water break\")\nelse:\n    print(\"Normal PE\")"
+    ]
+   ],
+   "opts": [
+    "Outdoor PE with water break",
+    "Normal PE",
+    "Indoor PE and then Normal PE",
+    "Indoor PE"
+   ],
+   "ans": 0,
+   "exp": "temp > 30 is True, so the inner if runs; rain is False, so its else branch prints \"Outdoor PE with water break\"."
+  },
+  {
+   "id": "ICT9-Q8",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q8",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "a = 3 and b = 4. What is the value of the expression  not (a > 5 or b < 2) ?"
+    ]
+   ],
+   "opts": [
+    "An error",
+    "True",
+    "False",
+    "3"
+   ],
+   "ans": 1,
+   "exp": "a > 5 is False and b < 2 is False, so (False or False) is False; not False is True."
+  },
+  {
+   "id": "ICT9-Q9",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q9",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A program must accept an exam mark only if it is between 0 and 10. Which validation check does this?"
+    ]
+   ],
+   "opts": [
+    "A range check",
+    "A format check for an e-mail address",
+    "A presence check",
+    "A length check"
+   ],
+   "ans": 0,
+   "exp": "A range check tests that a value lies between a lower and an upper limit."
+  },
+  {
+   "id": "ICT9-Q10",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q10",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "A mark must be a whole number from 0 to 10. Which set of test data is the most complete?"
+    ]
+   ],
+   "opts": [
+    "5, 6, 7, 8, 9",
+    "5, 0, 10, -1, 11, \"abc\"",
+    "100, 200, 300",
+    "1, 2, 3, 4"
+   ],
+   "ans": 1,
+   "exp": "It contains normal (5), boundary (0, 10) and invalid/erroneous data (-1, 11, \"abc\")."
+  },
+  {
+   "id": "ICT9-Q11",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q11",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Which first line completes this program so that it prints 5, 4, 3, 2, 1?"
+    ],
+    [
+     "code",
+     "..............................\n    print(i)"
+    ]
+   ],
+   "opts": [
+    "for i in range(5, 0):",
+    "for i in range(1, 6):",
+    "for i in range(5, 1, -1):",
+    "for i in range(5, 0, -1):"
+   ],
+   "ans": 3,
+   "exp": "range(5, 0, -1) counts down from 5 and stops before 0. range(5, 1, -1) stops at 2; range(1, 6) counts up; range(5, 0) is empty."
+  },
+  {
+   "id": "ICT9-Q12",
+   "s": "ICT",
+   "k": "mcq",
+   "src": "Q12",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "What happens when this program is run?"
+    ],
+    [
+     "code",
+     "n = 10\nwhile n > 0:\n    print(n)\n    n = n + 1"
+    ],
+    [
+     "p",
+     "2. True/False (4.0 points)"
+    ],
+    [
+     "p",
+     "Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each question has 4 statements; each correct choice: 0.25 points."
+    ]
+   ],
+   "opts": [
+    "It prints 10, 9, 8, ..., 1 and stops",
+    "It gives an error before printing anything",
+    "It prints 10 once and stops",
+    "It never stops, because n keeps getting bigger"
+   ],
+   "ans": 3,
+   "exp": "n starts at 10 and increases, so n > 0 is always true: an infinite loop."
+  },
+  {
+   "id": "ICT9-Q13a",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q13 a)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."
+    ]
+   ],
+   "prompt": "An embedded system carries out one dedicated function inside a larger device.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Definition of an embedded system.",
+   "grp": "ICT9-Q13"
+  },
+  {
+   "id": "ICT9-Q13b",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q13 b)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."
+    ]
+   ],
+   "prompt": "RAM is volatile: its contents are lost when the power is switched off.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "RAM needs power to keep data.",
+   "grp": "ICT9-Q13"
+  },
+  {
+   "id": "ICT9-Q13c",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q13 c)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."
+    ]
+   ],
+   "prompt": "A larger cache can improve performance because the CPU waits less often for data from RAM.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Cache is faster memory close to the CPU that holds frequently used data and instructions.",
+   "grp": "ICT9-Q13"
+  },
+  {
+   "id": "ICT9-Q13d",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q13 d)",
+   "lv": "Advanced",
+   "body": [
+    [
+     "p",
+     "A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."
+    ]
+   ],
+   "prompt": "A CPU with more cores will always run a single task that cannot be split into parts faster than a CPU with fewer cores.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "Extra cores only help when work can be done in parallel; a single non-parallel task uses one core.",
+   "grp": "ICT9-Q13"
+  },
+  {
+   "id": "ICT9-Q14a",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q14 a)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Study this program."
+    ],
+    [
+     "code",
+     "total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"
+    ]
+   ],
+   "prompt": "The for loop repeats its indented block five times.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "range(1, 6) gives 1, 2, 3, 4, 5.",
+   "grp": "ICT9-Q14"
+  },
+  {
+   "id": "ICT9-Q14b",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q14 b)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Study this program."
+    ],
+    [
+     "code",
+     "total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"
+    ]
+   ],
+   "prompt": "The program outputs 6.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Only the even values 2 and 4 are added: 2 + 4 = 6.",
+   "grp": "ICT9-Q14"
+  },
+  {
+   "id": "ICT9-Q14c",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q14 c)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Study this program."
+    ],
+    [
+     "code",
+     "total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"
+    ]
+   ],
+   "prompt": "range(1, 6) includes the number 6.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "The stop value is not included.",
+   "grp": "ICT9-Q14"
+  },
+  {
+   "id": "ICT9-Q14d",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q14 d)",
+   "lv": "Advanced",
+   "body": [
+    [
+     "p",
+     "Study this program."
+    ],
+    [
+     "code",
+     "total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"
+    ]
+   ],
+   "prompt": "If  k % 2 == 0  is changed to  k % 2 == 1 , the program outputs 9.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "The odd values are added: 1 + 3 + 5 = 9.",
+   "grp": "ICT9-Q14"
+  },
+  {
+   "id": "ICT9-Q15a",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q15 a)",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."
+    ]
+   ],
+   "prompt": "Checking that the ISBN has exactly 13 characters is a length check.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Length check = number of characters.",
+   "grp": "ICT9-Q15"
+  },
+  {
+   "id": "ICT9-Q15b",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q15 b)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."
+    ]
+   ],
+   "prompt": "Checking that the number of days is a whole number is a type check.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Type check = correct data type.",
+   "grp": "ICT9-Q15"
+  },
+  {
+   "id": "ICT9-Q15c",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q15 c)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."
+    ]
+   ],
+   "prompt": "Validation guarantees that the data entered is correct, for example that it is the right ISBN for the book.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "Validation only checks that data is reasonable/allowed; a valid ISBN can still be the wrong book.",
+   "grp": "ICT9-Q15"
+  },
+  {
+   "id": "ICT9-Q15d",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q15 d)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."
+    ]
+   ],
+   "prompt": "A for loop with range(3) is the best way to keep asking until the user enters a valid number of days, however many attempts are needed.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "The number of attempts is unknown, so a condition-controlled while loop is needed.",
+   "grp": "ICT9-Q15"
+  },
+  {
+   "id": "ICT9-Q16a",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q16 a)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."
+    ],
+    [
+     "code",
+     "secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""
+    ],
+    [
+     "p",
+     "PART II. WRITTEN QUESTIONS (3.0 points)"
+    ]
+   ],
+   "prompt": "The loop body runs 3 times.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "Three guesses are entered before guess = secret.",
+   "grp": "ICT9-Q16"
+  },
+  {
+   "id": "ICT9-Q16b",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q16 b)",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."
+    ],
+    [
+     "code",
+     "secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""
+    ],
+    [
+     "p",
+     "PART II. WRITTEN QUESTIONS (3.0 points)"
+    ]
+   ],
+   "prompt": "The second output is \"Too low\".",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "First guess 9 > 7 gives \"Too high\"; second guess 4 < 7 gives \"Too low\".",
+   "grp": "ICT9-Q16"
+  },
+  {
+   "id": "ICT9-Q16c",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q16 c)",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."
+    ],
+    [
+     "code",
+     "secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""
+    ],
+    [
+     "p",
+     "PART II. WRITTEN QUESTIONS (3.0 points)"
+    ]
+   ],
+   "prompt": "The final output is \"Correct in 2 guesses\".",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 1,
+   "exp": "guesses is 3 when the loop ends.",
+   "grp": "ICT9-Q16"
+  },
+  {
+   "id": "ICT9-Q16d",
+   "s": "ICT",
+   "k": "tf",
+   "src": "Q16 d)",
+   "lv": "Advanced",
+   "body": [
+    [
+     "p",
+     "Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."
+    ],
+    [
+     "code",
+     "secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""
+    ],
+    [
+     "p",
+     "PART II. WRITTEN QUESTIONS (3.0 points)"
+    ]
+   ],
+   "prompt": "The loop body always runs at least once, because the condition is checked at the end of the loop.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "ans": 0,
+   "exp": "REPEAT ... UNTIL is a post-condition loop.",
+   "grp": "ICT9-Q16"
+  },
+  {
+   "id": "ICT9-W17-0",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q17",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "A theatre allows each customer to book from 1 to 6 tickets."
+    ]
+   ],
+   "prompt": "Which program keeps asking until a number from 1 to 6 is entered, then prints \"Booked:\" and the number?",
+   "opts": [
+    "tickets = int(input(\"Tickets: \"))\nif tickets < 1 or tickets > 6:\n    tickets = int(input(\"Tickets: \"))\nprint(\"Booked:\", tickets)",
+    "tickets = int(input(\"Tickets: \"))\nwhile tickets < 1 or tickets > 6:\n    tickets = int(input(\"Tickets: \"))\nprint(\"Booked:\", tickets)",
+    "tickets = int(input(\"Tickets: \"))\nwhile tickets < 1 or tickets > 6:\n    print(\"Booked:\", tickets)",
+    "tickets = int(input(\"Tickets: \"))\nwhile tickets < 1 and tickets > 6:\n    tickets = int(input(\"Tickets: \"))\nprint(\"Booked:\", tickets)"
+   ],
+   "ans": 1,
+   "exp": "int(input()) (0.25); while tickets < 1 or tickets > 6 (0.25); ask again INSIDE the loop (0.25); print after the loop (0.25). \"and\" can never be true here; \"if\" asks only once. Also accepted: while not (1 <= tickets <= 6), or while True with break.",
+   "code": true
+  },
+  {
+   "id": "ICT9-W18a-1",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q18a",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "Study this program."
+    ],
+    [
+     "code",
+     "x = 3\ny = 1\nwhile x > 0:\n    y = y * 2\n    x = x - 1\nprint(y)"
+    ]
+   ],
+   "prompt": "Which trace table is correct?",
+   "opts": [
+    "x: 3, 2, 1, 0 · y: 1, 2, 4, 8 · Output: 8",
+    "x: 3, 2, 1, 0 · y: 1, 2, 4, 8 · Output: 16",
+    "x: 3, 2, 1 · y: 1, 2, 4 · Output: 4",
+    "x: 3, 2, 1, 0 · y: 1, 3, 5, 7 · Output: 7"
+   ],
+   "ans": 0,
+   "exp": "x: 3, 2, 1, 0 (0.25); y doubles each time: 1, 2, 4, 8 (0.25); output 8 (0.25).",
+   "code": false
+  },
+  {
+   "id": "ICT9-W18b-2",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q18b",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "Study this program."
+    ],
+    [
+     "code",
+     "x = 3\ny = 1\nwhile x > 0:\n    y = y * 2\n    x = x - 1\nprint(y)"
+    ]
+   ],
+   "prompt": "In general, what does this program calculate from the starting value of x?",
+   "opts": [
+    "x squared (x × x)",
+    "x × 2",
+    "x + 2",
+    "2 to the power of x (2^x)"
+   ],
+   "ans": 3,
+   "exp": "y starts at 1 and is doubled x times, so y = 2^x (0.25).",
+   "code": false
+  },
+  {
+   "id": "ICT9-W19-3",
+   "s": "ICT",
+   "k": "boss",
+   "src": "Q19",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "A weather station records 5 temperatures each afternoon."
+    ]
+   ],
+   "prompt": "Which algorithm inputs the 5 temperatures and outputs how many are ABOVE 35 degrees?",
+   "opts": [
+    "count = 0\nfor i in range(5):\n    t = float(input(\"Temp: \"))\n    if t >= 35:\n        count = count + 1\nprint(count)",
+    "count = 0\nt = float(input(\"Temp: \"))\nfor i in range(5):\n    if t > 35:\n        count = count + 1\nprint(count)",
+    "count = 0\nfor i in range(5):\n    t = float(input(\"Temp: \"))\n    if t > 35:\n        count = count + 1\nprint(count)",
+    "for i in range(5):\n    count = 0\n    t = float(input(\"Temp: \"))\n    if t > 35:\n        count = count + 1\nprint(count)"
+   ],
+   "ans": 2,
+   "exp": "Counter = 0 BEFORE the loop (0.25); a loop that runs 5 times with the input INSIDE it (0.25); if temperature > 35 add 1 (0.25); output the counter after the loop (0.25).",
+   "code": true
+  },
+  {
+   "id": "TECH9-Q1",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q1",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Which use case most needs a low-cost, low-power embedded system?"
+    ]
+   ],
+   "opts": [
+    "A server that stores files for the whole school",
+    "A video-editing workstation",
+    "A home weather station that records the temperature every 10 minutes",
+    "A computer for playing the newest games"
+   ],
+   "ans": 2,
+   "exp": "A single, simple job where cost and power use matter most suits an embedded system."
+  },
+  {
+   "id": "TECH9-Q2",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q2",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "A laptop is carried between classrooms every day. Which storage device is the most suitable for it?"
+    ]
+   ],
+   "opts": [
+    "A solid-state drive, because it has no moving parts and resists knocks",
+    "A magnetic hard disk, because it is the most robust when moved",
+    "An optical disc, because it is the fastest storage",
+    "A floppy disk, because it holds the most data"
+   ],
+   "ans": 0,
+   "exp": "Durability and portability criteria favour solid-state storage."
+  },
+  {
+   "id": "TECH9-Q3",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q3",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Which job mainly writes, tests and fixes program code?"
+    ]
+   ],
+   "opts": [
+    "Journalist",
+    "Software developer (programmer)",
+    "Accountant",
+    "Architect"
+   ],
+   "ans": 1,
+   "exp": "Programmers write and debug code."
+  },
+  {
+   "id": "TECH9-Q4",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q4",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Which pair of qualities is the most important for a software tester?"
+    ]
+   ],
+   "opts": [
+    "Attention to detail and clear communication of problems",
+    "Being able to work without any instructions",
+    "Physical strength and speed",
+    "Drawing skill and a good singing voice"
+   ],
+   "ans": 0,
+   "exp": "Testers must notice small errors and report them clearly."
+  },
+  {
+   "id": "TECH9-Q5",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q5",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "In a software team, which role mainly designs how the screens and menus look and how easy they are to use?"
+    ]
+   ],
+   "opts": [
+    "Hardware engineer",
+    "UI/UX designer",
+    "Network technician",
+    "Database administrator"
+   ],
+   "ans": 1,
+   "exp": "UI/UX designers plan the interface and the user experience."
+  },
+  {
+   "id": "TECH9-Q6",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q6",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Why is a working prototype at the end of week 2 useful?"
+    ]
+   ],
+   "opts": [
+    "It means the project is finished",
+    "The team can get feedback and find problems early, while there is still time to change",
+    "It makes the code shorter",
+    "It removes the need for final testing"
+   ],
+   "ans": 1,
+   "exp": "Early prototypes allow iteration based on feedback."
+  },
+  {
+   "id": "TECH9-Q7",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q7",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Why does the teacher set progress checkpoints during the project?"
+    ]
+   ],
+   "opts": [
+    "To give the team extra homework",
+    "To decide the colour of the program",
+    "To check progress and help the team solve problems before the deadline",
+    "To choose the programming language"
+   ],
+   "ans": 2,
+   "exp": "Checkpoints monitor the plan and allow early correction."
+  },
+  {
+   "id": "TECH9-Q8",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q8",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "One team member is ill during week 3. Which earlier decision reduces the damage to the project the most?"
+    ]
+   ],
+   "opts": [
+    "Keeping the code and documents in a shared folder so that others can continue the work",
+    "Not making a plan",
+    "Letting each member keep their code private",
+    "Writing no comments in the code"
+   ],
+   "ans": 0,
+   "exp": "Shared, documented work reduces the risk of one person being absent."
+  },
+  {
+   "id": "TECH9-Q9",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q9",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "A student uses a code example from a tutorial website in the project. What must the student do?"
+    ]
+   ],
+   "opts": [
+    "Change the variable names so that nobody notices",
+    "Delete the code before handing in",
+    "Nothing, because code on the Internet is free",
+    "Acknowledge the source and be able to explain how the code works"
+   ],
+   "ans": 3,
+   "exp": "Academic honesty: acknowledge external resources and show understanding."
+  },
+  {
+   "id": "TECH9-Q10",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q10",
+   "lv": "Advanced",
+   "body": [
+    [
+     "p",
+     "Robot Navigation Simulator: idea A uses typed commands and is quick to build; idea B uses a graphical grid, looks better, but may take two extra weeks. The project lasts four weeks and must be finished and tested. Which justification is the best?"
+    ]
+   ],
+   "opts": [
+    "Choose B, because it looks better, even if it is not finished",
+    "Choose B, because testing is not important",
+    "Choose A, because it can be finished and tested on time; B could be a future improvement",
+    "Choose A, because typed commands are always better"
+   ],
+   "ans": 2,
+   "exp": "A justified choice balances the specification with the time and resources available."
+  },
+  {
+   "id": "TECH9-Q11",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q11",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "Which error message is the most helpful for the user?"
+    ]
+   ],
+   "opts": [
+    "\"Please enter a number from 1 to 3.\"",
+    "\"Invalid!!!\"",
+    "\"Error 404\"",
+    "\"Wrong.\""
+   ],
+   "ans": 0,
+   "exp": "A good message explains what to do next."
+  },
+  {
+   "id": "TECH9-Q12",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q12",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Which test best checks the criterion \"A Grade 6 student can finish a round of 10 questions without asking for help\"?"
+    ]
+   ],
+   "opts": [
+    "Count the lines of code in the game",
+    "Ask the programmer whether the game is easy",
+    "Watch several Grade 6 students play one round and record how many finish without help",
+    "Check the size of the program file"
+   ],
+   "ans": 2,
+   "exp": "The test method must generate data that matches the criterion and involves the target users."
+  },
+  {
+   "id": "TECH9-Q13",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q13",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "In a test plan, which column records what the program SHOULD do, written before the test is run?"
+    ]
+   ],
+   "opts": [
+    "Test number",
+    "Date of the test",
+    "Actual result",
+    "Expected result"
+   ],
+   "ans": 3,
+   "exp": "Expected results are predicted in advance and then compared with the actual results."
+  },
+  {
+   "id": "TECH9-Q14",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q14",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Why should programmers add comments to their code?"
+    ]
+   ],
+   "opts": [
+    "Because the computer needs comments to run",
+    "To hide errors",
+    "To make the program run faster",
+    "To explain what parts of the code do, so others can understand and maintain it"
+   ],
+   "ans": 3,
+   "exp": "Comments are documentation for people."
+  },
+  {
+   "id": "TECH9-Q15",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q15",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Testers say that the quiz feedback disappears too quickly to read. What is the best response?"
+    ]
+   ],
+   "opts": [
+    "Make the feedback stay until the user presses Enter, then test again with users",
+    "Remove the feedback completely",
+    "Make the text smaller",
+    "Tell the testers to read faster"
+   ],
+   "ans": 0,
+   "exp": "Iterate the design in response to user testing, then retest."
+  },
+  {
+   "id": "TECH9-Q16",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q16",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "An evaluation of the final program should compare the program with ..."
+    ]
+   ],
+   "opts": [
+    "the team's favourite game",
+    "the design specification and its success criteria",
+    "programs made by other schools",
+    "the first idea only"
+   ],
+   "ans": 1,
+   "exp": "Success is judged against the specification."
+  },
+  {
+   "id": "TECH9-Q17",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q17",
+   "lv": "Proficient",
+   "body": [
+    [
+     "p",
+     "Which is a possible NEGATIVE impact of a Personal Budget Calculator that the designers should consider?"
+    ]
+   ],
+   "opts": [
+    "Users can see their spending more clearly",
+    "Users can plan their money for the month",
+    "Users save time when adding up costs",
+    "If a user types an amount wrongly, they may trust a wrong total and overspend"
+   ],
+   "ans": 3,
+   "exp": "Evaluating impact includes possible harm; the other options are positive impacts."
+  },
+  {
+   "id": "TECH9-Q18",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q18",
+   "lv": "Developing",
+   "body": [
+    [
+     "p",
+     "In a group project, how can a student best show their own understanding?"
+    ]
+   ],
+   "opts": [
+    "Hand in the longest file",
+    "Explain the important sections of the code and how the program handles errors",
+    "Say that the group did everything together",
+    "Copy the comments of a teammate"
+   ],
+   "ans": 1,
+   "exp": "Individual accountability requires each member to explain the solution."
+  },
+  {
+   "id": "TECH9-Q19",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q19",
+   "lv": "Foundational",
+   "body": [
+    [
+     "p",
+     "Why is Python a suitable language for a first school programming project?"
+    ]
+   ],
+   "opts": [
+    "It runs only on one type of computer",
+    "It cannot make mistakes",
+    "Its code is easy to read and it has many ready-made libraries",
+    "It does not need any planning"
+   ],
+   "ans": 2,
+   "exp": "Readability and libraries make Python suitable for beginners."
+  },
+  {
+   "id": "TECH9-Q20",
+   "s": "TECH",
+   "k": "mcq",
+   "src": "Q20",
+   "lv": "Advanced",
+   "body": [
+    [
+     "p",
+     "In week 4 the canteen manager asks for a completely new feature. What is the best response from the team?"
+    ],
+    [
+     "p",
+     "PART B. WRITTEN QUESTIONS (5.0 points)"
+    ]
+   ],
+   "opts": [
+    "Add the feature without telling anyone",
+    "Refuse to talk to the manager",
+    "Stop testing and start the new feature immediately",
+    "Discuss how much time it needs, agree with the manager, and record it as a future improvement if it cannot fit"
+   ],
+   "ans": 3,
+   "exp": "Managing client changes: assess impact on time, agree, and document."
+  },
+  {
+   "id": "TECH9-W21a-0",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q21a",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "A school wants a specification for a computer-lab machine used for coursework and light coding. The budget is 12,000,000 VND per machine. The other parts (case, motherboard, power supply and monitor) cost 5,600,000 VND."
+    ],
+    [
+     "table",
+     [
+      [
+       "Part",
+       "Option",
+       "Price (VND)"
+      ],
+      [
+       "Processor",
+       "A: 4 cores, 3.0 GHz",
+       "3,500,000"
+      ],
+      [
+       "Processor",
+       "B: 8 cores, 3.6 GHz",
+       "6,500,000"
+      ],
+      [
+       "Memory (RAM)",
+       "8 GB",
+       "900,000"
+      ],
+      [
+       "Memory (RAM)",
+       "16 GB",
+       "1,700,000"
+      ],
+      [
+       "Storage",
+       "512 GB solid-state drive (SSD)",
+       "1,200,000"
+      ],
+      [
+       "Storage",
+       "2 TB magnetic hard disk (HDD)",
+       "1,300,000"
+      ]
+     ]
+    ]
+   ],
+   "prompt": "Which combination keeps the total cost within the 12,000,000 VND budget?",
+   "opts": [
+    "Processor B + 8 GB RAM + 512 GB SSD = 14,200,000 VND",
+    "Processor A + 16 GB RAM + 512 GB SSD = 12,000,000 VND",
+    "Processor B + 8 GB RAM + 2 TB HDD = 14,300,000 VND",
+    "Processor B + 16 GB RAM + 2 TB HDD = 15,100,000 VND"
+   ],
+   "ans": 1,
+   "exp": "Remember to add the other parts (5,600,000). A + 16 GB + SSD = 3.5 + 1.7 + 1.2 + 5.6 = 12.0 million. Also within budget: A + 8 GB + SSD (11.2 m) or A + 8 GB + HDD (11.3 m). Any choice with Processor B is over budget.",
+   "code": false
+  },
+  {
+   "id": "TECH9-W21b-1",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q21b",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "A school wants a specification for a computer-lab machine used for coursework and light coding. The budget is 12,000,000 VND per machine. The other parts (case, motherboard, power supply and monitor) cost 5,600,000 VND."
+    ],
+    [
+     "table",
+     [
+      [
+       "Part",
+       "Option",
+       "Price (VND)"
+      ],
+      [
+       "Processor",
+       "A: 4 cores, 3.0 GHz",
+       "3,500,000"
+      ],
+      [
+       "Processor",
+       "B: 8 cores, 3.6 GHz",
+       "6,500,000"
+      ],
+      [
+       "Memory (RAM)",
+       "8 GB",
+       "900,000"
+      ],
+      [
+       "Memory (RAM)",
+       "16 GB",
+       "1,700,000"
+      ],
+      [
+       "Storage",
+       "512 GB solid-state drive (SSD)",
+       "1,200,000"
+      ],
+      [
+       "Storage",
+       "2 TB magnetic hard disk (HDD)",
+       "1,300,000"
+      ]
+     ]
+    ]
+   ],
+   "prompt": "Which justification fits this use case (coursework and light coding)?",
+   "opts": [
+    "Processor A is enough for coursework and leaves money for 16 GB RAM; an SSD starts up fast and has no moving parts.",
+    "8 GB RAM, because RAM keeps the files when the power is off.",
+    "Processor B, because more cores always make every task faster.",
+    "A 2 TB HDD, because more storage always makes the computer faster."
+   ],
+   "ans": 0,
+   "exp": "Name each choice (0.25) and justify it with the use case/budget (0.25). RAM is volatile; extra cores do not speed up every task.",
+   "code": false
+  },
+  {
+   "id": "TECH9-W22a-2",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q22a",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "In the Programming Foundations project, teams have four roles: project manager, programmer, designer, and tester/researcher."
+    ]
+   ],
+   "prompt": "Which TWO tasks belong to the TESTER/RESEARCHER role?",
+   "opts": [
+    "Sets deadlines and runs the team meetings.",
+    "Writes all the program code; chooses the colours of the screens.",
+    "Designs the logo and the layout of the menus.",
+    "Plans test data and records the test results; researches what users need."
+   ],
+   "ans": 3,
+   "exp": "Two tasks correct for the chosen role (0.25 each). Deadlines/meetings = project manager; screens/menus = designer; code = programmer.",
+   "code": false
+  },
+  {
+   "id": "TECH9-W22b-3",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q22b",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "In the Programming Foundations project, teams have four roles: project manager, programmer, designer, and tester/researcher."
+    ]
+   ],
+   "prompt": "Which skills/qualities does a PROGRAMMER need, with a realistic way to develop one?",
+   "opts": [
+    "No skills, because the computer does all the work.",
+    "Drawing skills only; buy a new tablet.",
+    "Logical problem-solving and patience when debugging; practise short coding challenges every week.",
+    "Fast typing and a good singing voice; join the school choir."
+   ],
+   "ans": 2,
+   "exp": "Two relevant skills/qualities (0.25) + a realistic way to develop one of them (0.25).",
+   "code": false
+  },
+  {
+   "id": "TECH9-W22c-4",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q22c",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "In the Programming Foundations project, teams have four roles: project manager, programmer, designer, and tester/researcher."
+    ]
+   ],
+   "prompt": "Which technology career is correctly linked to the skills of the TESTER role?",
+   "opts": [
+    "Laptop sales assistant: sells computers in a shop.",
+    "Software tester (QA engineer): plans tests, finds bugs and reports them so the product works for users.",
+    "Network cable installer: writes test plans for apps.",
+    "Graphic designer: tests program code for errors every day."
+   ],
+   "ans": 1,
+   "exp": "A relevant technology career (0.25) with the link to the skills explained (0.25).",
+   "code": false
+  },
+  {
+   "id": "TECH9-W23a-5",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q23a",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "Your team will design an Interactive Quiz Game in Python for Grade 6 students learning English vocabulary."
+    ]
+   ],
+   "prompt": "Which are three MEASURABLE things that would prove the quiz game works well for Grade 6?",
+   "opts": [
+    "It checks answers correctly in 20 of 20 tests; a new player starts a game within 30 seconds; at least 8 of 10 Grade 6 testers say the instructions are clear.",
+    "The teacher likes it; it is colourful; it is long.",
+    "It uses Python; it has a title; it has questions.",
+    "It is fun; it is good; it looks nice."
+   ],
+   "ans": 0,
+   "exp": "Each criterion must be measurable (0.25 each): a number, a time, or a count of users.",
+   "code": false
+  },
+  {
+   "id": "TECH9-W23b-6",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q23b",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "Your team will design an Interactive Quiz Game in Python for Grade 6 students learning English vocabulary."
+    ]
+   ],
+   "prompt": "Which logic is correct for the main part of the game (10 questions, check, score, show score at the end)?",
+   "opts": [
+    "REPEAT 10 TIMES\n    score ← 0\n    ask question, INPUT answer\n    IF answer = correct THEN\n        score ← score + 1\nOUTPUT score",
+    "score ← 0\nREPEAT 10 TIMES\n    ask question, INPUT answer\n    score ← score + 1\nOUTPUT score",
+    "score ← 0\nask question, INPUT answer\nIF answer = correct THEN\n    score ← score + 10\nOUTPUT score",
+    "score ← 0\nREPEAT 10 TIMES\n    ask question, INPUT answer\n    IF answer = correct THEN\n        score ← score + 1\nOUTPUT score"
+   ],
+   "ans": 3,
+   "exp": "A loop for 10 questions (0.25); a decision that checks the answer and adds 1 (0.25); output the score AFTER the loop with correct symbols (0.25).",
+   "code": true
+  },
+  {
+   "id": "TECH9-W23c-7",
+   "s": "TECH",
+   "k": "boss",
+   "src": "Q23c",
+   "lv": "Written",
+   "body": [
+    [
+     "p",
+     "Your team will design an Interactive Quiz Game in Python for Grade 6 students learning English vocabulary."
+    ]
+   ],
+   "prompt": "How would you TEST the criterion \"checks answers correctly in 20 of 20 tests\"?",
+   "opts": [
+    "Run the game once and check that it does not crash.",
+    "Count the lines of code.",
+    "Enter 10 correct and 10 wrong answers, compare the score shown with the expected score, and record each result.",
+    "Ask a friend whether the game is fun."
+   ],
+   "ans": 2,
+   "exp": "A test method linked to the stated criterion (0.25) + the data/result that would show it is met (0.25).",
+   "code": false
+  }
+ ],
+ "stages": [
+  {
+   "s": "ICT",
+   "k": "mcq",
+   "items": [
+    "ICT9-Q1",
+    "ICT9-Q2",
+    "ICT9-Q3",
+    "ICT9-Q4",
+    "ICT9-Q5",
+    "ICT9-Q6",
+    "ICT9-Q7",
+    "ICT9-Q8",
+    "ICT9-Q9",
+    "ICT9-Q10",
+    "ICT9-Q11",
+    "ICT9-Q12"
+   ]
+  },
+  {
+   "s": "TECH",
+   "k": "mcq",
+   "items": [
+    "TECH9-Q1",
+    "TECH9-Q2",
+    "TECH9-Q3",
+    "TECH9-Q4",
+    "TECH9-Q5",
+    "TECH9-Q6",
+    "TECH9-Q7",
+    "TECH9-Q8",
+    "TECH9-Q9",
+    "TECH9-Q10"
+   ]
+  },
+  {
+   "s": "ICT",
+   "k": "tf",
+   "items": [
+    "ICT9-Q13a",
+    "ICT9-Q13b",
+    "ICT9-Q13c",
+    "ICT9-Q13d",
+    "ICT9-Q14a",
+    "ICT9-Q14b",
+    "ICT9-Q14c",
+    "ICT9-Q14d"
+   ]
+  },
+  {
+   "s": "TECH",
+   "k": "mcq",
+   "items": [
+    "TECH9-Q11",
+    "TECH9-Q12",
+    "TECH9-Q13",
+    "TECH9-Q14",
+    "TECH9-Q15",
+    "TECH9-Q16",
+    "TECH9-Q17",
+    "TECH9-Q18",
+    "TECH9-Q19",
+    "TECH9-Q20"
+   ]
+  },
+  {
+   "s": "ICT",
+   "k": "tf",
+   "items": [
+    "ICT9-Q15a",
+    "ICT9-Q15b",
+    "ICT9-Q15c",
+    "ICT9-Q15d",
+    "ICT9-Q16a",
+    "ICT9-Q16b",
+    "ICT9-Q16c",
+    "ICT9-Q16d"
+   ]
+  },
+  {
+   "s": "ICT",
+   "k": "boss",
+   "items": [
+    "ICT9-W17-0",
+    "ICT9-W18a-1",
+    "ICT9-W18b-2",
+    "ICT9-W19-3"
+   ]
+  },
+  {
+   "s": "TECH",
+   "k": "boss",
+   "items": [
+    "TECH9-W21a-0",
+    "TECH9-W21b-1",
+    "TECH9-W22a-2",
+    "TECH9-W22b-3",
+    "TECH9-W22c-4",
+    "TECH9-W23a-5",
+    "TECH9-W23b-6",
+    "TECH9-W23c-7"
+   ]
+  }
+ ]
+}
