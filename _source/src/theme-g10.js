@@ -27,7 +27,7 @@ var css = '' +
 var T = {
   id: 'g10', title: 'Startup Tycoon', tagline: 'Grow your tech startup from a garage idea to IPO. Every right answer builds your city!',
   startLabel: 'Launch Startup', mapTitle: '📈 Growth Roadmap', mapHint: 'Climb the roadmap from Garage to IPO. The last two milestones are Boss pitches (written questions).',
-  currency: 'Valuation', currencyIcon: '💰', stageWord: 'Milestone', comboWord: 'DEAL STREAK', lives: 0, mapUp: true,
+  currency: 'Valuation', currencyIcon: '💰', stageWord: 'Milestone', comboWord: 'DEAL STREAK', lives: 3, livesIcon: '\u2764\uFE0F', koTitle: 'Out of runway!', koText: '3 setbacks in a row. Raise new funding and keep going?', reviveLabel: '\uD83D\uDCB8 New funding', mapUp: true,
   lifeline: { name: 'Mentor Tip', icon: '💡' },
   stageNames: ['Garage Idea', 'First Prototype', 'Seed Round', 'Beta Launch', 'Series A', 'Global Expansion', 'Investor Pitch', 'IPO Day'],
   bossIntro: 'BOSS PITCH! Built from the written questions. Choose the answer that would earn full marks.',
@@ -66,49 +66,72 @@ var T = {
     }
     return '<svg viewBox="-60 -60 120 120"><circle r="50" fill="' + col + '" stroke="#fff" stroke-width="6"/>' + inner + (s ? '<circle cx="34" cy="-34" r="14" fill="#fff"/><path d="M27 -34 l5 5 9 -10" stroke="#00b894" stroke-width="4" fill="none" stroke-linecap="round"/>' : '') + '</svg>';
   },
-  scene: (function () {
-    var root, n, W, slotW, users;
+  action: (function () {
+    var S = window.ActionGame.svg;
+    var board = '<rect x="-50" y="58" width="100" height="9" rx="4" fill="#2d3436"/><circle cx="-30" cy="72" r="7" fill="#ff5a5f"/><circle cx="30" cy="72" r="7" fill="#ff5a5f"/>';
+    var cone = '<rect x="-26" y="-6" width="52" height="8" rx="2" fill="#2d3436"/><path d="M-20 -6 L-6 -60 L6 -60 L20 -6Z" fill="#ff7f11"/><path d="M-14 -26 h28 l-3 -10 h-22z M-9 -46 h18 l-2 -7 h-14z" fill="#fff"/>';
+    var barrier = '<rect x="-46" y="-4" width="10" height="6" fill="#2d3436"/><rect x="36" y="-4" width="10" height="6" fill="#2d3436"/><rect x="-42" y="-40" width="6" height="38" fill="#636e72"/><rect x="36" y="-40" width="6" height="38" fill="#636e72"/>' +
+      '<rect x="-52" y="-56" width="104" height="20" rx="3" fill="#fdcb6e" stroke="#2d3436" stroke-width="3"/><path d="M-40 -56 l12 20 M-16 -56 l12 20 M8 -56 l12 20 M32 -56 l12 20" stroke="#2d3436" stroke-width="7"/>';
+    var bug = '<path d="M-20 -30 Q-30 -52 -40 -50 M20 -30 Q30 -52 40 -50" stroke="#2d3436" stroke-width="4" fill="none"/>' +
+      '<g stroke="#2d3436" stroke-width="5" stroke-linecap="round"><path d="M-30 0 L-50 -10 M-30 14 L-52 18 M-26 26 L-44 40 M30 0 L50 -10 M30 14 L52 18 M26 26 L44 40"/></g>' +
+      '<ellipse cx="0" cy="8" rx="34" ry="30" fill="#00b894" stroke="#006b56" stroke-width="4"/><path d="M0 -22 V38" stroke="#006b56" stroke-width="3"/><circle cx="0" cy="-26" r="16" fill="#2d3436"/>' +
+      '<circle cx="-6" cy="-28" r="4" fill="#ff5a5f"/><circle cx="7" cy="-28" r="4" fill="#ff5a5f"/><text x="-16" y="16" font-size="16" font-weight="900" fill="#fff" font-family="monospace">{}</text>';
+    var drone = '<rect x="-56" y="-28" width="40" height="6" rx="3" fill="#636e72"/><rect x="16" y="-28" width="40" height="6" rx="3" fill="#636e72"/><path d="M-36 -22 V-8 M36 -22 V-8" stroke="#2d3436" stroke-width="4"/>' +
+      '<rect x="-34" y="-10" width="68" height="34" rx="12" fill="#b2bec3" stroke="#2d3436" stroke-width="4"/><circle cx="0" cy="7" r="10" fill="#2d3436"/><circle cx="0" cy="7" r="5" fill="#ff5a5f"/>';
+    var bear = '<circle cx="-46" cy="-112" r="16" fill="#7a4a2c"/><circle cx="46" cy="-112" r="16" fill="#7a4a2c"/><circle cx="-46" cy="-112" r="7" fill="#c08457"/><circle cx="46" cy="-112" r="7" fill="#c08457"/>' +
+      '<path d="M-62 40 Q-74 -40 -50 -70 L50 -70 Q74 -40 62 40Z" fill="#8d5a3b" stroke="#4a2c18" stroke-width="5"/>' +
+      '<path d="M-36 -10 h72 v42 h-72z" fill="#fff" stroke="#4a2c18" stroke-width="3"/><path d="M-30 -2 L-12 12 L2 4 L22 24" stroke="#e84343" stroke-width="5" fill="none"/><path d="M14 26 L26 26 L24 14Z" fill="#e84343"/>' +
+      '<ellipse cx="0" cy="-98" rx="50" ry="42" fill="#8d5a3b" stroke="#4a2c18" stroke-width="5"/><ellipse cx="0" cy="-82" rx="22" ry="15" fill="#c08457"/><ellipse cx="0" cy="-88" rx="9" ry="6" fill="#2d3436"/>' +
+      '<path d="M-30 -118 l16 7 M30 -118 l-16 7" stroke="#2d3436" stroke-width="6" stroke-linecap="round"/><circle cx="-19" cy="-104" r="6" fill="#2d3436"/><circle cx="19" cy="-104" r="6" fill="#2d3436"/>' +
+      '<path d="M-10 -74 q10 -6 20 0" stroke="#2d3436" stroke-width="3" fill="none"/><path d="M-62 -40 Q-98 -20 -88 10 M62 -40 Q98 -20 88 10" stroke="#8d5a3b" stroke-width="20" stroke-linecap="round" fill="none"/>' +
+      '<path d="M-96 6 l-6 10 M-88 10 l-2 12 M-80 8 l2 12" stroke="#f5f6fa" stroke-width="3"/>';
+    var bot = '<rect x="-6" y="-120" width="12" height="20" fill="#636e72"/><circle cx="0" cy="-124" r="8" fill="#ff5a5f"/><rect x="-56" y="-104" width="112" height="76" rx="14" fill="#636e72" stroke="#2d3436" stroke-width="5"/>' +
+      '<rect x="-42" y="-90" width="84" height="44" rx="8" fill="#2d3436"/><text x="-30" y="-58" font-size="30" font-weight="900" fill="#ffd34d" font-family="monospace">$ $</text>' +
+      '<rect x="-46" y="-24" width="92" height="64" rx="10" fill="#b2bec3" stroke="#2d3436" stroke-width="5"/><text x="-34" y="16" font-size="20" font-weight="900" fill="#2d3436" font-family="sans-serif">CORP</text>' +
+      '<rect x="-80" y="-20" width="26" height="50" rx="10" fill="#636e72"/><rect x="54" y="-20" width="26" height="50" rx="10" fill="#636e72"/>';
     return {
-      init: function (el, ctx) {
-        root = el; n = ctx.n; W = ctx.W || 800; slotW = Math.min(44, (W - 230) / n); users = 0;
-        el.innerHTML = '<svg viewBox="0 0 ' + W + ' 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g10ss" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5c8ff"/><stop offset="1" stop-color="#ffe0c2"/></linearGradient></defs>' +
-          '<rect width="' + W + '" height="170" fill="url(#g10ss)"/><g id="g10sun" style="transform:translate(40px,40px)"><circle r="18" fill="#ffd34d"/></g>' +
-          '<g id="g10city"></g><rect y="150" width="' + W + '" height="20" fill="#2d3436"/><path d="M0 160 H' + W + '" stroke="#fdcb6e" stroke-width="2" stroke-dasharray="14 10"/>' +
-          '<rect x="' + (W - 196) + '" y="16" width="180" height="64" rx="12" fill="#fff" opacity=".92"/><text x="' + (W - 182) + '" y="38" font-size="12" font-weight="800" fill="#636e72">ACTIVE USERS</text>' +
-          '<text id="g10users" x="' + (W - 182) + '" y="68" font-size="26" font-weight="900" fill="#2d6cdf" font-family="Sora,sans-serif">0</text>' +
-          '<g class="g10-fw"><g transform="translate(' + (W * .3) + ' 50)"><circle r="30" fill="none" stroke="#ff5a5f" stroke-width="4" stroke-dasharray="4 8"/></g></g>' +
-          '<g class="g10-fw" style="animation-delay:.4s"><g transform="translate(' + (W * .55) + ' 40)"><circle r="26" fill="none" stroke="#00b894" stroke-width="4" stroke-dasharray="4 8"/></g></g>' +
-          '<text class="g10-banner" id="g10ban" x="' + (W / 2) + '" y="110" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" stroke="#2d3436" stroke-width="6" paint-order="stroke" font-family="Sora,sans-serif"></text></svg>';
+      playerY: 254, trail: 'dust', dustCol: 'rgba(120,120,120,.45)', attack: 'throw', shotCol: '#ffd34d', enemyAtk: 'lunge', bossAtk: 'lunge',
+      death: 'tumble', dodge: 'jump', muzzle: [30, -62], aura: '#ffd34d', bossRight: 160, powerCol: '#00b894',
+      boomCols: ['#ffd34d', '#ff5a5f', '#2d6cdf', '#00b894', '#ffffff'],
+      verbs: { obstacle: 'Answer right to ollie over it!', enemy: 'Answer right to launch an idea!', boss: 'Answer right to win the pitch!' },
+      dodgeWords: ['OLLIE!', 'KICKFLIP!', 'SMOOTH!'],
+      sprites: {
+        player: { svg: S('-68 -78 136 160', bulb('happy') + board), w: 86, h: 101, ay: .98 },
+        cone: { svg: S('-30 -64 60 68', cone), w: 46, h: 52, ay: .97, debris: '#ff7f11' },
+        barrier: { svg: S('-56 -60 112 64', barrier), w: 92, h: 53, ay: .97, debris: '#fdcb6e', hitDx: 35 },
+        bug: { svg: S('-58 -56 116 100', bug), w: 92, h: 79, ay: .82, debris: '#00b894' },
+        drone: { svg: S('-60 -34 120 62', drone), w: 98, h: 51, ay: .5, dy: -80, fly: true, atk: 'beam', beamCol: '#ff5a5f', debris: '#b2bec3' },
+        megabot: { svg: S('-84 -134 168 178', bot), w: 175, h: 185, ay: .99, debris: '#636e72' },
+        bear: { svg: S('-104 -150 208 196', bear), w: 200, h: 188, ay: .97, debris: '#8d5a3b' }
       },
-      answer: function (ok, i, ctx) {
-        var city = root.querySelector('#g10city'), x = 16 + i * slotW, w = slotW - 6;
-        var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        if (ok) { var hgt = 46 + ((i * 47 + 13) % 70); g.innerHTML = building(x, 150, w, hgt, PAL[i % PAL.length], i, 'g10-rise'); users += 1000 + ((i * 731) % 900); }
-        else { g.innerHTML = '<g class="g10-cone"><path d="M' + (x + w / 2) + ' 118 L' + (x + w / 2 + 10) + ' 150 L' + (x + w / 2 - 10) + ' 150Z" fill="#ff7f11"/><rect x="' + (x + w / 2 - 7) + '" y="134" width="14" height="4" fill="#fff"/></g>'; root.classList.remove('g10-shake'); void root.offsetWidth; root.classList.add('g10-shake'); }
-        city.append(g);
-        root.querySelector('#g10users').textContent = users.toLocaleString('en-US');
-        var f = (i + 1) / n; root.querySelector('#g10sun').style.transform = 'translate(' + (40 + f * (W - 280)) + 'px,' + (40 - Math.sin(f * Math.PI) * 22) + 'px)';
-      },
-      finish: function (ctx, s) {
-        var b = root.querySelector('#g10ban');
-        if (s >= 1) { b.textContent = s === 3 ? '🔔 IPO! UNICORN!' : 'FUNDED! 🚀'; root.classList.add('g10-ipo'); }
-        else { b.textContent = 'PIVOT TIME…'; root.classList.add('g10-pivot'); }
-      }
+      obstacles: ['cone', 'barrier'], enemies: ['bug', 'drone', 'bug'],
+      boss: function (st) { return st != null && st >= 6 ? 'bear' : 'megabot'; },
+      bossName: function (st) { return st != null && st >= 6 ? 'BEAR MARKET' : 'MEGACORP BOT'; },
+      bg: [{ t: 'sky', c: ['#a5c8ff', '#ffe0c2'] }, { t: 'sun', x: .8, y: 52, r: 22, c: '#ffd34d' }, { t: 'clouds', speed: .05, y: 30, n: 4, c: 'rgba(255,255,255,.9)' },
+        { t: 'skyline', speed: .12, base: 254, min: 70, max: 160, c: '#b8c6ea', seed: 21 },
+        { t: 'skyline', speed: .4, base: 254, min: 40, max: 120, c: ['#2d6cdf', '#6c5ce7', '#00b894', '#ff5a5f', '#e17055'], win: 'rgba(255,255,255,.85)', gap: 16, seed: 8 },
+        { t: 'floor', y: 254, c: '#2d3436', top: '#636e72', dash: '#fdcb6e', every: 70, dy: 274 }]
     };
   })(),
   music: (function () {
-    var C = ['C4+E4+G4', 'B3+D4+G4', 'A3+C4+E4', 'A3+C4+F4'], R = [['C3', 'C4'], ['G2', 'G3'], ['A2', 'A3'], ['F2', 'F3']], comp = [], bass = [];
-    for (var b = 0; b < 8; b++) { var c = C[b % 4], r = R[b % 4]; comp.push(c + ' . . ' + c + ' . . ' + c + ' .'); bass.push(r[0] + ' . . ' + r[0] + ' . . ' + r[1] + ' .'); }
+    var C = ['C4+E4+G4', 'B3+D4+G4', 'A3+C4+E4', 'A3+C4+F4'], R = [['C3', 'C4'], ['G2', 'G3'], ['A2', 'A3'], ['F2', 'F3']], T3 = [['C5', 'E5', 'G5'], ['B4', 'D5', 'G5'], ['A4', 'C5', 'E5'], ['A4', 'C5', 'F5']], comp = [], bass = [], hi = [];
+    for (var b = 0; b < 8; b++) {
+      var c = C[b % 4], r = R[b % 4], t = T3[b % 4];
+      comp.push(c + ' . . ' + c + ' . . ' + c + ' .'); bass.push(r[0] + ' . . ' + r[0] + ' . . ' + r[1] + ' .');
+      [0, 1, 2, 1, 0, 1, 2, 1].forEach(function (i) { hi.push(t[i].replace(/\d/, function (d) { return +d + 1; })); });
+    }
     var mel = 'E5 - G5 - E5 D5 C5 - | D5 - - B4 - D5 G5 - | C5 - E5 - A5 - G5 E5 | F5 - - E5 - D5 C5 - | E5 - G5 - C6 - B5 G5 | A5 - G5 - D5 - - - | E5 - C5 - A4 - C5 E5 | D5 - - C5 - - . .';
+    function rep(s) { return Array(9).join(s + ' '); }
     return {
-      step: .28, vol: .5, dvol: .35,
+      step: .22, vol: .5, dvol: .36,
       tracks: [
         { seq: mel, wave: 'sine', vol: .1, s: .75, d: .1, r: .15 },
-        { seq: mel, wave: 'triangle', vol: .025, s: .6, d: .1, r: .1 },
         { seq: comp.join(' '), wave: 'triangle', vol: .045, s: .25, d: .25, r: .1, cut: 2400 },
-        { seq: bass.join(' '), wave: 'triangle', vol: .16, s: .5, d: .2 }
+        { seq: bass.join(' '), wave: 'triangle', vol: .16, s: .5, d: .2 },
+        { lvl: 2, seq: mel, wave: 'triangle', vol: .03, s: .6, d: .1, r: .1 },
+        { lvl: 3, seq: hi.join(' '), wave: 'square', vol: .016, s: .3, d: .05, cut: 3000, echo: true }
       ],
-      drums: Array(9).join('k . h . s . h k ')
+      drums: ['', rep('k . h . k . h .'), rep('k . h . s . h k'), rep('k h h h s h o k')]
     };
   })(),
   css: css

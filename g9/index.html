@@ -178,6 +178,19 @@ footer.credit{text-align:center;font-size:12.5px;opacity:.75;padding:16px;color:
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .musbtn{position:relative}.musbtn.off{opacity:.45}.musbtn.off::after{content:'';position:absolute;left:9px;right:9px;top:50%;height:3px;background:currentColor;transform:rotate(-40deg);border-radius:2px}
 a.iconbtn{text-decoration:none}.muhint{margin-top:10px;font-weight:800;font-size:14px;color:var(--panel-muted);animation:bounce 1.6s infinite}
+.playtop{position:sticky;top:0;z-index:6}.playtop .hud{position:relative;top:auto}
+.arena{height:min(36vh,290px);min-height:190px;max-width:980px;margin:0 auto;border-radius:0 0 22px 22px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3);background:#0b1030}
+.arena canvas{width:100%;height:100%;display:block}
+.feedback,.qcard{scroll-margin-top:360px}
+@media (max-width:640px){.arena{height:190px;border-radius:0}.feedback,.qcard{scroll-margin-top:260px}}
+@media (max-width:640px){.hud .streak{display:none}.hud{gap:5px}.hud .pill{font-size:12px;padding:4px 7px}}
+.tbar{position:relative;height:20px;max-width:980px;margin:0 auto;background:rgba(0,0,0,.45);border-radius:0 0 14px 14px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#19d27a,#a7f070);transition:width .1s linear}
+.tbar.warn i{background:linear-gradient(90deg,#ffb020,#ffd34d)}.tbar.danger i{background:#ff3b5c;animation:tpulse .45s infinite alternate}
+.tbar span{position:absolute;left:10px;right:10px;top:0;line-height:20px;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes tpulse{to{opacity:.55}}
+.playtop .arena{border-radius:0}
+.rushbtn{font-size:14px;padding:8px 14px;border-width:2px;opacity:.9}
 
 body{background:#05080f}
       #map{background-color:#060b16;background-image:linear-gradient(rgba(0,229,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.08) 1px,transparent 1px);background-size:40px 40px}
@@ -192,6 +205,598 @@ body{background:#05080f}
 <section class="screen" id="book"></section>
 <noscript><p style="padding:20px;color:#fff">Please turn on JavaScript to play.</p></noscript>
 <script>window.GAME={"grade":9,"items":[{"id":"ICT9-Q1","s":"ICT","k":"mcq","src":"Q1","lv":"Foundational","body":[["p","Which part of the CPU carries out arithmetic calculations and logical comparisons?"]],"opts":["The arithmetic logic unit (ALU)","The program counter","The hard disk drive","The control unit (CU)"],"ans":0,"exp":"The ALU performs arithmetic and logic; the CU coordinates; the program counter holds an address."},{"id":"ICT9-Q2","s":"ICT","k":"mcq","src":"Q2","lv":"Developing","body":[["p","What happens during the FETCH stage of the fetch-decode-execute cycle?"]],"opts":["The result is saved to the solid-state drive","The ALU carries out the instruction","The control unit works out what the instruction means","The next instruction is copied from main memory (RAM) into the CPU"],"ans":3,"exp":"Fetch = bring the next instruction from memory; decode = interpret; execute = carry out."},{"id":"ICT9-Q3","s":"ICT","k":"mcq","src":"Q3","lv":"Foundational","body":[["p","What type of software is an operating system?"]],"opts":["Application software","A programming language","System software","Hardware"],"ans":2,"exp":"The OS is system software: it manages hardware and provides services to application programs."},{"id":"ICT9-Q4","s":"ICT","k":"mcq","src":"Q4","lv":"Proficient","body":[["p","This Little Man Computer program is run, and the user inputs 7 and then 5. What is output?"],["code","INP\nSTA 90\nINP\nADD 90\nOUT\nHLT"]],"opts":["2","5","12","35"],"ans":2,"exp":"INP 7, STA stores 7 in box 90, INP 5, ADD 90 gives 5 + 7 = 12, OUT outputs 12."},{"id":"ICT9-Q5","s":"ICT","k":"mcq","src":"Q5","lv":"Foundational","body":[["p","Which kind of loop is the most suitable when the number of repetitions is known before the loop starts?"]],"opts":["An if statement","A for loop","A while loop","An elif statement"],"ans":1,"exp":"A count-controlled for loop repeats a known number of times; a while loop repeats until a condition changes."},{"id":"ICT9-Q6","s":"ICT","k":"mcq","src":"Q6","lv":"Developing","body":[["p","How many times does this program print \"Hi\"?"],["code","for i in range(4):\n    print(\"Hi\")"]],"opts":["1","3","4","5"],"ans":2,"exp":"range(4) gives 0, 1, 2, 3: four repetitions."},{"id":"ICT9-Q7","s":"ICT","k":"mcq","src":"Q7","lv":"Developing","body":[["p","The PE teacher uses this program to plan the lesson. What is its output?"],["code","temp = 31\nrain = False\nif temp > 30:\n    if rain:\n        print(\"Indoor PE\")\n    else:\n        print(\"Outdoor PE with water break\")\nelse:\n    print(\"Normal PE\")"]],"opts":["Outdoor PE with water break","Normal PE","Indoor PE and then Normal PE","Indoor PE"],"ans":0,"exp":"temp > 30 is True, so the inner if runs; rain is False, so its else branch prints \"Outdoor PE with water break\"."},{"id":"ICT9-Q8","s":"ICT","k":"mcq","src":"Q8","lv":"Proficient","body":[["p","a = 3 and b = 4. What is the value of the expression  not (a > 5 or b < 2) ?"]],"opts":["An error","True","False","3"],"ans":1,"exp":"a > 5 is False and b < 2 is False, so (False or False) is False; not False is True."},{"id":"ICT9-Q9","s":"ICT","k":"mcq","src":"Q9","lv":"Foundational","body":[["p","A program must accept an exam mark only if it is between 0 and 10. Which validation check does this?"]],"opts":["A range check","A format check for an e-mail address","A presence check","A length check"],"ans":0,"exp":"A range check tests that a value lies between a lower and an upper limit."},{"id":"ICT9-Q10","s":"ICT","k":"mcq","src":"Q10","lv":"Proficient","body":[["p","A mark must be a whole number from 0 to 10. Which set of test data is the most complete?"]],"opts":["5, 6, 7, 8, 9","5, 0, 10, -1, 11, \"abc\"","100, 200, 300","1, 2, 3, 4"],"ans":1,"exp":"It contains normal (5), boundary (0, 10) and invalid/erroneous data (-1, 11, \"abc\")."},{"id":"ICT9-Q11","s":"ICT","k":"mcq","src":"Q11","lv":"Proficient","body":[["p","Which first line completes this program so that it prints 5, 4, 3, 2, 1?"],["code","..............................\n    print(i)"]],"opts":["for i in range(5, 0):","for i in range(1, 6):","for i in range(5, 1, -1):","for i in range(5, 0, -1):"],"ans":3,"exp":"range(5, 0, -1) counts down from 5 and stops before 0. range(5, 1, -1) stops at 2; range(1, 6) counts up; range(5, 0) is empty."},{"id":"ICT9-Q12","s":"ICT","k":"mcq","src":"Q12","lv":"Developing","body":[["p","What happens when this program is run?"],["code","n = 10\nwhile n > 0:\n    print(n)\n    n = n + 1"],["p","2. True/False (4.0 points)"],["p","Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each question has 4 statements; each correct choice: 0.25 points."]],"opts":["It prints 10, 9, 8, ..., 1 and stops","It gives an error before printing anything","It prints 10 once and stops","It never stops, because n keeps getting bigger"],"ans":3,"exp":"n starts at 10 and increases, so n > 0 is always true: an infinite loop."},{"id":"ICT9-Q13a","s":"ICT","k":"tf","src":"Q13 a)","lv":"Foundational","body":[["p","A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."]],"prompt":"An embedded system carries out one dedicated function inside a larger device.","opts":["True","False"],"ans":0,"exp":"Definition of an embedded system.","grp":"ICT9-Q13"},{"id":"ICT9-Q13b","s":"ICT","k":"tf","src":"Q13 b)","lv":"Foundational","body":[["p","A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."]],"prompt":"RAM is volatile: its contents are lost when the power is switched off.","opts":["True","False"],"ans":0,"exp":"RAM needs power to keep data.","grp":"ICT9-Q13"},{"id":"ICT9-Q13c","s":"ICT","k":"tf","src":"Q13 c)","lv":"Developing","body":[["p","A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."]],"prompt":"A larger cache can improve performance because the CPU waits less often for data from RAM.","opts":["True","False"],"ans":0,"exp":"Cache is faster memory close to the CPU that holds frequently used data and instructions.","grp":"ICT9-Q13"},{"id":"ICT9-Q13d","s":"ICT","k":"tf","src":"Q13 d)","lv":"Advanced","body":[["p","A Grade 9 group writes a specification for a computer at a school weather station and compares it with the computers in the school lab."]],"prompt":"A CPU with more cores will always run a single task that cannot be split into parts faster than a CPU with fewer cores.","opts":["True","False"],"ans":1,"exp":"Extra cores only help when work can be done in parallel; a single non-parallel task uses one core.","grp":"ICT9-Q13"},{"id":"ICT9-Q14a","s":"ICT","k":"tf","src":"Q14 a)","lv":"Developing","body":[["p","Study this program."],["code","total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"]],"prompt":"The for loop repeats its indented block five times.","opts":["True","False"],"ans":0,"exp":"range(1, 6) gives 1, 2, 3, 4, 5.","grp":"ICT9-Q14"},{"id":"ICT9-Q14b","s":"ICT","k":"tf","src":"Q14 b)","lv":"Proficient","body":[["p","Study this program."],["code","total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"]],"prompt":"The program outputs 6.","opts":["True","False"],"ans":0,"exp":"Only the even values 2 and 4 are added: 2 + 4 = 6.","grp":"ICT9-Q14"},{"id":"ICT9-Q14c","s":"ICT","k":"tf","src":"Q14 c)","lv":"Foundational","body":[["p","Study this program."],["code","total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"]],"prompt":"range(1, 6) includes the number 6.","opts":["True","False"],"ans":1,"exp":"The stop value is not included.","grp":"ICT9-Q14"},{"id":"ICT9-Q14d","s":"ICT","k":"tf","src":"Q14 d)","lv":"Advanced","body":[["p","Study this program."],["code","total = 0\nfor k in range(1, 6):\n    if k % 2 == 0:\n        total = total + k\nprint(total)"]],"prompt":"If  k % 2 == 0  is changed to  k % 2 == 1 , the program outputs 9.","opts":["True","False"],"ans":0,"exp":"The odd values are added: 1 + 3 + 5 = 9.","grp":"ICT9-Q14"},{"id":"ICT9-Q15a","s":"ICT","k":"tf","src":"Q15 a)","lv":"Foundational","body":[["p","A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."]],"prompt":"Checking that the ISBN has exactly 13 characters is a length check.","opts":["True","False"],"ans":0,"exp":"Length check = number of characters.","grp":"ICT9-Q15"},{"id":"ICT9-Q15b","s":"ICT","k":"tf","src":"Q15 b)","lv":"Developing","body":[["p","A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."]],"prompt":"Checking that the number of days is a whole number is a type check.","opts":["True","False"],"ans":0,"exp":"Type check = correct data type.","grp":"ICT9-Q15"},{"id":"ICT9-Q15c","s":"ICT","k":"tf","src":"Q15 c)","lv":"Proficient","body":[["p","A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."]],"prompt":"Validation guarantees that the data entered is correct, for example that it is the right ISBN for the book.","opts":["True","False"],"ans":1,"exp":"Validation only checks that data is reasonable/allowed; a valid ISBN can still be the wrong book.","grp":"ICT9-Q15"},{"id":"ICT9-Q15d","s":"ICT","k":"tf","src":"Q15 d)","lv":"Proficient","body":[["p","A library program asks the user for a book's ISBN (exactly 13 characters) and the number of days to borrow it (a whole number from 1 to 14)."]],"prompt":"A for loop with range(3) is the best way to keep asking until the user enters a valid number of days, however many attempts are needed.","opts":["True","False"],"ans":1,"exp":"The number of attempts is unknown, so a condition-controlled while loop is needed.","grp":"ICT9-Q15"},{"id":"ICT9-Q16a","s":"ICT","k":"tf","src":"Q16 a)","lv":"Developing","body":[["p","Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."],["code","secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"The loop body runs 3 times.","opts":["True","False"],"ans":0,"exp":"Three guesses are entered before guess = secret.","grp":"ICT9-Q16"},{"id":"ICT9-Q16b","s":"ICT","k":"tf","src":"Q16 b)","lv":"Developing","body":[["p","Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."],["code","secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"The second output is \"Too low\".","opts":["True","False"],"ans":0,"exp":"First guess 9 > 7 gives \"Too high\"; second guess 4 < 7 gives \"Too low\".","grp":"ICT9-Q16"},{"id":"ICT9-Q16c","s":"ICT","k":"tf","src":"Q16 c)","lv":"Proficient","body":[["p","Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."],["code","secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"The final output is \"Correct in 2 guesses\".","opts":["True","False"],"ans":1,"exp":"guesses is 3 when the loop ends.","grp":"ICT9-Q16"},{"id":"ICT9-Q16d","s":"ICT","k":"tf","src":"Q16 d)","lv":"Advanced","body":[["p","Study the pseudocode of this guessing game. The user enters 9, then 4, then 7."],["code","secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"The loop body always runs at least once, because the condition is checked at the end of the loop.","opts":["True","False"],"ans":0,"exp":"REPEAT ... UNTIL is a post-condition loop.","grp":"ICT9-Q16"},{"id":"ICT9-W17-0","s":"ICT","k":"boss","src":"Q17","lv":"Written","body":[["p","A theatre allows each customer to book from 1 to 6 tickets."]],"prompt":"Which program keeps asking until a number from 1 to 6 is entered, then prints \"Booked:\" and the number?","opts":["tickets = int(input(\"Tickets: \"))\nif tickets < 1 or tickets > 6:\n    tickets = int(input(\"Tickets: \"))\nprint(\"Booked:\", tickets)","tickets = int(input(\"Tickets: \"))\nwhile tickets < 1 or tickets > 6:\n    tickets = int(input(\"Tickets: \"))\nprint(\"Booked:\", tickets)","tickets = int(input(\"Tickets: \"))\nwhile tickets < 1 or tickets > 6:\n    print(\"Booked:\", tickets)","tickets = int(input(\"Tickets: \"))\nwhile tickets < 1 and tickets > 6:\n    tickets = int(input(\"Tickets: \"))\nprint(\"Booked:\", tickets)"],"ans":1,"exp":"int(input()) (0.25); while tickets < 1 or tickets > 6 (0.25); ask again INSIDE the loop (0.25); print after the loop (0.25). \"and\" can never be true here; \"if\" asks only once. Also accepted: while not (1 <= tickets <= 6), or while True with break.","code":true},{"id":"ICT9-W18a-1","s":"ICT","k":"boss","src":"Q18a","lv":"Written","body":[["p","Study this program."],["code","x = 3\ny = 1\nwhile x > 0:\n    y = y * 2\n    x = x - 1\nprint(y)"]],"prompt":"Which trace table is correct?","opts":["x: 3, 2, 1, 0 · y: 1, 2, 4, 8 · Output: 8","x: 3, 2, 1, 0 · y: 1, 2, 4, 8 · Output: 16","x: 3, 2, 1 · y: 1, 2, 4 · Output: 4","x: 3, 2, 1, 0 · y: 1, 3, 5, 7 · Output: 7"],"ans":0,"exp":"x: 3, 2, 1, 0 (0.25); y doubles each time: 1, 2, 4, 8 (0.25); output 8 (0.25).","code":false},{"id":"ICT9-W18b-2","s":"ICT","k":"boss","src":"Q18b","lv":"Written","body":[["p","Study this program."],["code","x = 3\ny = 1\nwhile x > 0:\n    y = y * 2\n    x = x - 1\nprint(y)"]],"prompt":"In general, what does this program calculate from the starting value of x?","opts":["x squared (x × x)","x × 2","x + 2","2 to the power of x (2^x)"],"ans":3,"exp":"y starts at 1 and is doubled x times, so y = 2^x (0.25).","code":false},{"id":"ICT9-W19-3","s":"ICT","k":"boss","src":"Q19","lv":"Written","body":[["p","A weather station records 5 temperatures each afternoon."]],"prompt":"Which algorithm inputs the 5 temperatures and outputs how many are ABOVE 35 degrees?","opts":["count = 0\nfor i in range(5):\n    t = float(input(\"Temp: \"))\n    if t >= 35:\n        count = count + 1\nprint(count)","count = 0\nt = float(input(\"Temp: \"))\nfor i in range(5):\n    if t > 35:\n        count = count + 1\nprint(count)","count = 0\nfor i in range(5):\n    t = float(input(\"Temp: \"))\n    if t > 35:\n        count = count + 1\nprint(count)","for i in range(5):\n    count = 0\n    t = float(input(\"Temp: \"))\n    if t > 35:\n        count = count + 1\nprint(count)"],"ans":2,"exp":"Counter = 0 BEFORE the loop (0.25); a loop that runs 5 times with the input INSIDE it (0.25); if temperature > 35 add 1 (0.25); output the counter after the loop (0.25).","code":true},{"id":"TECH9-Q1","s":"TECH","k":"mcq","src":"Q1","lv":"Developing","body":[["p","Which use case most needs a low-cost, low-power embedded system?"]],"opts":["A server that stores files for the whole school","A video-editing workstation","A home weather station that records the temperature every 10 minutes","A computer for playing the newest games"],"ans":2,"exp":"A single, simple job where cost and power use matter most suits an embedded system."},{"id":"TECH9-Q2","s":"TECH","k":"mcq","src":"Q2","lv":"Proficient","body":[["p","A laptop is carried between classrooms every day. Which storage device is the most suitable for it?"]],"opts":["A solid-state drive, because it has no moving parts and resists knocks","A magnetic hard disk, because it is the most robust when moved","An optical disc, because it is the fastest storage","A floppy disk, because it holds the most data"],"ans":0,"exp":"Durability and portability criteria favour solid-state storage."},{"id":"TECH9-Q3","s":"TECH","k":"mcq","src":"Q3","lv":"Foundational","body":[["p","Which job mainly writes, tests and fixes program code?"]],"opts":["Journalist","Software developer (programmer)","Accountant","Architect"],"ans":1,"exp":"Programmers write and debug code."},{"id":"TECH9-Q4","s":"TECH","k":"mcq","src":"Q4","lv":"Developing","body":[["p","Which pair of qualities is the most important for a software tester?"]],"opts":["Attention to detail and clear communication of problems","Being able to work without any instructions","Physical strength and speed","Drawing skill and a good singing voice"],"ans":0,"exp":"Testers must notice small errors and report them clearly."},{"id":"TECH9-Q5","s":"TECH","k":"mcq","src":"Q5","lv":"Developing","body":[["p","In a software team, which role mainly designs how the screens and menus look and how easy they are to use?"]],"opts":["Hardware engineer","UI/UX designer","Network technician","Database administrator"],"ans":1,"exp":"UI/UX designers plan the interface and the user experience."},{"id":"TECH9-Q6","s":"TECH","k":"mcq","src":"Q6","lv":"Developing","body":[["p","Why is a working prototype at the end of week 2 useful?"]],"opts":["It means the project is finished","The team can get feedback and find problems early, while there is still time to change","It makes the code shorter","It removes the need for final testing"],"ans":1,"exp":"Early prototypes allow iteration based on feedback."},{"id":"TECH9-Q7","s":"TECH","k":"mcq","src":"Q7","lv":"Foundational","body":[["p","Why does the teacher set progress checkpoints during the project?"]],"opts":["To give the team extra homework","To decide the colour of the program","To check progress and help the team solve problems before the deadline","To choose the programming language"],"ans":2,"exp":"Checkpoints monitor the plan and allow early correction."},{"id":"TECH9-Q8","s":"TECH","k":"mcq","src":"Q8","lv":"Proficient","body":[["p","One team member is ill during week 3. Which earlier decision reduces the damage to the project the most?"]],"opts":["Keeping the code and documents in a shared folder so that others can continue the work","Not making a plan","Letting each member keep their code private","Writing no comments in the code"],"ans":0,"exp":"Shared, documented work reduces the risk of one person being absent."},{"id":"TECH9-Q9","s":"TECH","k":"mcq","src":"Q9","lv":"Foundational","body":[["p","A student uses a code example from a tutorial website in the project. What must the student do?"]],"opts":["Change the variable names so that nobody notices","Delete the code before handing in","Nothing, because code on the Internet is free","Acknowledge the source and be able to explain how the code works"],"ans":3,"exp":"Academic honesty: acknowledge external resources and show understanding."},{"id":"TECH9-Q10","s":"TECH","k":"mcq","src":"Q10","lv":"Advanced","body":[["p","Robot Navigation Simulator: idea A uses typed commands and is quick to build; idea B uses a graphical grid, looks better, but may take two extra weeks. The project lasts four weeks and must be finished and tested. Which justification is the best?"]],"opts":["Choose B, because it looks better, even if it is not finished","Choose B, because testing is not important","Choose A, because it can be finished and tested on time; B could be a future improvement","Choose A, because typed commands are always better"],"ans":2,"exp":"A justified choice balances the specification with the time and resources available."},{"id":"TECH9-Q11","s":"TECH","k":"mcq","src":"Q11","lv":"Developing","body":[["p","Which error message is the most helpful for the user?"]],"opts":["\"Please enter a number from 1 to 3.\"","\"Invalid!!!\"","\"Error 404\"","\"Wrong.\""],"ans":0,"exp":"A good message explains what to do next."},{"id":"TECH9-Q12","s":"TECH","k":"mcq","src":"Q12","lv":"Proficient","body":[["p","Which test best checks the criterion \"A Grade 6 student can finish a round of 10 questions without asking for help\"?"]],"opts":["Count the lines of code in the game","Ask the programmer whether the game is easy","Watch several Grade 6 students play one round and record how many finish without help","Check the size of the program file"],"ans":2,"exp":"The test method must generate data that matches the criterion and involves the target users."},{"id":"TECH9-Q13","s":"TECH","k":"mcq","src":"Q13","lv":"Foundational","body":[["p","In a test plan, which column records what the program SHOULD do, written before the test is run?"]],"opts":["Test number","Date of the test","Actual result","Expected result"],"ans":3,"exp":"Expected results are predicted in advance and then compared with the actual results."},{"id":"TECH9-Q14","s":"TECH","k":"mcq","src":"Q14","lv":"Foundational","body":[["p","Why should programmers add comments to their code?"]],"opts":["Because the computer needs comments to run","To hide errors","To make the program run faster","To explain what parts of the code do, so others can understand and maintain it"],"ans":3,"exp":"Comments are documentation for people."},{"id":"TECH9-Q15","s":"TECH","k":"mcq","src":"Q15","lv":"Proficient","body":[["p","Testers say that the quiz feedback disappears too quickly to read. What is the best response?"]],"opts":["Make the feedback stay until the user presses Enter, then test again with users","Remove the feedback completely","Make the text smaller","Tell the testers to read faster"],"ans":0,"exp":"Iterate the design in response to user testing, then retest."},{"id":"TECH9-Q16","s":"TECH","k":"mcq","src":"Q16","lv":"Foundational","body":[["p","An evaluation of the final program should compare the program with ..."]],"opts":["the team's favourite game","the design specification and its success criteria","programs made by other schools","the first idea only"],"ans":1,"exp":"Success is judged against the specification."},{"id":"TECH9-Q17","s":"TECH","k":"mcq","src":"Q17","lv":"Proficient","body":[["p","Which is a possible NEGATIVE impact of a Personal Budget Calculator that the designers should consider?"]],"opts":["Users can see their spending more clearly","Users can plan their money for the month","Users save time when adding up costs","If a user types an amount wrongly, they may trust a wrong total and overspend"],"ans":3,"exp":"Evaluating impact includes possible harm; the other options are positive impacts."},{"id":"TECH9-Q18","s":"TECH","k":"mcq","src":"Q18","lv":"Developing","body":[["p","In a group project, how can a student best show their own understanding?"]],"opts":["Hand in the longest file","Explain the important sections of the code and how the program handles errors","Say that the group did everything together","Copy the comments of a teammate"],"ans":1,"exp":"Individual accountability requires each member to explain the solution."},{"id":"TECH9-Q19","s":"TECH","k":"mcq","src":"Q19","lv":"Foundational","body":[["p","Why is Python a suitable language for a first school programming project?"]],"opts":["It runs only on one type of computer","It cannot make mistakes","Its code is easy to read and it has many ready-made libraries","It does not need any planning"],"ans":2,"exp":"Readability and libraries make Python suitable for beginners."},{"id":"TECH9-Q20","s":"TECH","k":"mcq","src":"Q20","lv":"Advanced","body":[["p","In week 4 the canteen manager asks for a completely new feature. What is the best response from the team?"],["p","PART B. WRITTEN QUESTIONS (5.0 points)"]],"opts":["Add the feature without telling anyone","Refuse to talk to the manager","Stop testing and start the new feature immediately","Discuss how much time it needs, agree with the manager, and record it as a future improvement if it cannot fit"],"ans":3,"exp":"Managing client changes: assess impact on time, agree, and document."},{"id":"TECH9-W21a-0","s":"TECH","k":"boss","src":"Q21a","lv":"Written","body":[["p","A school wants a specification for a computer-lab machine used for coursework and light coding. The budget is 12,000,000 VND per machine. The other parts (case, motherboard, power supply and monitor) cost 5,600,000 VND."],["table",[["Part","Option","Price (VND)"],["Processor","A: 4 cores, 3.0 GHz","3,500,000"],["Processor","B: 8 cores, 3.6 GHz","6,500,000"],["Memory (RAM)","8 GB","900,000"],["Memory (RAM)","16 GB","1,700,000"],["Storage","512 GB solid-state drive (SSD)","1,200,000"],["Storage","2 TB magnetic hard disk (HDD)","1,300,000"]]]],"prompt":"Which combination keeps the total cost within the 12,000,000 VND budget?","opts":["Processor B + 8 GB RAM + 512 GB SSD = 14,200,000 VND","Processor A + 16 GB RAM + 512 GB SSD = 12,000,000 VND","Processor B + 8 GB RAM + 2 TB HDD = 14,300,000 VND","Processor B + 16 GB RAM + 2 TB HDD = 15,100,000 VND"],"ans":1,"exp":"Remember to add the other parts (5,600,000). A + 16 GB + SSD = 3.5 + 1.7 + 1.2 + 5.6 = 12.0 million. Also within budget: A + 8 GB + SSD (11.2 m) or A + 8 GB + HDD (11.3 m). Any choice with Processor B is over budget.","code":false},{"id":"TECH9-W21b-1","s":"TECH","k":"boss","src":"Q21b","lv":"Written","body":[["p","A school wants a specification for a computer-lab machine used for coursework and light coding. The budget is 12,000,000 VND per machine. The other parts (case, motherboard, power supply and monitor) cost 5,600,000 VND."],["table",[["Part","Option","Price (VND)"],["Processor","A: 4 cores, 3.0 GHz","3,500,000"],["Processor","B: 8 cores, 3.6 GHz","6,500,000"],["Memory (RAM)","8 GB","900,000"],["Memory (RAM)","16 GB","1,700,000"],["Storage","512 GB solid-state drive (SSD)","1,200,000"],["Storage","2 TB magnetic hard disk (HDD)","1,300,000"]]]],"prompt":"Which justification fits this use case (coursework and light coding)?","opts":["Processor A is enough for coursework and leaves money for 16 GB RAM; an SSD starts up fast and has no moving parts.","8 GB RAM, because RAM keeps the files when the power is off.","Processor B, because more cores always make every task faster.","A 2 TB HDD, because more storage always makes the computer faster."],"ans":0,"exp":"Name each choice (0.25) and justify it with the use case/budget (0.25). RAM is volatile; extra cores do not speed up every task.","code":false},{"id":"TECH9-W22a-2","s":"TECH","k":"boss","src":"Q22a","lv":"Written","body":[["p","In the Programming Foundations project, teams have four roles: project manager, programmer, designer, and tester/researcher."]],"prompt":"Which TWO tasks belong to the TESTER/RESEARCHER role?","opts":["Sets deadlines and runs the team meetings.","Writes all the program code; chooses the colours of the screens.","Designs the logo and the layout of the menus.","Plans test data and records the test results; researches what users need."],"ans":3,"exp":"Two tasks correct for the chosen role (0.25 each). Deadlines/meetings = project manager; screens/menus = designer; code = programmer.","code":false},{"id":"TECH9-W22b-3","s":"TECH","k":"boss","src":"Q22b","lv":"Written","body":[["p","In the Programming Foundations project, teams have four roles: project manager, programmer, designer, and tester/researcher."]],"prompt":"Which skills/qualities does a PROGRAMMER need, with a realistic way to develop one?","opts":["No skills, because the computer does all the work.","Drawing skills only; buy a new tablet.","Logical problem-solving and patience when debugging; practise short coding challenges every week.","Fast typing and a good singing voice; join the school choir."],"ans":2,"exp":"Two relevant skills/qualities (0.25) + a realistic way to develop one of them (0.25).","code":false},{"id":"TECH9-W22c-4","s":"TECH","k":"boss","src":"Q22c","lv":"Written","body":[["p","In the Programming Foundations project, teams have four roles: project manager, programmer, designer, and tester/researcher."]],"prompt":"Which technology career is correctly linked to the skills of the TESTER role?","opts":["Laptop sales assistant: sells computers in a shop.","Software tester (QA engineer): plans tests, finds bugs and reports them so the product works for users.","Network cable installer: writes test plans for apps.","Graphic designer: tests program code for errors every day."],"ans":1,"exp":"A relevant technology career (0.25) with the link to the skills explained (0.25).","code":false},{"id":"TECH9-W23a-5","s":"TECH","k":"boss","src":"Q23a","lv":"Written","body":[["p","Your team will design an Interactive Quiz Game in Python for Grade 6 students learning English vocabulary."]],"prompt":"Which are three MEASURABLE things that would prove the quiz game works well for Grade 6?","opts":["It checks answers correctly in 20 of 20 tests; a new player starts a game within 30 seconds; at least 8 of 10 Grade 6 testers say the instructions are clear.","The teacher likes it; it is colourful; it is long.","It uses Python; it has a title; it has questions.","It is fun; it is good; it looks nice."],"ans":0,"exp":"Each criterion must be measurable (0.25 each): a number, a time, or a count of users.","code":false},{"id":"TECH9-W23b-6","s":"TECH","k":"boss","src":"Q23b","lv":"Written","body":[["p","Your team will design an Interactive Quiz Game in Python for Grade 6 students learning English vocabulary."]],"prompt":"Which logic is correct for the main part of the game (10 questions, check, score, show score at the end)?","opts":["REPEAT 10 TIMES\n    score ← 0\n    ask question, INPUT answer\n    IF answer = correct THEN\n        score ← score + 1\nOUTPUT score","score ← 0\nREPEAT 10 TIMES\n    ask question, INPUT answer\n    score ← score + 1\nOUTPUT score","score ← 0\nask question, INPUT answer\nIF answer = correct THEN\n    score ← score + 10\nOUTPUT score","score ← 0\nREPEAT 10 TIMES\n    ask question, INPUT answer\n    IF answer = correct THEN\n        score ← score + 1\nOUTPUT score"],"ans":3,"exp":"A loop for 10 questions (0.25); a decision that checks the answer and adds 1 (0.25); output the score AFTER the loop with correct symbols (0.25).","code":true},{"id":"TECH9-W23c-7","s":"TECH","k":"boss","src":"Q23c","lv":"Written","body":[["p","Your team will design an Interactive Quiz Game in Python for Grade 6 students learning English vocabulary."]],"prompt":"How would you TEST the criterion \"checks answers correctly in 20 of 20 tests\"?","opts":["Run the game once and check that it does not crash.","Count the lines of code.","Enter 10 correct and 10 wrong answers, compare the score shown with the expected score, and record each result.","Ask a friend whether the game is fun."],"ans":2,"exp":"A test method linked to the stated criterion (0.25) + the data/result that would show it is met (0.25).","code":false}],"stages":[{"s":"ICT","k":"mcq","items":["ICT9-Q1","ICT9-Q2","ICT9-Q3","ICT9-Q4","ICT9-Q5","ICT9-Q6","ICT9-Q7","ICT9-Q8","ICT9-Q9","ICT9-Q10","ICT9-Q11","ICT9-Q12"]},{"s":"TECH","k":"mcq","items":["TECH9-Q1","TECH9-Q2","TECH9-Q3","TECH9-Q4","TECH9-Q5","TECH9-Q6","TECH9-Q7","TECH9-Q8","TECH9-Q9","TECH9-Q10"]},{"s":"ICT","k":"tf","items":["ICT9-Q13a","ICT9-Q13b","ICT9-Q13c","ICT9-Q13d","ICT9-Q14a","ICT9-Q14b","ICT9-Q14c","ICT9-Q14d"]},{"s":"TECH","k":"mcq","items":["TECH9-Q11","TECH9-Q12","TECH9-Q13","TECH9-Q14","TECH9-Q15","TECH9-Q16","TECH9-Q17","TECH9-Q18","TECH9-Q19","TECH9-Q20"]},{"s":"ICT","k":"tf","items":["ICT9-Q15a","ICT9-Q15b","ICT9-Q15c","ICT9-Q15d","ICT9-Q16a","ICT9-Q16b","ICT9-Q16c","ICT9-Q16d"]},{"s":"ICT","k":"boss","items":["ICT9-W17-0","ICT9-W18a-1","ICT9-W18b-2","ICT9-W19-3"]},{"s":"TECH","k":"boss","items":["TECH9-W21a-0","TECH9-W21b-1","TECH9-W22a-2","TECH9-W22b-3","TECH9-W22c-4","TECH9-W23a-5","TECH9-W23b-6","TECH9-W23c-7"]}]};</script>
+<script>/* Action arena: every question is an encounter. Correct answers move / attack, wrong answers get you hit.
+   Power of moves scales with the points of the answer (streak bonus).  Shared by all grades; worlds come from THEME.action. */
+window.ActionGame = (function () {
+'use strict';
+var TAU = Math.PI * 2;
+var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mkImg(svg) { var i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); return i; }
+function rng(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+function need(x) { return Math.max(1, Math.ceil(x - 1e-9)); }
+
+/* ---------- sprites ---------- */
+function Sprite(d) { this.d = d; this.img = mkImg(d.svg); this.tints = {}; }
+Sprite.prototype.ready = function () { return this.img.complete && this.img.naturalWidth > 0; };
+Sprite.prototype.tint = function (col) {
+  if (this.tints[col]) return this.tints[col];
+  if (!this.ready()) return null;
+  var cv = document.createElement('canvas'); cv.width = Math.ceil(this.d.w * 2); cv.height = Math.ceil(this.d.h * 2);
+  var c = cv.getContext('2d'); c.drawImage(this.img, 0, 0, cv.width, cv.height);
+  c.globalCompositeOperation = 'source-atop'; c.fillStyle = col; c.fillRect(0, 0, cv.width, cv.height);
+  return (this.tints[col] = cv);
+};
+Sprite.prototype.draw = function (c, x, y, o) {
+  if (!this.ready()) return;
+  o = o || {};
+  var s = o.s || 1, w = this.d.w * s, h = this.d.h * s, ax = this.d.ax == null ? .5 : this.d.ax, ay = this.d.ay == null ? 1 : this.d.ay;
+  c.save(); c.translate(x, y);
+  if (o.rot) c.rotate(o.rot);
+  if (o.flip) c.scale(-1, 1);
+  if (o.sx || o.sy) c.scale(o.sx || 1, o.sy || 1);
+  if (o.a != null) c.globalAlpha *= clamp(o.a, 0, 1);
+  c.drawImage(this.img, -w * ax, -h * ay, w, h);
+  if (o.tint && o.tintA > 0) { var t = this.tint(o.tint); if (t) { c.globalAlpha *= clamp(o.tintA, 0, 1); c.drawImage(t, -w * ax, -h * ay, w, h); } }
+  c.restore();
+};
+
+/* ---------- background / foreground layers ---------- */
+function noise(x, seed) { return Math.sin(x * .011 + seed) * .5 + Math.sin(x * .027 + seed * 2.3) * .3 + Math.sin(x * .0053 + seed * .7) * .2; }
+var L = {
+  sky: function (g, o) { var c = g.c, gr = c.createLinearGradient(0, 0, 0, g.H); o.c.forEach(function (col, i) { gr.addColorStop(i / (o.c.length - 1), col); }); c.fillStyle = gr; c.fillRect(-20, -20, g.W + 40, g.H + 40); },
+  glow: function (g, o) { var c = g.c, x = o.x * g.W, r = c.createRadialGradient(x, o.y, 0, x, o.y, o.r); r.addColorStop(0, o.c); r.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = r; c.fillRect(0, 0, g.W, g.H); },
+  sun: function (g, o) { var c = g.c, x = o.x * g.W; L.glow(g, { x: o.x, y: o.y, r: o.r * 3, c: o.halo || 'rgba(255,230,120,.35)' }); c.fillStyle = o.c; c.beginPath(); c.arc(x, o.y, o.r, 0, TAU); c.fill(); },
+  stars: function (g, o) {
+    var c = g.c, tile = 640, off = (g.scroll * o.speed + g.t * (o.drift || 0)) % tile;
+    if (!o._p) { var R = rng(o.seed || 7); o._p = []; for (var i = 0; i < o.n; i++) o._p.push([R() * tile, R() * (o.h || g.H), R() * 1.8 + .5, R() * TAU]); }
+    c.fillStyle = o.c || '#fff';
+    for (var k = -1; k <= Math.ceil(g.W / tile); k++) o._p.forEach(function (p) {
+      var x = p[0] + k * tile - off; if (x < -4 || x > g.W + 4) return;
+      c.globalAlpha = .4 + .6 * Math.abs(Math.sin(g.t * 1.3 + p[3]));
+      if (o.streak && g.speed > 0) c.fillRect(x, p[1], p[2] + g.speed * .03 * o.speed, p[2] * .7); else c.fillRect(x, p[1], p[2], p[2]);
+    });
+    c.globalAlpha = 1;
+  },
+  clouds: function (g, o) {
+    var c = g.c, tile = 820, off = (g.scroll * o.speed + g.t * 6) % tile, R = rng(o.seed || 3);
+    if (!o._p) { o._p = []; for (var i = 0; i < (o.n || 5); i++) o._p.push([R() * tile, (o.y || 40) + R() * 50, 30 + R() * 30]); }
+    c.fillStyle = o.c || '#fff';
+    for (var k = -1; k <= Math.ceil(g.W / tile); k++) o._p.forEach(function (p) {
+      var x = p[0] + k * tile - off; if (x < -120 || x > g.W + 120) return;
+      c.beginPath(); c.ellipse(x, p[1], p[2] * 1.6, p[2] * .5, 0, 0, TAU); c.ellipse(x + p[2] * .5, p[1] - p[2] * .3, p[2] * .9, p[2] * .55, 0, 0, TAU); c.ellipse(x - p[2] * .6, p[1] - p[2] * .1, p[2] * .7, p[2] * .4, 0, 0, TAU); c.fill();
+    });
+  },
+  hills: function (g, o) {
+    var c = g.c, off = g.scroll * o.speed; c.fillStyle = o.c; c.beginPath(); c.moveTo(-10, g.H);
+    for (var x = -10; x <= g.W + 10; x += 8) {
+      var v = noise(x + off, o.seed || 1);
+      if (o.island) v = Math.max(0, v - .15) * 1.8;
+      c.lineTo(x, o.base - v * o.amp);
+    }
+    c.lineTo(g.W + 10, g.H); c.closePath(); c.fill();
+  },
+  waves: function (g, o) {
+    var c = g.c, off = g.scroll * o.speed + g.t * 30 * (o.speed || 1); c.fillStyle = o.c; c.beginPath(); c.moveTo(-10, g.H + 10);
+    for (var x = -10; x <= g.W + 10; x += 8) c.lineTo(x, o.y + Math.sin((x + off) * .045) * o.amp + Math.sin((x + off) * .013) * o.amp * .6);
+    c.lineTo(g.W + 10, g.H + 10); c.closePath(); c.fill();
+    if (o.foam) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 2; c.beginPath(); for (x = -10; x <= g.W + 10; x += 8) { var y = o.y + Math.sin((x + off) * .045) * o.amp + Math.sin((x + off) * .013) * o.amp * .6; if (x === -10) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); }
+  },
+  skyline: function (g, o) {
+    var c = g.c, tile = 1400, off = (g.scroll * o.speed) % tile;
+    if (!o._b) { var R = rng(o.seed || 11), x = 0; o._b = []; while (x < tile) { var w = 40 + R() * 70, h = o.min + R() * (o.max - o.min); o._b.push([x, w, h, Math.floor(R() * 99)]); x += w + (o.gap || 4); } }
+    for (var k = -1; k <= Math.ceil(g.W / tile); k++) o._b.forEach(function (b) {
+      var x = b[0] + k * tile - off; if (x > g.W + 10 || x + b[1] < -10) return;
+      c.fillStyle = Array.isArray(o.c) ? o.c[b[3] % o.c.length] : o.c; c.fillRect(x, o.base - b[2], b[1], b[2] + 2);
+      if (o.win) { c.fillStyle = o.win; for (var yy = o.base - b[2] + 8; yy < o.base - 8; yy += 13) for (var xx = x + 6; xx < x + b[1] - 8; xx += 11) if ((xx * 7 + yy * 3 + b[3]) % 5 > 1) c.fillRect(xx, yy, 5, 6); }
+      if (o.leds) { c.fillStyle = (b[3] % 3 && Math.sin(g.t * 4 + b[3]) > 0) ? o.leds[0] : o.leds[1]; for (yy = o.base - b[2] + 10; yy < o.base - 6; yy += 16) c.fillRect(x + b[1] - 10, yy, 4, 4); }
+    });
+  },
+  bricks: function (g, o) {
+    var c = g.c, off = (g.scroll * o.speed) % 64; c.fillStyle = o.c; c.fillRect(0, 0, g.W, o.h);
+    c.strokeStyle = o.line; c.lineWidth = 3;
+    for (var y = 0, r = 0; y < o.h; y += 28, r++) { c.beginPath(); c.moveTo(0, y); c.lineTo(g.W, y); c.stroke(); for (var x = -64 - off + (r % 2) * 32; x < g.W + 64; x += 64) { c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 28); c.stroke(); } }
+  },
+  torches: function (g, o) {
+    var c = g.c, sp = o.every || 380, off = (g.scroll * o.speed) % sp;
+    for (var x = -off + 120; x < g.W + 60; x += sp) {
+      var r = c.createRadialGradient(x, o.y - 18, 0, x, o.y - 18, 80); r.addColorStop(0, 'rgba(255,170,60,.35)'); r.addColorStop(1, 'rgba(255,170,60,0)'); c.fillStyle = r; c.fillRect(x - 80, o.y - 98, 160, 160);
+      c.fillStyle = '#5a3a1a'; c.fillRect(x - 4, o.y, 8, 26); c.fillStyle = '#4a4a4a'; c.fillRect(x - 10, o.y - 2, 20, 6);
+      var f = 1 + Math.sin(g.t * 18 + x) * .12; c.fillStyle = '#ff8c1a'; c.beginPath(); c.ellipse(x, o.y - 12 * f, 8, 15 * f, 0, 0, TAU); c.fill(); c.fillStyle = '#ffe14d'; c.beginPath(); c.ellipse(x, o.y - 8, 4, 8 * f, 0, 0, TAU); c.fill();
+    }
+  },
+  floor: function (g, o) {
+    var c = g.c; c.fillStyle = o.c; c.fillRect(-20, o.y, g.W + 40, g.H - o.y + 20);
+    if (o.top) { c.fillStyle = o.top; c.fillRect(-20, o.y, g.W + 40, 5); }
+    if (o.dash) { var sp = o.every || 70, off = (g.scroll * (o.speed || 1)) % sp; c.fillStyle = o.dash; for (var x = -off; x < g.W + sp; x += sp) c.fillRect(x, o.dy || (o.y + 22), o.dw || 34, o.dh || 4); }
+    if (o.tiles) { var t = o.tiles, off2 = (g.scroll * (o.speed || 1)) % 56; c.strokeStyle = t; c.lineWidth = 2; for (var x2 = -off2; x2 < g.W + 56; x2 += 56) { c.beginPath(); c.moveTo(x2, o.y + 5); c.lineTo(x2 - 14, g.H); c.stroke(); } }
+  },
+  grid: function (g, o) {
+    var c = g.c; c.fillStyle = o.bg; c.fillRect(-20, o.y, g.W + 40, g.H - o.y + 20); c.strokeStyle = o.c; c.lineWidth = 1.5;
+    var off = (g.scroll * .5) % 40;
+    for (var i = 0; i < 9; i++) { var p = ((i * 40 + off) % 360) / 360, y = o.y + Math.pow(p, 1.8) * (g.H - o.y); c.globalAlpha = .25 + p * .6; c.beginPath(); c.moveTo(0, y); c.lineTo(g.W, y); c.stroke(); }
+    c.globalAlpha = .45; var vx = g.W * .5, sp2 = 70, off2 = (g.scroll * 1.6) % sp2;
+    for (var x = -g.W - off2; x < g.W * 2; x += sp2) { c.beginPath(); c.moveTo(vx + (x - vx) * .25, o.y); c.lineTo(x, g.H); c.stroke(); }
+    c.globalAlpha = 1; c.fillStyle = o.edge; c.fillRect(-20, o.y - 2, g.W + 40, 3);
+  },
+  binary: function (g, o) {
+    var c = g.c; if (!o._p) { var R = rng(5); o._p = []; for (var i = 0; i < o.n; i++) o._p.push([R() * 900, R() * 400, 20 + R() * 40, R() < .5 ? '1' : '0']); }
+    c.font = 'bold 14px monospace'; c.fillStyle = o.c;
+    var off = (g.scroll * o.speed) % 900;
+    for (var k = -1; k <= Math.ceil(g.W / 900); k++) o._p.forEach(function (p, i) {
+      var x = p[0] + k * 900 - off; if (x < -10 || x > g.W + 10) return;
+      for (var j = 0; j < 5; j++) { var y = (p[1] + g.t * p[2] + j * 16) % (o.h + 80) - 40; c.globalAlpha = (.12 + j * .06) * (o.a || 1); c.fillText((i + j) % 3 ? p[3] : (p[3] === '1' ? '0' : '1'), x, y); }
+    });
+    c.globalAlpha = 1;
+  },
+  planets: function (g, o) {
+    var c = g.c, tile = 1500, off = (g.scroll * o.speed) % tile;
+    o.list.forEach(function (p) {
+      for (var k = -1; k <= Math.ceil(g.W / tile); k++) {
+        var x = p[0] + k * tile - off; if (x < -p[2] * 2 || x > g.W + p[2] * 2) continue;
+        c.fillStyle = p[3]; c.beginPath(); c.arc(x, p[1], p[2], 0, TAU); c.fill();
+        c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.arc(x + p[2] * .35, p[1] + p[2] * .25, p[2] * .85, 0, TAU); c.fill();
+        if (p[4]) { c.strokeStyle = p[4]; c.lineWidth = p[2] * .14; c.beginPath(); c.ellipse(x, p[1], p[2] * 1.7, p[2] * .4, -.3, 0, TAU); c.stroke(); }
+      }
+    });
+  },
+  pillars: function (g, o) {
+    var c = g.c, sp = o.every || 520, off = (g.scroll * o.speed) % sp; c.fillStyle = o.c;
+    for (var x = -off + 200; x < g.W + 80; x += sp) { c.fillRect(x, 0, o.w || 46, g.H); c.fillRect(x - 8, 0, (o.w || 46) + 16, 16); }
+  }
+};
+
+/* ---------- game ---------- */
+function Game(canvas, cfg, opt) {
+  var self = this;
+  this.cv = canvas; this.c = canvas.getContext('2d'); this.cfg = cfg; this.opt = opt;
+  this.H = 300; this.t = 0; this.scroll = 0; this.speed = 0; this.alive = true; this.streak = 0;
+  this.S = {}; for (var k in cfg.sprites) this.S[k] = new Sprite(cfg.sprites[k]);
+  this.ents = []; this.shots = []; this.parts = []; this.texts = []; this.fxs = []; this.tasks = [];
+  this.shake = 0; this.stopT = 0; this.flashA = 0; this.flashC = '#fff'; this.banner = null; this.emitT = 0;
+  this.n = opt.n; this.need = [need(.4 * this.n), need(.7 * this.n), need(.9 * this.n)];
+  this.hits = 0; this.bossHits = 0; this.boss = null; this.cur = null; this.pending = null; this.awaiting = false;
+  this.player = { ox: 0, oy: 0, rot: 0, flash: 0, ghost: 0, sx: 1 };
+  this.plan = this.makePlan();
+  this.resize();
+  this._rs = function () { self.resize(); }; addEventListener('resize', this._rs);
+  this.last = performance.now();
+  var loop = function (now) { if (!self.alive) return; self.frame(now); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+var P = Game.prototype;
+P.resize = function () {
+  var r = this.cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (!r.width || !r.height) return;
+  this.cv.width = Math.round(r.width * dpr); this.cv.height = Math.round(r.height * dpr);
+  this.k = r.height / this.H; this.W = r.width / this.k; this.dpr = dpr;
+  this.px = clamp(this.W * .17, 80, 200);
+  this.py = this.cfg.playerY;
+  if (this.boss && this.boss.engaged) this.boss.x = this.bossX();
+};
+P.bossX = function () { return Math.max(this.px + 300, this.W - (this.cfg.bossRight || 130)); };
+P.makePlan = function () {
+  var a = [], R = rng((this.opt.seed || 1) * 97 + 13);
+  for (var i = 0; i < this.n; i++) {
+    if (this.opt.mode === 'boss') { a.push('boss'); continue; }
+    var ob = i > 0 && R() < .42 && !(a[i - 1] === 'obstacle' && a[i - 2] === 'obstacle');
+    a.push(ob ? 'obstacle' : 'enemy');
+  }
+  return a;
+};
+P.runSpeed = function () { return 250 * (this.opt.pace || 1) * (1 + .14 * Math.min(this.streak, 5)); };
+P.destroy = function () { this.alive = false; removeEventListener('resize', this._rs); };
+
+/* tasks */
+P.tween = function (dur, fn, done, delay) { this.tasks.push({ t: -(delay || 0), dur: Math.max(dur, .0001), fn: fn, done: done }); };
+P.wait = function (delay, fn) { this.tween(.0001, null, fn, delay); };
+P.flush = function () {
+  for (var guard = 0; guard < 60 && this.tasks.length; guard++) {
+    var ts = this.tasks; this.tasks = [];
+    ts.forEach(function (k) { if (k.fn) k.fn(1); if (k.done) k.done(); });
+  }
+  var self = this;
+  this.shots.forEach(function (s) { if (s.cb) s.cb(); }); this.shots = [];
+  this.ents = this.ents.filter(function (e) { return !e.dying && !e.dead && (e.kind === 'boss' || e.x > self.px - 60 || !e.passed); });
+  this.player.ox = 0; this.player.oy = 0; this.player.rot = 0; this.player.ghost = 0;
+};
+
+/* ---------- public API ---------- */
+P.question = function (i) {
+  this.flush(); this.pending = null; this.i = i;
+  var self = this;
+  this.ents.forEach(function (e) {
+    if (e.kind === 'boss' || e.dead) return;
+    if (e.passed && e.x < self.px) return;               // already behind the player: let it scroll away
+    if (e.x > -60 && e.x < self.W + 40) for (var k = 0; k < 8; k++) self.part(e.x + rnd(-25, 25), e.y - e.d.h * .5 + rnd(-20, 20), { vx: rnd(-50, 50), vy: rnd(-70, -10), life: .5, size: rnd(6, 12), col: 'rgba(210,210,220,.6)', shape: 'smoke' });
+    e.dead = true;
+  });
+  if (this.opt.mode === 'boss') {
+    if (!this.boss) this.spawnBoss(); else this.awaiting = true;
+    this.cur = this.boss; return;
+  }
+  var kind = this.plan[i] || 'enemy', cfg = this.cfg, key;
+  if (kind === 'obstacle') key = cfg.obstacles[(i * 7 + (this.opt.seed || 0)) % cfg.obstacles.length];
+  else key = cfg.pickEnemy ? cfg.pickEnemy(this.opt.stage, i) : cfg.enemies[(i * 5 + (this.opt.seed || 0)) % cfg.enemies.length];
+  var d = cfg.sprites[key];
+  var e = { kind: kind, key: key, sp: this.S[key], d: d, x: this.W + 70, y: this.py + (d.dy || 0), s: 1, a: 1, ox: 0, oy: 0, rot: 0, flash: 0, bob: Math.random() * 6,
+    engageX: this.px + (kind === 'obstacle' ? 175 : clamp(this.W * .45, 240, 430)) };
+  this.ents.push(e); this.cur = e; this.awaiting = false; this.speed = Math.max(this.runSpeed(), (e.x - e.engageX) / 1.2);
+};
+P.resolve = function (ok, pts, streak) {
+  this.streak = ok ? streak : 0; this.awaiting = false;
+  if (!this.cur) return;
+  if (!this.cur.engaged) { this.pending = [ok, pts]; this.speed = Math.max(this.speed, this.runSpeed() * 2.6); return; }
+  this.act(ok, pts);
+};
+P.act = function (ok, pts) {
+  var e = this.cur, self = this;
+  if (ok) this.hits++;
+  if (e.kind === 'obstacle') { if (ok) this.dodge(e, pts); else this.crash(e); }
+  else if (e.kind === 'enemy') { if (ok) this.attack(e, pts, function () { self.kill(e); }); else this.enemyAtk(e, function () { self.flee(e); }); }
+  else { if (ok) this.attack(e, pts, function () { self.bossHit(); }); else this.enemyAtk(e, null, true); }
+};
+P.finale = function (correct, n, stars, done) {
+  var self = this, called = false;
+  function fin() { if (!called) { called = true; done && done(); } }
+  this.flush(); this.pending = null; this.awaiting = false; this.cur = null;
+  if (this.opt.mode === 'boss') { this.wait(.35, function () { self.outcome(stars, fin); }); return; }
+  this.speed = this.runSpeed();
+  this.wait(.5, function () {
+    self.speed = 0; self.spawnBoss(true, function () {
+      var k = 0, gap = clamp(1.6 / Math.max(1, correct), .07, .26);
+      self.text(self.px, self.py - (self.cfg.fly ? 70 : 150), correct ? correct + ' HIT COMBO!' : 'NO POWER…', 26, correct ? '#ffd34d' : '#ff4d6d', 1.2);
+      (function hit() {
+        if (k >= correct) { self.wait(.35, function () { self.outcome(stars, fin); }); return; }
+        k++; self.quickShot(self.boss, function () { self.bossHits = k; self.phaseCheck(k); });
+        self.wait(gap, hit);
+      })();
+    });
+  });
+  setTimeout(fin, 9000);
+};
+
+/* ---------- encounters ---------- */
+P.spawnBoss = function (finale, cb) {
+  var self = this, key = this.cfg.boss(this.opt.stage), d = this.cfg.sprites[key];
+  var b = { kind: 'boss', key: key, sp: this.S[key], d: d, x: this.W + 220, y: this.py + (d.dy || 0), s: 1, a: 1, ox: 0, oy: 0, rot: 0, flash: 0, bob: 0, engaged: false, rage: 0 };
+  this.boss = b; this.ents.push(b); this.bossHits = 0;
+  this.setBanner((this.cfg.bossName(this.opt.stage) || 'BOSS') + '!', '#ff4d6d');
+  var x0 = b.x, x1 = this.bossX();
+  this.tween(1.3, function (t) { b.x = lerp(x0, x1, easeOut(t)); }, function () {
+    b.engaged = true; self.shake = 10; self.roar(b);
+    if (!finale) { self.awaiting = true; if (self.pending) { var p = self.pending; self.pending = null; self.act(p[0], p[1]); } }
+    if (cb) self.wait(.5, cb);
+  });
+};
+P.roar = function (b) { for (var i = 0; i < 3; i++) this.fx({ type: 'ring', x: b.x, y: b.y - b.d.h * .5, r0: 20, r1: 160 + i * 40, dur: .7, delay: i * .12, col: 'rgba(255,255,255,.5)', w: 4 }); };
+P.dodge = function (e, pts) {
+  var self = this, p = this.player, mv = this.cfg.dodge || 'jump', dur = .8, dist = e.x - (this.px - 150);
+  this.speed = dist / dur; e.passed = true;
+  this.text(this.px, this.py - (this.cfg.fly ? 80 : 150), pick(this.cfg.dodgeWords || ['NICE!', 'CLEAN!', 'SMOOTH!']), 22, '#fff', .9);
+  this.tween(dur, function (t) {
+    var a = Math.sin(t * Math.PI);
+    if (mv === 'jump') { p.oy = -a * 105; p.rot = (t - .5) * .35; }
+    else if (mv === 'roll') { p.oy = -a * 85; p.rot = t * TAU; }
+    else if (mv === 'phase') { p.ghost = a; p.oy = -a * 30; if (Math.random() < .5) self.part(self.px + rnd(-30, 30), self.py - rnd(10, 90), { vx: -80, vy: 0, life: .4, size: 4, col: self.cfg.aura, shape: 'r' }); }
+  }, function () { p.oy = 0; p.rot = 0; p.ghost = 0; self.speed = 0; self.text(self.px + 40, self.py - (self.cfg.fly ? 60 : 120), '+' + pts, 20, '#ffd34d', 1); self.sparkle(self.px, self.py - 60, 12); });
+};
+P.crash = function (e) {
+  var self = this, dur = .38, dist = e.x - (this.px + (e.d.hitDx || 45));
+  this.speed = dist / dur;
+  this.wait(dur, function () {
+    self.speed = 0; e.dead = true; e.passed = true;
+    self.debris(e.x, e.y - e.d.h * .4, e.d.debris || '#888', 22); self.hurt();
+    self.text(self.px, self.py - (self.cfg.fly ? 70 : 140), 'CRASH!  −1 ❤', 22, '#ff4d6d', 1.1);
+  });
+};
+P.hurt = function () {
+  var p = this.player, self = this;
+  p.flash = 1; this.shake = 14; this.stopT = .07; this.flashA = .35; this.flashC = '#ff2b2b'; this.snd('boom');
+  this.tween(.45, function (t) { p.ox = -38 * Math.sin(t * Math.PI) * (1 - t * .3); p.rot = -.18 * Math.sin(t * Math.PI); }, function () { p.ox = 0; p.rot = 0; });
+  for (var i = 0; i < 10; i++) this.part(this.px + rnd(-20, 20), this.py - rnd(20, 90), { vx: rnd(-160, 40), vy: rnd(-200, -40), g: 500, life: .6, size: rnd(2, 5), col: '#ff4d6d', shape: 'c' });
+  void self;
+};
+P.muzzle = function () { var m = this.cfg.muzzle || [50, -50]; return [this.px + this.player.ox + m[0], this.py + this.player.oy + m[1]]; };
+P.target = function (e) { return [e.x + e.ox, e.y + e.oy - e.d.h * ((e.d.ay == null ? 1 : e.d.ay) - .5) + (e.d.hy || 0)]; };
+P.attack = function (e, pts, onHit) {
+  var self = this, power = 1 + clamp((pts - 100) / 100, 0, 1), count = pts >= 180 ? 3 : pts >= 140 ? 2 : 1, style = this.cfg.attack, done = 0;
+  var tg = this.target(e);
+  function landed(j) {
+    var big = j === count - 1;
+    e.flash = 1; self.stopT = .05; self.shake = Math.max(self.shake, 4 + 3 * power); self.snd('hit');
+    self.boom(tg[0] + rnd(-14, 14), tg[1] + rnd(-14, 14), power * (big ? 1.2 : .8));
+    if (big) {
+      self.text(tg[0], tg[1] - 40, '−' + pts, 22 + 10 * (power - 1), '#ffd34d', 1.1);
+      if (count > 1) self.text(tg[0], tg[1] - 70, count + 'x COMBO!', 16, '#fff', 1);
+      onHit && onHit();
+    }
+  }
+  if (style === 'slash') {
+    var p = this.player, reach = Math.max(0, e.x - this.px - 70);
+    this.tween(.18, function (t) { p.ox = reach * easeOut(t); p.rot = .1 * t; }, function () {
+      for (var j = 0; j < count; j++) (function (j) {
+        self.wait(j * .14, function () {
+          self.fx({ type: 'slash', x: e.x - 10, y: tg[1], r: 55 + 10 * power, a0: j % 2 ? 2.2 : -1.0, a1: j % 2 ? -.6 : 1.6, dur: .16, col: self.cfg.slashCol || '#fff', w: 7 + 3 * power });
+          landed(j);
+        });
+      })(j);
+      self.wait(count * .14 + .1, function () { self.tween(.22, function (t) { p.ox = reach * (1 - easeOut(t)); p.rot = .1 * (1 - t); }, function () { p.ox = 0; p.rot = 0; }); });
+    });
+    return;
+  }
+  for (var j = 0; j < count; j++) (function (j) {
+    self.wait(j * .16, function () {
+      var m = self.muzzle();
+      if (style === 'cannon') {
+        for (var s = 0; s < 6; s++) self.part(m[0], m[1], { vx: rnd(20, 120), vy: rnd(-60, 20), life: .6, size: rnd(5, 10), col: 'rgba(230,230,230,.8)', shape: 'smoke' });
+        self.shot({ x0: m[0], y0: m[1], x1: tg[0], y1: tg[1], dur: .45, arc: 70, r: 6 + 2 * power, col: self.cfg.shotCol || '#222', trail: 'smoke', cb: function () { landed(j); } });
+      } else if (style === 'throw') {
+        self.shot({ x0: m[0], y0: m[1], x1: tg[0], y1: tg[1], dur: .5, arc: 90, r: 9 + 2 * power, col: self.cfg.shotCol || '#ffd34d', spin: true, trail: 'spark', cb: function () { landed(j); } });
+      } else {
+        var zig = style === 'zap';
+        self.fx({ type: 'beam', x0: m[0], y0: m[1], x1: tg[0], y1: tg[1] + rnd(-10, 10), w: (zig ? 4 : 5) * power, col: self.cfg.beamCol || '#4cf0ff', dur: .18, zig: zig });
+        self.wait(.06, function () { landed(j); });
+      }
+    });
+  })(j);
+};
+P.quickShot = function (e, cb) {
+  var self = this, tg = this.target(e), m = this.muzzle(), style = this.cfg.attack;
+  function land() { e.flash = 1; self.shake = Math.max(self.shake, 5); self.snd('hit'); self.boom(tg[0] + rnd(-30, 30), tg[1] + rnd(-30, 30), .7); self.text(tg[0] + rnd(-40, 40), tg[1] - 30 + rnd(-20, 20), '−' + (100 + Math.round(Math.random() * 80)), 16, '#ffd34d', .7); cb && cb(); }
+  if (style === 'slash') { this.fx({ type: 'slash', x: e.x - 10, y: tg[1] + rnd(-30, 30), r: 70, a0: Math.random() < .5 ? -1 : 2.2, a1: Math.random() < .5 ? 1.6 : -.6, dur: .12, col: this.cfg.slashCol || '#fff', w: 8 }); land(); }
+  else if (style === 'cannon' || style === 'throw') this.shot({ x0: m[0], y0: m[1], x1: tg[0] + rnd(-20, 20), y1: tg[1] + rnd(-20, 20), dur: .22, arc: 30, r: 7, col: this.cfg.shotCol || '#222', spin: style === 'throw', cb: land });
+  else { this.fx({ type: 'beam', x0: m[0], y0: m[1], x1: tg[0] + rnd(-20, 20), y1: tg[1] + rnd(-25, 25), w: 4, col: this.cfg.beamCol || '#4cf0ff', dur: .12, zig: style === 'zap' }); land(); }
+};
+P.kill = function (e) {
+  var self = this, how = e.d.death || this.cfg.death || 'poof', tg = this.target(e);
+  e.dying = true; this.coins(tg[0], tg[1], 7);
+  if (how === 'sink') { this.tween(1.1, function (t) { e.rot = -.6 * t; e.oy = 70 * t; e.a = 1 - t; if (Math.random() < .3) self.part(e.x + rnd(-40, 40), self.py, { vx: rnd(-40, 40), vy: rnd(-160, -60), g: 400, life: .5, size: rnd(2, 4), col: '#e8f7ff', shape: 'c' }); }, function () { e.dead = true; }); }
+  else if (how === 'explode') { this.boom(tg[0], tg[1], 1.8); this.fx({ type: 'ring', x: tg[0], y: tg[1], r0: 10, r1: 120, dur: .45, col: this.cfg.aura || '#fff', w: 5 }); this.debris(tg[0], tg[1], e.d.debris || '#999', 26); e.dead = true; }
+  else if (how === 'tumble') { this.tween(.9, function (t) { e.ox = 260 * t; e.oy = -160 * t + 260 * t * t; e.rot = 7 * t; e.a = 1 - t * t; }, function () { e.dead = true; }); }
+  else { for (var i = 0; i < 16; i++) this.part(tg[0] + rnd(-30, 30), tg[1] + rnd(-30, 30), { vx: rnd(-60, 60), vy: rnd(-90, -10), life: .8, size: rnd(8, 16), col: 'rgba(200,200,210,.7)', shape: 'smoke' }); this.tween(.45, function (t) { e.a = 1 - t; e.sy = 1 - .5 * t; }, function () { e.dead = true; }); }
+};
+P.flee = function (e) {
+  var self = this; e.dying = true;
+  this.text(e.x, e.y - e.d.h, 'ESCAPED', 14, '#ddd', .8);
+  this.tween(.7, function (t) { e.ox = 340 * t * t; e.a = 1 - t; }, function () { e.dead = true; void self; });
+};
+P.enemyAtk = function (e, after, isBoss) {
+  var self = this, style = e.d.atk || (isBoss ? this.cfg.bossAtk : this.cfg.enemyAtk) || 'lunge', tg = this.target(e);
+  var me = [this.px + 10, this.py - (this.cfg.fly ? 0 : 55)];
+  function hit() { self.hurt(); self.text(self.px, self.py - (self.cfg.fly ? 70 : 140), '−1 ❤', 24, '#ff4d6d', 1); if (after) self.wait(.35, after); }
+  if (style === 'cannon') {
+    this.shot({ x0: tg[0] - 40, y0: tg[1], x1: me[0], y1: me[1], dur: .5, arc: 70, r: 7, col: e.d.shotCol || '#222', trail: 'smoke', cb: function () { self.boom(me[0], me[1], 1); hit(); } });
+  } else if (style === 'beam') {
+    this.fx({ type: 'beam', x0: tg[0] - 20, y0: tg[1], x1: me[0], y1: me[1], w: 2, col: 'rgba(255,255,255,.5)', dur: .3 });
+    this.wait(.3, function () { self.fx({ type: 'beam', x0: tg[0] - 20, y0: tg[1], x1: me[0], y1: me[1], w: isBoss ? 16 : 8, col: e.d.beamCol || self.cfg.enemyBeam || '#ff2bd6', dur: .3 }); self.boom(me[0], me[1], 1); hit(); });
+  } else if (style === 'fire') {
+    this.tween(.65, function (t) { for (var k = 0; k < 3; k++) self.part(tg[0] - e.d.w * .3, tg[1] + 10, { vx: rnd(-520, -380), vy: rnd(-60, 60), life: .55, size: rnd(6, 14), col: Math.random() < .5 ? '#ff8c1a' : '#ffd34d', shape: 'c', grow: 2 }); }, null);
+    this.wait(.4, hit);
+  } else if (style === 'swarm') {
+    for (var i = 0; i < 16; i++) (function (i) { self.wait(i * .025, function () { self.shot({ x0: tg[0] + rnd(-20, 20), y0: tg[1] + rnd(-20, 20), x1: me[0] + rnd(-15, 15), y1: me[1] + rnd(-25, 25), dur: .45, arc: rnd(-60, 60), r: 4, col: e.d.swarmCol || self.cfg.enemyBeam || '#ff2bd6', cb: i === 15 ? hit : null }); }); })(i);
+  } else {
+    var reach = (e.x - this.px) - 80;
+    this.tween(.42, function (t) { e.ox = -reach * Math.sin(t * Math.PI); if (e.d.fly) e.oy = 40 * Math.sin(t * Math.PI); }, function () { e.ox = 0; e.oy = 0; });
+    this.wait(.21, function () { self.fx({ type: 'slash', x: self.px + 20, y: self.py - 60, r: 45, a0: -2.4, a1: -.6, dur: .15, col: '#ff4d6d', w: 6 }); hit(); });
+  }
+};
+P.bossHit = function () { this.bossHits = this.hits; this.phaseCheck(this.hits); this.boss.flash = 1; };
+P.phaseCheck = function (h) {
+  var st = this.need.filter(function (x) { return h >= x; }).length, b = this.boss;
+  if (!b) return;
+  if (st > (b.rage || 0)) {
+    b.rage = st; this.shake = 16; this.stopT = .1; this.flashA = .4; this.flashC = '#fff'; this.snd('boom');
+    var tg = this.target(b); this.boom(tg[0], tg[1], 2.2); this.debris(tg[0], tg[1], b.d.debris || '#999', 20);
+    this.setBanner(Array(st + 1).join('★') + (st >= 3 ? '  FINAL PHASE BROKEN!' : '  PHASE BROKEN!'), '#ffd34d');
+  }
+};
+P.outcome = function (stars, done) {
+  var self = this, b = this.boss;
+  if (!b) { done(); return; }
+  var tg = this.target(b);
+  if (stars >= 3) {
+    this.setBanner('PERFECT VICTORY! ★★★', '#ffd34d', 2.2);
+    for (var i = 0; i < 6; i++) (function (i) { self.wait(i * .15, function () { self.boom(tg[0] + rnd(-60, 60), tg[1] + rnd(-60, 60), 1.8); self.shake = 12; }); })(i);
+    this.wait(.9, function () { self.debris(tg[0], tg[1], b.d.debris || '#999', 40); self.coins(tg[0], tg[1], 20); b.dead = true; });
+    this.wait(2, done);
+  } else if (stars >= 1) {
+    this.setBanner('VICTORY! ' + Array(stars + 1).join('★') + ' — boss fled', '#ffd34d', 2.2);
+    this.boom(tg[0], tg[1], 1.4); b.dying = true;
+    this.tween(1, function (t) { b.ox = 360 * t * t; b.oy = b.d.fly ? -80 * t : 0; b.a = 1 - t; }, function () { b.dead = true; });
+    this.wait(2, done);
+  } else {
+    this.setBanner('DEFEATED… try again!', '#ff4d6d', 2.2);
+    this.enemyAtk(b, null, true);
+    this.wait(2, done);
+  }
+};
+P.snd = function (k) { if (this.opt.sfx) try { this.opt.sfx(k); } catch (e) { } };
+P.overtime = function () {
+  var e = this.cur; this.awaiting = true; this.setBanner('TIME UP!', '#ff4d6d', 1.1);
+  if (!e || e.dying || e.dead || e.kind === 'obstacle' || !e.engaged) { this.hurt(); this.text(this.px, this.py - (this.cfg.fly ? 70 : 140), '\u22121 \u2764', 24, '#ff4d6d', 1); return; }
+  this.enemyAtk(e, null, e.kind === 'boss');
+};
+P.setBanner = function (text, col, dur) { this.banner = { text: text, col: col, t: 0, dur: dur || 1.5 }; };
+
+/* ---------- effects ---------- */
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+P.part = function (x, y, o) { if (REDUCED && this.parts.length > 40) return; o.x = x; o.y = y; o.t = 0; o.vx = o.vx || 0; o.vy = o.vy || 0; o.rot = Math.random() * TAU; this.parts.push(o); };
+P.text = function (x, y, txt, size, col, dur) { this.texts.push({ x: x, y: y, txt: txt, size: size, col: col, t: 0, dur: dur || 1 }); };
+P.fx = function (o) { o.t = -(o.delay || 0); this.fxs.push(o); };
+P.shot = function (o) { o.t = 0; this.shots.push(o); };
+P.boom = function (x, y, p) {
+  p = p || 1; var cols = this.cfg.boomCols || ['#fff3b0', '#ffb703', '#fb5607', '#ffffff'];
+  for (var i = 0; i < 14 * p; i++) { var a = Math.random() * TAU, v = rnd(80, 300) * p; this.part(x, y, { vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.25, .5), size: rnd(2, 5) * p, col: pick(cols), shape: 'spark', drag: 3 }); }
+  for (i = 0; i < 5 * p; i++) this.part(x + rnd(-10, 10), y + rnd(-10, 10), { vx: rnd(-40, 40), vy: rnd(-60, 0), life: rnd(.4, .8), size: rnd(8, 16) * p, col: 'rgba(120,120,130,.55)', shape: 'smoke' });
+  this.fx({ type: 'ring', x: x, y: y, r0: 4, r1: 40 * p, dur: .25, col: 'rgba(255,255,255,.9)', w: 4 });
+};
+P.debris = function (x, y, col, n) { for (var i = 0; i < n; i++) this.part(x, y, { vx: rnd(-260, 260), vy: rnd(-320, -60), g: 700, life: rnd(.6, 1.1), size: rnd(3, 8), col: col, shape: 'r', vr: rnd(-10, 10) }); };
+P.coins = function (x, y, n) { for (var i = 0; i < n; i++) this.part(x, y, { vx: rnd(-160, 160), vy: rnd(-380, -180), g: 650, life: 1.1, size: 6, col: '#ffc61a', shape: 'coin' }); };
+P.sparkle = function (x, y, n) { for (var i = 0; i < n; i++) this.part(x + rnd(-40, 40), y + rnd(-40, 40), { vx: 0, vy: rnd(-60, -20), life: .7, size: rnd(2, 4), col: this.cfg.aura || '#fff', shape: 'star' }); };
+
+/* ---------- loop ---------- */
+P.frame = function (now) {
+  var dt = Math.min(.05, (now - this.last) / 1000); this.last = now;
+  if (!this.W) { this.resize(); if (!this.W) return; }
+  if (this.stopT > 0) { this.stopT -= dt; this.draw(); return; }
+  this.update(dt); this.draw();
+};
+P.update = function (dt) {
+  var self = this; this.t += dt;
+  var ts = this.tasks.slice();
+  ts.forEach(function (k) {
+    k.t += dt; if (k.t < 0) return;
+    var p = Math.min(1, k.t / k.dur); if (k.fn) k.fn(p);
+    if (p >= 1) { var i = self.tasks.indexOf(k); if (i >= 0) self.tasks.splice(i, 1); if (k.done) k.done(); }
+  });
+  var mv = this.speed * dt; this.scroll += mv;
+  this.ents.forEach(function (e) {
+    if (e.kind !== 'boss' || !e.engaged) { if (!(e.kind === 'boss' && !e.engaged)) e.x -= mv; }
+    if (e.flash > 0) e.flash = Math.max(0, e.flash - dt * 4);
+  });
+  var c = this.cur;
+  if (c && c.kind !== 'boss' && !c.engaged && !c.passed && c.x <= c.engageX) {
+    c.x = c.engageX; c.engaged = true; this.speed = 0;
+    if (this.pending) { var p = this.pending; this.pending = null; this.act(p[0], p[1]); } else this.awaiting = true;
+  }
+  this.ents = this.ents.filter(function (e) { return !e.dead && e.x > -260; });
+  this.shots = this.shots.filter(function (s) {
+    s.t += dt; var p = Math.min(1, s.t / s.dur);
+    s.x = lerp(s.x0, s.x1, p); s.y = lerp(s.y0, s.y1, p) - Math.sin(p * Math.PI) * (s.arc || 0);
+    if (s.trail === 'smoke' && Math.random() < .5) self.part(s.x, s.y, { vx: 0, vy: -10, life: .35, size: 4, col: 'rgba(220,220,220,.6)', shape: 'smoke' });
+    if (s.trail === 'spark' && Math.random() < .7) self.part(s.x, s.y, { vx: rnd(-30, 30), vy: rnd(-30, 30), life: .3, size: 2, col: self.cfg.aura || '#fff', shape: 'star' });
+    if (p >= 1) { if (s.cb) s.cb(); return false; } return true;
+  });
+  this.parts = this.parts.filter(function (q) {
+    q.t += dt; if (q.t >= q.life) return false;
+    if (q.drag) { q.vx *= 1 - q.drag * dt; q.vy *= 1 - q.drag * dt; }
+    q.vy += (q.g || 0) * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.rot += (q.vr || 0) * dt; return true;
+  });
+  this.texts = this.texts.filter(function (x) { x.t += dt; x.y -= 30 * dt; return x.t < x.dur; });
+  this.fxs = this.fxs.filter(function (f) { f.t += dt; return f.t < f.dur; });
+  if (this.banner) { this.banner.t += dt; if (this.banner.t > this.banner.dur) this.banner = null; }
+  this.shake = Math.max(0, this.shake - dt * 40); this.flashA = Math.max(0, this.flashA - dt * 1.6);
+  var pl = this.player; if (pl.flash > 0) pl.flash = Math.max(0, pl.flash - dt * 2.5);
+  // ambient emitters
+  this.emitT -= dt;
+  if (this.emitT <= 0) {
+    this.emitT = .05;
+    var ex = this.px + pl.ox, ey = this.py + pl.oy, cf = this.cfg;
+    if (cf.trail === 'flame') { this.part(ex + (cf.flameX || -62), ey + (cf.flameY || 0) + rnd(-4, 4), { vx: rnd(-260, -160) - this.speed * .3, vy: rnd(-20, 20), life: .35, size: rnd(4, 8), col: pick(['#ffb703', '#fb8500', '#ffd60a']), shape: 'c', grow: -1 }); }
+    else if (cf.trail === 'wake' && this.speed > 0) { this.part(ex - 50, this.py - 4, { vx: -this.speed * .6, vy: rnd(-40, -10), g: 200, life: .5, size: rnd(2, 4), col: '#ffffff', shape: 'c' }); }
+    else if (cf.trail === 'dust' && this.speed > 0 && pl.oy > -5) { this.part(ex - 20, this.py - 2, { vx: -this.speed * .4, vy: rnd(-50, -10), life: .4, size: rnd(4, 8), col: cf.dustCol || 'rgba(200,200,200,.5)', shape: 'smoke' }); }
+    if (this.streak >= 3 && this.speed > 0) this.part(this.W + 10, rnd(20, this.H - 40), { vx: -this.speed * 3, vy: 0, life: .5, size: 2, col: 'rgba(255,255,255,.6)', shape: 'line' });
+  }
+};
+P.draw = function () {
+  var c = this.c, g = this, cf = this.cfg, self = this;
+  c.setTransform(this.k * this.dpr, 0, 0, this.k * this.dpr, 0, 0);
+  c.save();
+  if (this.shake > 0 && !REDUCED) c.translate(rnd(-1, 1) * this.shake * .6, rnd(-1, 1) * this.shake * .6);
+  cf.bg.forEach(function (o) { L[o.t](g, o); });
+  // entities (back to front by x)
+  var t = this.t;
+  this.ents.forEach(function (e) {
+    if (!e.sp) return;
+    var bob = e.d.float ? Math.sin(t * 2.4 + e.bob) * 4 : (e.d.fly ? Math.sin(t * 3 + e.bob) * 7 : 0);
+    var rage = e.kind === 'boss' ? (e.rage || 0) : 0;
+    e.sp.draw(c, e.x + e.ox, e.y + e.oy + bob, { s: e.s, rot: e.rot + (e.d.float ? Math.sin(t * 1.7 + e.bob) * .05 : 0), a: e.a, flip: e.d.flip, sy: e.sy,
+      tint: e.flash > 0 ? '#ffffff' : '#ff2020', tintA: e.flash > 0 ? e.flash * .85 : rage * .12 });
+  });
+  // player
+  var pl = this.player, ps = this.S.player, run = cf.trail === 'dust' && this.speed > 0 && pl.oy > -5;
+  var pbob = cf.fly ? Math.sin(t * 2.6) * 6 : cf.trail === 'wake' ? Math.sin(t * 2.2) * 3 : (run ? -Math.abs(Math.sin(t * 14)) * 7 : Math.sin(t * 3) * 1.5);
+  var prot = pl.rot + (cf.trail === 'wake' ? Math.sin(t * 1.6) * .05 : run ? Math.sin(t * 14) * .05 : 0);
+  if (this.streak >= 3) { var ax = this.px + pl.ox, ay = this.py + pl.oy + pbob - (cf.fly ? 0 : ps.d.h * .45), rg = c.createRadialGradient(ax, ay, 0, ax, ay, 90); rg.addColorStop(0, (cf.auraRGBA || 'rgba(255,211,77,') + (.35 + .15 * Math.sin(t * 8)) + ')'); rg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = rg; c.fillRect(ax - 90, ay - 90, 180, 180); }
+  ps.draw(c, this.px + pl.ox, this.py + pl.oy + pbob, { rot: prot, a: 1 - pl.ghost * .6, tint: '#ff2020', tintA: pl.flash * .7 });
+  if (pl.ghost > .1) ps.draw(c, this.px + pl.ox - 26, this.py + pl.oy + pbob, { rot: prot, a: pl.ghost * .35, tint: cf.aura, tintA: 1 });
+  // shots
+  this.shots.forEach(function (s) {
+    c.save(); c.translate(s.x, s.y); if (s.spin) c.rotate(t * 14);
+    if (s.spin) { c.fillStyle = s.col; star(c, 0, 0, s.r, s.r * .45); c.fill(); }
+    else { c.fillStyle = s.col; c.beginPath(); c.arc(0, 0, s.r, 0, TAU); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(-s.r * .3, -s.r * .3, s.r * .35, 0, TAU); c.fill(); }
+    c.restore();
+  });
+  // fx
+  this.fxs.forEach(function (f) {
+    if (f.t < 0) return; var p = f.t / f.dur;
+    c.save(); c.globalAlpha = 1 - p; c.strokeStyle = f.col; c.lineCap = 'round';
+    if (f.type === 'ring') { c.lineWidth = f.w * (1 - p) + 1; c.beginPath(); c.arc(f.x, f.y, lerp(f.r0, f.r1, easeOut(p)), 0, TAU); c.stroke(); }
+    else if (f.type === 'slash') { c.lineWidth = f.w * (1 - p * .5); c.shadowColor = f.col; c.shadowBlur = 12; c.beginPath(); var a1 = lerp(f.a0, f.a1, Math.min(1, p * 2)); c.arc(f.x, f.y, f.r, Math.min(f.a0, a1), Math.max(f.a0, a1)); c.stroke(); }
+    else if (f.type === 'beam') {
+      c.globalAlpha = 1 - p * .7; c.shadowColor = f.col; c.shadowBlur = 16; c.lineWidth = f.w; c.beginPath(); c.moveTo(f.x0, f.y0);
+      if (f.zig) { var n = 7; for (var i = 1; i < n; i++) c.lineTo(lerp(f.x0, f.x1, i / n) + rnd(-6, 6), lerp(f.y0, f.y1, i / n) + rnd(-16, 16)); }
+      c.lineTo(f.x1, f.y1); c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = Math.max(1, f.w * .35); c.stroke();
+    }
+    c.restore();
+  });
+  // particles
+  this.parts.forEach(function (q) {
+    var p = q.t / q.life, s = q.size * (q.shape === 'smoke' ? 1 + p * 1.5 : q.grow ? Math.max(.1, 1 + q.grow * p) : 1);
+    c.globalAlpha = q.shape === 'coin' ? 1 - p * p : 1 - p; c.fillStyle = q.col;
+    if (q.shape === 'r') { c.save(); c.translate(q.x, q.y); c.rotate(q.rot); c.fillRect(-s / 2, -s / 2, s, s * .7); c.restore(); }
+    else if (q.shape === 'spark' || q.shape === 'line') { c.strokeStyle = q.col; c.lineWidth = q.shape === 'line' ? 1.5 : s * .6; c.beginPath(); c.moveTo(q.x, q.y); c.lineTo(q.x - q.vx * .04, q.y - q.vy * .04); c.stroke(); }
+    else if (q.shape === 'coin') { c.save(); c.translate(q.x, q.y); c.scale(Math.abs(Math.cos(q.t * 9)) + .15, 1); c.beginPath(); c.arc(0, 0, s, 0, TAU); c.fill(); c.fillStyle = '#fff2a8'; c.fillRect(-1.5, -s * .5, 3, s); c.restore(); }
+    else if (q.shape === 'star') { star(c, q.x, q.y, s * 1.6, s * .6); c.fill(); }
+    else { c.beginPath(); c.arc(q.x, q.y, s, 0, TAU); c.fill(); }
+  });
+  c.globalAlpha = 1;
+  (cf.fg || []).forEach(function (o) { L[o.t](g, o); });
+  // floating texts
+  this.texts.forEach(function (x) {
+    var p = x.t / x.dur, sc = p < .15 ? .6 + p / .15 * .6 : 1.2 - Math.min(.2, (p - .15)); c.save(); c.globalAlpha = p > .7 ? (1 - p) / .3 : 1;
+    c.translate(x.x, x.y); c.scale(sc, sc); c.font = '900 ' + x.size + 'px Nunito, system-ui, sans-serif'; c.textAlign = 'center';
+    c.lineWidth = 5; c.strokeStyle = 'rgba(0,0,0,.65)'; c.strokeText(x.txt, 0, 0); c.fillStyle = x.col; c.fillText(x.txt, 0, 0); c.restore();
+  });
+  c.restore();
+  // HUD inside arena: power / boss bar, prompt bubble, banner, flash
+  this.drawBar(); this.drawBubble();
+  if (this.banner) {
+    var b = this.banner, p = b.t / b.dur, s = p < .12 ? .5 + p / .12 * .5 : 1; c.save(); c.globalAlpha = p > .8 ? (1 - p) / .2 : 1;
+    c.translate(this.W / 2, this.H * .42); c.scale(s, s); c.font = '900 ' + Math.min(34, this.W / 18) + 'px Nunito, system-ui, sans-serif'; c.textAlign = 'center';
+    c.lineWidth = 7; c.strokeStyle = 'rgba(0,0,0,.7)'; c.strokeText(b.text, 0, 0); c.fillStyle = b.col; c.fillText(b.text, 0, 0); c.restore();
+  }
+  if (this.flashA > 0) { c.globalAlpha = this.flashA; c.fillStyle = this.flashC; c.fillRect(0, 0, this.W, this.H); c.globalAlpha = 1; }
+  void self;
+};
+P.drawBar = function () {
+  var c = this.c, bossBar = !!this.boss && this.ents.indexOf(this.boss) >= 0, h = bossBar ? this.bossHits : this.hits, full = this.need[2];
+  var w = Math.min(280, this.W * .42), x = this.W - w - 14, y = 12;
+  c.save(); c.fillStyle = 'rgba(0,0,0,.55)'; roundRect(c, x - 8, y - 4, w + 16, 34, 10); c.fill();
+  c.font = '900 11px Nunito, system-ui, sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'left';
+  c.fillText(bossBar ? (this.cfg.bossName(this.opt.stage) || 'BOSS') : '⚡ POWER — charges the boss combo', x, y + 9);
+  var fr = clamp(h / full, 0, 1), by = y + 14;
+  c.fillStyle = 'rgba(255,255,255,.18)'; roundRect(c, x, by, w, 10, 5); c.fill();
+  c.fillStyle = bossBar ? '#ff3b5c' : (this.cfg.powerCol || '#ffd34d');
+  if (bossBar) { roundRect(c, x + w * fr, by, w * (1 - fr), 10, 5); } else roundRect(c, x, by, Math.max(0.01, w * fr), 10, 5);
+  c.fill();
+  var self = this;
+  this.need.forEach(function (n, i) {
+    var tx = x + w * (n / full), lit = h >= n; c.font = '900 14px system-ui, sans-serif'; c.textAlign = 'center';
+    c.fillStyle = lit ? '#ffd34d' : 'rgba(255,255,255,.45)'; c.fillText('★', Math.min(tx, x + w - 4), by + 23 > y + 30 ? by + 9 : by + 9);
+    void i; void self;
+  });
+  c.restore();
+};
+P.drawBubble = function () {
+  if (!this.awaiting || !this.cur || this.cur.dying) return;
+  var e = this.cur, c = this.c, verb = (this.cfg.verbs || {})[e.kind] || 'Answer to act!', tg = this.target(e);
+  var y = Math.max(66, tg[1] - (e.d.h * .55) - 18), x = clamp(e.x, 90, this.W - 90), pulse = 1 + Math.sin(this.t * 6) * .04;
+  c.save(); c.translate(x, y); c.scale(pulse, pulse); c.font = '900 13px Nunito, system-ui, sans-serif'; c.textAlign = 'center';
+  var w = c.measureText(verb).width + 20; c.fillStyle = 'rgba(255,255,255,.95)'; roundRect(c, -w / 2, -14, w, 26, 13); c.fill();
+  c.beginPath(); c.moveTo(-6, 12); c.lineTo(6, 12); c.lineTo(0, 20); c.fill(); c.fillStyle = '#1b1f3b'; c.fillText(verb, 0, 4); c.restore();
+};
+function roundRect(c, x, y, w, h, r) { r = Math.min(r, h / 2, w / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function star(c, x, y, r1, r2) { c.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? r2 : r1; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); }
+
+Game.svg = function (vb, inner) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '">' + inner + '<\/svg>'; };
+return Game;
+})();
+</script>
 <script>window.THEME = (function () {
 var NEON = '#19ff8c', CY = '#00e5ff', MG = '#ff2bd6', RED = '#ff4d6d';
 function robot(mood) {
@@ -241,7 +846,7 @@ var css = '' +
 var T = {
   id: 'g9', title: 'Cyber Defender', tagline: 'A virus has locked the school mainframe. Answer correctly to reboot every server!',
   startLabel: 'Boot Up', mapTitle: '🖥 Network Map', mapHint: 'Restore every server. The last two cores are Boss servers (written questions).',
-  currency: 'Power', currencyIcon: '⚡', stageWord: 'Server', comboWord: 'x CHAIN', lives: 0,
+  currency: 'Power', currencyIcon: '⚡', stageWord: 'Server', comboWord: 'x CHAIN', lives: 3, livesIcon: '\u2764\uFE0F', koTitle: 'System crash!', koText: '3 errors hit your system. Reboot and keep going?', reviveLabel: '\uD83D\uDD04 Reboot',
   lifeline: { name: 'Debugger', icon: '🔍' },
   stageNames: ['Login Gate', 'Proxy Node', 'Data Vault', 'Kernel Core', 'Firewall Hub', 'Virus Nest', 'Mainframe Core'],
   bossIntro: 'BOSS SERVER! Built from the written questions. Pick the answer that would get full marks.',
@@ -274,36 +879,34 @@ var T = {
     var pins = ''; for (var k = -30; k <= 30; k += 15) pins += '<rect x="' + (k - 3) + '" y="-56" width="6" height="12" fill="#6b7a99"/><rect x="' + (k - 3) + '" y="44" width="6" height="12" fill="#6b7a99"/><rect x="-56" y="' + (k - 3) + '" width="12" height="6" fill="#6b7a99"/><rect x="44" y="' + (k - 3) + '" width="12" height="6" fill="#6b7a99"/>';
     return '<svg viewBox="-60 -60 120 120">' + pins + '<rect x="-46" y="-46" width="92" height="92" rx="12" fill="#0d1a2e" stroke="' + col + '" stroke-width="4"/>' + inner + '<\/svg>';
   },
-  scene: (function () {
-    var root, n, W, logEl, lines = [];
-    function log(t) { lines.push(t); lines = lines.slice(-2); logEl.innerHTML = ''; lines.forEach(function (l, k) { var e = document.createElementNS('http://www.w3.org/2000/svg', 'text'); e.setAttribute('x', 20); e.setAttribute('y', 130 + k * 17); e.setAttribute('font-family', 'monospace'); e.setAttribute('font-size', 13); e.setAttribute('fill', l.indexOf('DENIED') >= 0 || l.indexOf('FAILED') >= 0 ? RED : NEON); e.textContent = l; logEl.append(e); }); }
+  action: (function () {
+    var S = window.ActionGame.svg;
+    var legs = '<rect x="-22" y="50" width="12" height="20" rx="4" fill="#5b6b8c"/><rect x="10" y="50" width="12" height="20" rx="4" fill="#5b6b8c"/>';
+    var fw = '<rect x="-36" y="-108" width="10" height="108" rx="3" fill="#2a4a6e"/><rect x="26" y="-108" width="10" height="108" rx="3" fill="#2a4a6e"/>' +
+      (function () { var s = ''; for (var y = -96; y < -4; y += 14) s += '<rect x="-26" y="' + y + '" width="52" height="5" fill="' + RED + '"/>'; return s; })() + '<rect x="-30" y="-116" width="60" height="10" rx="3" fill="' + RED + '"/>';
+    var glitch = '<rect x="-34" y="-66" width="68" height="66" rx="4" fill="#120822" stroke="' + MG + '" stroke-width="4"/><rect x="-26" y="-56" width="16" height="16" fill="' + MG + '"/><rect x="6" y="-40" width="20" height="12" fill="' + CY + '"/><rect x="-14" y="-22" width="26" height="10" fill="' + MG + '" opacity=".7"/>';
+    var crown = '<path d="M-30 -48 l8 -22 12 14 10 -20 10 20 12 -14 8 22z" fill="#ffe14d" stroke="#a87a00" stroke-width="3"/>';
+    var worm = virus(1).split(MG).join('#ffb020');
     return {
-      init: function (el, ctx) {
-        root = el; n = ctx.n; W = ctx.W || 800; lines = [];
-        var area = W - 230, w = Math.min(30, area / n - 4), s = '';
-        for (var k = 0; k < n; k++) s += '<g class="g9-node" id="g9n' + k + '" transform="translate(' + (20 + k * (w + 4)) + ' 44)"><rect class="b" width="' + w + '" height="56" rx="4" fill="#2a0f1e" stroke="' + RED + '" stroke-width="2"/><rect x="' + (w / 2 - 3) + '" y="8" width="6" height="6" fill="' + RED + '"/>' + (w > 16 ? '<text x="' + (w / 2) + '" y="46" text-anchor="middle" font-family="monospace" font-size="10" fill="#cfe3ff">' + (k + 1) + '<\/text>' : '') + '<\/g>';
-        el.innerHTML = '<svg viewBox="0 0 ' + W + ' 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="' + W + '" height="170" fill="#060b16"/>' + grid(W, 170, 110) +
-          '<text x="20" y="30" font-family="monospace" font-size="13" fill="' + CY + '">// ' + ctx.title.toUpperCase() + ' — decrypt all blocks<\/text>' + s +
-          '<rect class="g9-scan" x="10" y="40" width="' + area + '" height="4" fill="' + NEON + '"/>' +
-          '<g id="g9log"><\/g>' +
-          '<g id="g9virus" style="transform:translate(' + (W - 110) + 'px,82px)"><g class="g9-pulse">' + virus(1) + '<\/g><\/g>' +
-          '<text class="g9-win" x="' + (W - 110) + '" y="156" text-anchor="middle" font-family="monospace" font-size="14" font-weight="900" fill="' + NEON + '">VIRUS DELETED<\/text><\/svg>';
-        logEl = el.querySelector('#g9log'); log('> boot sequence started_');
+      playerY: 250, trail: 'dust', dustCol: 'rgba(25,255,140,.35)', attack: 'zap', beamCol: NEON, enemyAtk: 'swarm', enemyBeam: MG, bossAtk: 'swarm',
+      death: 'explode', dodge: 'phase', muzzle: [30, -64], aura: NEON, auraRGBA: 'rgba(25,255,140,', powerCol: NEON, bossRight: 150,
+      boomCols: [NEON, CY, '#ffffff', MG],
+      verbs: { obstacle: 'Answer right to phase through!', enemy: 'Answer right to zap the virus!', boss: 'Answer right to hack the boss!' },
+      dodgeWords: ['PHASED!', 'BYPASS OK', 'NO CLIP!'],
+      sprites: {
+        player: { svg: S('-60 -74 120 146', robot('happy') + legs), w: 84, h: 102, ay: .98 },
+        firewall: { svg: S('-40 -120 80 122', fw), w: 62, h: 95, ay: .98, debris: RED, hitDx: 30 },
+        glitch: { svg: S('-40 -72 80 76', glitch), w: 60, h: 57, ay: .95, debris: MG },
+        virus: { svg: S('-50 -50 100 100', virus(1)), w: 74, h: 74, ay: .5, dy: -50, fly: true, debris: MG },
+        worm: { svg: S('-50 -50 100 100', worm), w: 74, h: 74, ay: .5, dy: -90, fly: true, debris: '#ffb020', swarmCol: '#ffb020' },
+        wormBig: { svg: S('-50 -76 100 126', worm + crown.split('#ffe14d').join('#ffb020')), w: 170, h: 214, ay: .6, dy: -80, fly: true, debris: '#ffb020', swarmCol: '#ffb020' },
+        core: { svg: S('-50 -76 100 126', virus(1) + crown), w: 190, h: 239, ay: .6, dy: -80, fly: true, debris: MG }
       },
-      answer: function (ok, i, ctx) {
-        var nd = root.querySelector('#g9n' + i);
-        if (nd) { var b = nd.querySelector('rect.b'); b.setAttribute('fill', ok ? '#0c3324' : '#3a0a16'); b.setAttribute('stroke', ok ? NEON : RED); nd.querySelectorAll('rect')[1].setAttribute('fill', ok ? NEON : MG); }
-        var sc = Math.max(.25, 1 - .75 * ctx.correct / n);
-        root.querySelector('#g9virus').style.transform = 'translate(' + (W - 110) + 'px,82px) scale(' + sc + ')';
-        var cls = ok ? 'g9-ok' : 'g9-glitch';
-        root.classList.remove('g9-ok', 'g9-glitch'); void root.offsetWidth; root.classList.add(cls);
-        setTimeout(function () { root.classList.remove(cls); }, 700);
-        log(ok ? '> block ' + (i + 1) + ' decrypted ........ [OK]' : '> block ' + (i + 1) + ' ACCESS DENIED ... retry later');
-      },
-      finish: function (ctx, s) {
-        if (s >= 1) { root.querySelector('#g9virus').style.transform = 'translate(' + (W - 110) + 'px,82px) scale(0)'; root.classList.add('g9-done'); log('> SYSTEM RESTORED. ' + ctx.correct + '/' + n + ' blocks clean.'); }
-        else log('> REBOOT FAILED — try again.');
-      }
+      obstacles: ['firewall', 'glitch'], enemies: ['virus', 'worm', 'virus'],
+      boss: function (st) { return st != null && st >= 5 ? 'core' : 'wormBig'; },
+      bossName: function (st) { return st != null && st >= 5 ? 'VIRUS CORE' : 'TROJAN WORM'; },
+      bg: [{ t: 'sky', c: ['#03060d', '#0b1a33'] }, { t: 'binary', n: 40, speed: .15, c: NEON, h: 250 }, { t: 'skyline', speed: .25, base: 250, min: 50, max: 130, c: ['#0d1a2e', '#102240'], leds: [NEON, RED], seed: 4 },
+        { t: 'grid', y: 250, bg: '#050a14', c: CY, edge: CY }]
     };
   })(),
   music: (function () {
@@ -314,16 +917,18 @@ var T = {
       for (var k = 0; k < 16; k++) bass.push(r + (k % 2 ? 2 : 1));
       I.forEach(function (i) { arp.push(ARP[b % 4][i]); });
     }
-    var rest = Array(65).join('. ');
-    var lead = rest + 'E5 - - - D5 - C5 - B4 - C5 - - - A4 - | A4 - - - C5 - D5 - C5 - - - A4 - G4 - | G4 - - - E5 - - - D5 - C5 - D5 - E5 - | D5 - - - - - B4 - G4 - - - . . . .';
+    var tune = 'E5 - - - D5 - C5 - B4 - C5 - - - A4 - | A4 - - - C5 - D5 - C5 - - - A4 - G4 - | G4 - - - E5 - - - D5 - C5 - D5 - E5 - | D5 - - - - - B4 - G4 - - - . . . .';
+    var lead = Array(65).join('. ') + tune, lead2 = tune + ' ' + tune;
+    function rep(s, n) { return Array(n + 1).join(s + ' '); }
     return {
       step: .121, vol: .62, dvol: .4, echo: .363,
       tracks: [
         { seq: bass.join(' '), wave: 'sawtooth', vol: .07, s: .5, d: .08, r: .03, cut: 650 },
         { seq: arp.join(' '), wave: 'square', vol: .022, s: .3, d: .06, r: .03, cut: 2600, echo: true },
-        { seq: lead, wave: 'sawtooth', vol: .04, s: .75, d: .1, r: .12, det: 9, cut: 3200, echo: true }
+        { lvl: 2, seq: lead, wave: 'sawtooth', vol: .04, s: .75, d: .1, r: .12, det: 9, cut: 3200, echo: true },
+        { lvl: 3, seq: lead2, wave: 'square', vol: .03, s: .7, d: .1, r: .1, cut: 4000 }
       ],
-      drums: 'k . h . . . h . k . h . . . h . | k . h . . . h . k . h . . . h h | ' + Array(7).join('k . h . s . h . k . h k s . h h ')
+      drums: ['', rep('k . h . . . h . k . h . . . h .', 8), rep('k . h . . . h . k . h . . . h h', 2) + rep('k . h . s . h . k . h k s . h h', 6), rep('k . h o s . h . k . h k s . o h', 8)]
     };
   })(),
   css: css
@@ -395,7 +1000,11 @@ var SFX = {
       clear: [[523, 0, .18], [659, .12, .18], [784, .24, .18], [659, .36, .14], [784, .46, .18], [1047, .58, .45]],
       fail: [[392, 0, .25], [349, .16, .25], [311, .32, .25], [262, .5, .5]],
       click: [[520, 0, .05, 'square', .05]],
-      hint: [[880, 0, .08], [1175, .06, .12]]
+      hit: [[170, 0, .07, 'square', .05], [85, .02, .12, 'sawtooth', .05]],
+      boom: [[110, 0, .2, 'sawtooth', .07], [60, .05, .3, 'square', .05]],
+      hint: [[880, 0, .08], [1175, .06, .12]],
+      tick: [[1800, 0, .03, 'square', .06]],
+      warn: [[220, 0, .25, 'sawtooth', .1], [165, .12, .35, 'sawtooth', .1]]
     }[name] || [];
     seq.forEach(function (s) { self.tone(s[0], s[1], s[2], s[3] || w, s[4]); });
   }
@@ -416,28 +1025,31 @@ function noteFreq(n) {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 var MUSIC = {
-  playing: false, timer: null, bus: null, song: null, step: 0, next: 0, rate: 1, noise: null,
+  playing: false, timer: null, bus: null, song: null, step: 0, next: 0, noise: null,
+  level: 0, base: 1, boost: 1, hurry: 1,   // intensity layers 0-3 and tempo factors (grade, stage, streak/fever, timer hurry)
   compile: function (spec) {
-    var events = [], L = 0;
+    var by = [], L = 0;
+    function toks(s) { return s.split(/\s+/).filter(function (t) { return t && t !== '|'; }); }
     spec.tracks.forEach(function (tr, ti) {
-      var toks = tr.seq.split(/\s+/).filter(function (t) { return t && t !== '|'; }), last = null;
-      toks.forEach(function (t, i) {
+      var tk = toks(tr.seq), last = null;
+      tk.forEach(function (t, i) {
         if (t === '-') { if (last) last.len++; return; }
         if (t === '.') { last = null; return; }
-        last = { at: i, len: 1, tr: ti, f: t.split('+').map(noteFreq) }; events.push(last);
+        last = { at: i, len: 1, tr: ti, f: t.split('+').map(noteFreq) }; (by[i] = by[i] || []).push(last);
       });
-      L = Math.max(L, toks.length);
+      L = Math.max(L, tk.length);
     });
-    var drums = [];
-    if (spec.drums) spec.drums.split(/\s+/).filter(function (t) { return t && t !== '|'; }).forEach(function (t, i) { if (t !== '.') drums.push({ at: i, k: t }); L = Math.max(L, i + 1); });
-    var by = []; for (var i = 0; i < L; i++) by.push([]);
-    events.forEach(function (e) { by[e.at].push(e); });
-    drums.forEach(function (d) { by[d.at].push(d); });
-    return { L: L, by: by, spec: spec };
+    var dr = Array.isArray(spec.drums) ? spec.drums : [spec.drums || ''], dby = [];
+    dr.forEach(function (s, lv) { dby[lv] = []; toks(s || '').forEach(function (t, i) { if (t !== '.') (dby[lv][i] = dby[lv][i] || []).push(t); L = Math.max(L, i + 1); }); });
+    for (var i = 0; i < L; i++) by[i] = by[i] || [];
+    return { L: L, by: by, dby: dby, spec: spec };
   },
   build: function (c) {
     if (this.bus) return;
-    this.bus = c.createGain(); this.bus.gain.value = 0.0001; this.bus.connect(c.destination);
+    this.bus = c.createGain(); this.bus.gain.value = 0.0001;
+    this.lp = c.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 18000;
+    var comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+    this.bus.connect(this.lp); this.lp.connect(comp); comp.connect(c.destination);
     var d = c.createDelay(1); d.delayTime.value = (T.music.echo || .33); var fb = c.createGain(); fb.gain.value = .35;
     var wet = c.createGain(); wet.gain.value = .45; d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(this.bus);
     this.echoIn = d;
@@ -474,14 +1086,17 @@ var MUSIC = {
     g.gain.setValueAtTime(lv, t); g.gain.exponentialRampToValueAtTime(.0001, t + dec); n.start(t); n.stop(t + dec + .02);
     if (k === 's') { var o2 = c.createOscillator(), g2 = c.createGain(); o2.type = 'triangle'; o2.frequency.value = 190; g2.gain.setValueAtTime(v * .3, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .08); o2.connect(g2); g2.connect(this.bus); o2.start(t); o2.stop(t + .1); }
   },
+  rate: function () { return Math.min(1.45, this.base * this.boost * this.hurry); },
   tick: function () {
-    var c = SFX.ctx, self = this, sd = this.song.spec.step / this.rate;
+    var c = SFX.ctx, self = this, song = this.song, sd = song.spec.step / this.rate(), lv = this.level;
+    var dl = lv; while (dl > 0 && !(song.dby[dl] && song.dby[dl].length)) dl--;
     while (this.next < c.currentTime + .15) {
-      this.song.by[this.step].forEach(function (e) {
-        if (e.k) self.drum(c, e.k, self.next);
-        else { var tr = self.song.spec.tracks[e.tr]; e.f.forEach(function (f) { if (f) self.voice(c, tr, f, self.next, e.len * sd * .95); }); }
+      song.by[this.step].forEach(function (e) {
+        var tr = song.spec.tracks[e.tr]; if ((tr.lvl || 0) > lv) return;
+        e.f.forEach(function (f) { if (f) self.voice(c, tr, f, self.next, e.len * sd * .95); });
       });
-      this.next += sd; this.step = (this.step + 1) % this.song.L;
+      var ds = song.dby[dl] && song.dby[dl][this.step]; if (ds) ds.forEach(function (k) { self.drum(c, k, self.next); });
+      this.next += sd; this.step = (this.step + 1) % song.L;
     }
   },
   start: function () {
@@ -497,7 +1112,23 @@ var MUSIC = {
     this.bus.gain.cancelScheduledValues(c.currentTime); this.bus.gain.setValueAtTime(this.bus.gain.value, c.currentTime);
     this.bus.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .3);
   },
-  setRate: function (r) { this.rate = r; }
+  /* level 0-3 = how many instrument layers play; base = tempo factor for this grade + stage */
+  set: function (level, base) { this.level = Math.max(0, Math.min(3, level)); this.base = base; this.boost = 1; this.hurry = 1; },
+  setBoost: function (b) { this.boost = b; },
+  setHurry: function (h) { this.hurry = h; },
+  muffle: function (on) { if (!this.lp || !SFX.ctx) return; var t = SFX.ctx.currentTime; this.lp.frequency.cancelScheduledValues(t); this.lp.frequency.setTargetAtTime(on ? 650 : 18000, t, .08); }
+};
+/* the "rush" curve: higher grades start faster, deeper stages add speed and layers (like PIXORA's rounds) */
+var RUSH = {
+  grade: 1 + (G.grade - 6) * .04,
+  time: 1.15 - (G.grade - 6) * .07,
+  menu: function () { MUSIC.set(0, RUSH.grade); },
+  forRun: function (cfg) {
+    var n = G.stages.length, st = cfg.stage;
+    if (cfg.kind === 'boss') return { level: 3, base: RUSH.grade * (1 + .035 * (st == null ? n : st)) * 1.05, time: RUSH.time * (1 - .035 * (st == null ? n : st)) };
+    if (st == null) return cfg.kind === 'mix' ? { level: 2, base: RUSH.grade * 1.1, time: RUSH.time * .9 } : { level: 1, base: RUSH.grade, time: RUSH.time };
+    return { level: st <= 1 ? 1 : 2, base: RUSH.grade * (1 + .035 * st), time: RUSH.time * (1 - .035 * st) };
+  }
 };
 document.addEventListener('visibilitychange', function () { if (document.hidden) MUSIC.stop(); else MUSIC.start(); });
 
@@ -541,6 +1172,7 @@ function combo(text) {
 /* ---------------- screens ---------------- */
 function show(id) {
   document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  if (id === 'title' || id === 'map' || id === 'book') RUSH.menu();
   window.scrollTo(0, 0);
 }
 function soundBtn() {
@@ -577,7 +1209,8 @@ function renderTitle() {
         h('div', { class: 'row' },
           h('button', { class: 'btn alt', onclick: quickMix }, '⚡ Quick Mix (15)'),
           h('button', { class: 'btn alt', onclick: mistakes, disabled: S.missed.length ? null : 'disabled' }, '🔁 Fix Mistakes (' + S.missed.length + ')')),
-        h('button', { class: 'btn alt', onclick: function () { renderBook(); show('book'); } }, '📖 Answer Book — all questions & answers')),
+        h('button', { class: 'btn alt', onclick: function () { renderBook(); show('book'); } }, '📖 Answer Book — all questions & answers'),
+        h('button', { class: 'btn ghost rushbtn', onclick: function () { S.relaxed = !S.relaxed; persist(); this.textContent = rushLabel(); SFX.play('click'); } }, rushLabel())),
       h('div', { class: 'stats' },
         h('span', null, '⭐ ', h('b', null, totalStars() + '/' + G.stages.length * 3)),
         h('span', null, T.currencyIcon + ' ', h('b', null, fmt(S.pts)), ' ' + T.currency),
@@ -587,6 +1220,7 @@ function renderTitle() {
         h('summary', { style: 'cursor:pointer;font-weight:800' }, 'How to play'),
         h('ul', { style: 'line-height:1.6;margin:8px 0 0;padding-left:20px' },
           h('li', null, T.howto),
+          h('li', null, 'Rush timer: every question has a countdown that gets shorter in higher stages and grades. Answer in the first half for FAST bonus points (+20/+40) and stronger attacks. If time runs out the enemy strikes first (\u22121 heart), but you can still answer. Turn it off for relaxed mode.'),
           h('li', null, 'Every question comes from your Semester 1 ICT and Technology papers. Written questions are turned into "Boss" multiple-choice questions.'),
           h('li', null, 'After each answer you see the correct answer and WHY. Read it — that is how you learn!'),
           h('li', null, 'Streaks give bonus ' + T.currency + '. Use ' + T.lifeline.icon + ' ' + T.lifeline.name + ' (2 per round) to remove two wrong answers.'),
@@ -654,7 +1288,7 @@ function stageModal(i) {
 function closeModal() { $('#modal').classList.remove('on'); }
 
 /* ---------------- runs ---------------- */
-var R = null;
+var R = null, GAMEX = null;
 function orderItems(ids, kind) {
   if (kind === 'tf') {
     var groups = [], seen = {};
@@ -679,15 +1313,16 @@ function mistakes() {
 function startRun(cfg) {
   R = { cfg: cfg, q: cfg.ids.map(function (id) { return byId[id]; }), i: 0, score: 0, streak: 0, bestStreak: 0, correct: 0, wrong: [],
     lives: T.lives || 0, ll: 2, locked: false, used: false };
-  MUSIC.setRate(cfg.kind === 'boss' ? 1.12 : 1);
-  show('play'); buildPlay(); R.W = sceneW(); T.scene.init($('#scene'), sctx()); renderQ();
+  R.rush = RUSH.forRun(cfg); MUSIC.set(R.rush.level, R.rush.base);
+  show('play'); buildPlay();
+  if (GAMEX) GAMEX.destroy();
+  GAMEX = new window.ActionGame($('#arena'), T.action, { n: R.q.length, mode: cfg.kind === 'boss' ? 'boss' : 'run', stage: cfg.stage, seed: cfg.stage == null ? 7 : cfg.stage + 1, pace: R.rush.base, sfx: function (k) { SFX.play(k); } });
+  renderQ();
 }
-function sceneW() { var s = $('#scene'); if (!s || !s.clientHeight) return 800; return Math.max(400, Math.min(1000, Math.round(170 * s.clientWidth / s.clientHeight))); }
-function sctx() { return { W: R.W, n: R.q.length, i: R.i, correct: R.correct, stage: R.cfg.stage, title: R.cfg.title, lives: R.lives, score: R.score, kind: R.cfg.kind }; }
 function buildPlay() {
   var sc = $('#play'); sc.innerHTML = '';
   sc.append(
-    h('div', { class: 'hud' },
+    h('div', { class: 'playtop' }, h('div', { class: 'hud' },
       h('button', { class: 'iconbtn', 'aria-label': 'Quit to map', title: 'Quit', onclick: function () { quitRun(false); } }, '✕'),
       h('div', { class: 'sname' }, R.cfg.title),
       h('span', { class: 'pill', id: 'hcount' }, ''),
@@ -696,7 +1331,8 @@ function buildPlay() {
       h('span', { class: 'pill', id: 'hscore' }, ''),
       soundBtn(),
       h('div', { class: 'progress' }, h('i', { id: 'hprog' }))),
-    h('div', { class: 'scene', id: 'scene' }),
+      h('div', { class: 'arena' }, h('canvas', { id: 'arena', role: 'img', 'aria-label': 'Battle arena: correct answers attack or dodge, wrong answers take a hit' })),
+      h('div', { class: 'tbar', id: 'tbar', 'aria-live': 'off' }, h('i'), h('span', { id: 'tsec' }))),
     h('div', { class: 'qcard', id: 'qcard', 'aria-live': 'polite' }));
   updHud();
 }
@@ -732,6 +1368,7 @@ function optContent(it, text) { return it.code ? h('pre', null, text) : text; }
 function renderQ() {
   var it = R.q[R.i], card = $('#qcard'); card.innerHTML = '';
   R.locked = false; R.used = false;
+  if (GAMEX) GAMEX.question(R.i);
   R.order = it.k === 'tf' ? [0, 1] : shuffle(it.opts.map(function (_, i) { return i; }));
   var opts = h('div', { class: 'opts' + (it.k === 'tf' ? ' tf' : '') });
   R.order.forEach(function (oi, di) {
@@ -749,6 +1386,50 @@ function renderQ() {
     h('div', { class: 'feedback', id: 'fb' })]);
   updHud();
   card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'pop .3s ease';
+  startTimer();
+}
+/* ---------------- rush timer ---------------- */
+function rushLabel() { return S.relaxed ? '⏱ Rush timer: OFF (relaxed mode)' : '⏱ Rush timer: ON — answer fast for bonus power'; }
+function qWords(it) {
+  var w = 0;
+  function cnt(s, k) { w += (String(s).match(/\S+/g) || []).length * (k || 1); }
+  it.body.forEach(function (b) {
+    if (b[0] === 'p') cnt(b[1]); else if (b[0] === 'code') cnt(b[1], .6);
+    else if (b[0] === 'table') b[1].forEach(function (r) { r.forEach(function (c) { cnt(c, .7); }); });
+    else if (b[0] === 'img') w += 12;
+  });
+  if (it.prompt) cnt(it.prompt);
+  if (it.k !== 'tf') it.opts.forEach(function (o) { cnt(o, it.code ? .6 : 1); });
+  return w;
+}
+function startTimer() {
+  stopTimer(); R.over = false; R.tMax = 0;
+  if (S.relaxed) { paintTimer(); return; }
+  R.tMax = Math.round(Math.max(12, Math.min(80, (9 + qWords(R.q[R.i]) * .33) * R.rush.time)));
+  R.tLeft = R.tMax; R.lastSec = R.tMax; paintTimer();
+  R.tH = setInterval(function () {
+    if (!R || R.locked || document.hidden || $('#modal').classList.contains('on')) return;
+    R.tLeft = Math.max(0, R.tLeft - .1); paintTimer();
+    var s = Math.ceil(R.tLeft);
+    if (s !== R.lastSec) { R.lastSec = s; if (s <= 5 && s > 0) { SFX.play('tick'); MUSIC.setHurry(1.1); } }
+    if (R.tLeft <= 0) overtime();
+  }, 100);
+}
+function stopTimer() { if (R && R.tH) { clearInterval(R.tH); R.tH = null; } }
+function paintTimer() {
+  var bar = $('#tbar'); if (!bar || !R) return;
+  if (S.relaxed || !R.tMax) { bar.style.display = 'none'; return; }
+  bar.style.display = '';
+  var fr = R.tLeft / R.tMax;
+  bar.firstChild.style.width = (Math.max(0, fr) * 100) + '%';
+  bar.classList.toggle('warn', fr <= .5 && fr > .25); bar.classList.toggle('danger', fr <= .25);
+  $('#tsec').textContent = R.over ? '⏱ TIME UP — you got hit first! You can still answer.' : '⏱ ' + Math.ceil(R.tLeft) + 's' + (fr > .75 ? '  ·  answer now: FAST +40' : fr > .5 ? '  ·  FAST +20' : '');
+}
+function overtime() {
+  stopTimer(); R.over = true; R.tLeft = 0; paintTimer();
+  if (T.lives) R.lives = Math.max(0, R.lives - 1);
+  SFX.play('warn'); MUSIC.setHurry(T.lives && R.lives === 1 ? 1.05 : 1); updHud();
+  if (GAMEX) GAMEX.overtime();
 }
 function lifeline() {
   if (R.locked || R.ll <= 0) return;
@@ -758,8 +1439,9 @@ function lifeline() {
   var l = $('#ll'); l.disabled = true; l.textContent = T.lifeline.icon + ' ' + T.lifeline.name + ' ×' + R.ll;
 }
 function answer(oi, btn) {
-  if (R.locked) return; R.locked = true;
+  if (R.locked) return; R.locked = true; stopTimer();
   var it = R.q[R.i], ok = oi === it.ans;
+  var tf = (!S.relaxed && !R.over && R.tMax) ? R.tLeft / R.tMax : 0, fast = tf > .75 ? 40 : tf > .5 ? 20 : 0;
   S.done++;
   var rect = btn.getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
   document.querySelectorAll('#qcard .opt').forEach(function (b) {
@@ -769,17 +1451,19 @@ function answer(oi, btn) {
   if ($('#ll')) $('#ll').disabled = true;
   if (ok) {
     R.correct++; R.streak++; R.bestStreak = Math.max(R.bestStreak, R.streak);
-    var pts = (R.used ? 50 : 100) + Math.min(R.streak - 1, 5) * 20; R.score += pts;
-    floater('+' + pts, cx, cy); FX.burst(cx, cy, 26);
+    var pts = (R.used ? 50 : 100) + Math.min(R.streak - 1, 5) * 20 + fast; R.score += pts;
+    floater('+' + pts + (fast ? ' \u26A1FAST' : ''), cx, cy); FX.burst(cx, cy, 26);
+    if (R.streak >= 5) { MUSIC.level = Math.min(3, R.rush.level + 1); MUSIC.setBoost(1.04); }
     if ([3, 5, 8, 12, 15, 20].indexOf(R.streak) >= 0) { combo(R.streak + ' ' + T.comboWord + '!'); SFX.play('combo'); } else SFX.play('good');
     var mi = S.missed.indexOf(it.id); if (mi >= 0) S.missed.splice(mi, 1);
   } else {
     R.streak = 0; R.wrong.push(it.id); if (S.missed.indexOf(it.id) < 0) S.missed.push(it.id);
     if (T.lives) R.lives = Math.max(0, R.lives - 1);
-    SFX.play('bad');
+    SFX.play('bad'); MUSIC.level = R.rush.level; MUSIC.setBoost(1);
   }
+  MUSIC.setHurry(T.lives && R.lives === 1 ? 1.05 : 1);
   persist();
-  T.scene.answer(ok, R.i, sctx());
+  if (GAMEX) GAMEX.resolve(ok, ok ? pts : 0, R.streak);
   var correctText = it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : 'ABCD'[R.order.indexOf(it.ans)] + '. ' + it.opts[it.ans];
   var last = R.i === R.q.length - 1;
   var fb = $('#fb'); fb.className = 'feedback on ' + (ok ? 'good' : 'bad'); fb.innerHTML = '';
@@ -802,20 +1486,22 @@ function next() {
   R.i++; renderQ(); window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
 }
 function knockedOut() {
-  var m = $('#modal'), box = $('.box', m); box.innerHTML = '';
+  var m = $('#modal'), box = $('.box', m); box.innerHTML = ''; MUSIC.muffle(true);
   box.append(h('div', { style: 'width:110px;height:110px;margin:0 auto', html: T.avatar('sad') }),
-    h('h3', null, T.koTitle), h('p', null, T.koText),
+    h('h3', null, T.koTitle || 'Out of hearts!'), h('p', null, T.koText || 'You lost all 3 hearts. Revive and keep going?'),
     h('div', { class: 'acts' },
-      h('button', { class: 'btn alt', onclick: function () { closeModal(); quitRun(true); } }, 'Quit'),
-      h('button', { class: 'btn', onclick: function () { closeModal(); R.lives = T.lives; R.score = Math.max(0, R.score - 300); updHud(); next(); } }, T.reviveLabel + ' (−300)')));
+      h('button', { class: 'btn alt', onclick: function () { closeModal(); MUSIC.muffle(false); quitRun(true); } }, 'Quit'),
+      h('button', { class: 'btn', onclick: function () { closeModal(); MUSIC.muffle(false); R.lives = T.lives; MUSIC.setHurry(1); R.score = Math.max(0, R.score - 300); updHud(); next(); } }, (T.reviveLabel || '❤️ Revive') + ' (−300)')));
   m.classList.add('on');
 }
 function quitRun(force) {
   if (!force && R && R.i > 0 && !confirmQuit()) return;
-  R = null; openMap();
+  stopTimer(); R = null; if (GAMEX) { GAMEX.destroy(); GAMEX = null; } openMap();
 }
 function confirmQuit() { return window.confirm('Leave this round? Your progress in this round will be lost.'); }
 function finishRun() {
+  if (R.finishing) return; R.finishing = true; stopTimer();
+  var nb = $('#nextbtn'); if (nb) nb.disabled = true;
   var n = R.q.length, acc = R.correct / n;
   var stars = acc >= .9 ? 3 : acc >= .7 ? 2 : acc >= .4 ? 1 : 0;
   var st = R.cfg.stage, isNewBest = false;
@@ -824,10 +1510,15 @@ function finishRun() {
     if (R.score > (S.best[st] || 0)) { S.best[st] = R.score; isNewBest = true; }
   }
   S.pts += R.score; persist();
-  T.scene.finish(sctx(), stars);
-  SFX.play(stars >= 1 ? 'clear' : 'fail');
-  var run = R;
-  setTimeout(function () { renderResult(run, stars, isNewBest); show('result'); if (stars >= 2) FX.rain(); }, 1100);
+  var run = R, shown = false;
+  function showRes() {
+    if (shown) return; shown = true;
+    if (GAMEX) { GAMEX.destroy(); GAMEX = null; }
+    SFX.play(stars >= 1 ? 'clear' : 'fail');
+    renderResult(run, stars, isNewBest); show('result'); MUSIC.set(stars >= 1 ? 1 : 0, RUSH.grade); if (stars >= 2) FX.rain();
+  }
+  window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+  if (GAMEX) GAMEX.finale(run.correct, n, stars, function () { setTimeout(showRes, 300); }); else setTimeout(showRes, 1100);
 }
 function renderResult(run, stars, isNewBest) {
   var sc = $('#result'); sc.innerHTML = '';
@@ -941,7 +1632,7 @@ var modal = h('div', { class: 'modal', id: 'modal', role: 'dialog', 'aria-modal'
 document.body.append(modal);
 renderTitle(); show('title');
 if (!S.musicOff) { MUSIC.start(); setTimeout(function () { if (SFX.ctx && SFX.ctx.state === 'running') document.querySelectorAll('.muhint').forEach(function (x) { x.remove(); }); }, 400); }
-window.__game = { MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) { var b = document.querySelector('#qcard .opt[data-oi="' + oi + '"]'); if (b) b.click(); }, next: next, R: function () { return R; } };
+window.__game = { X: function () { return GAMEX; }, MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) { var b = document.querySelector('#qcard .opt[data-oi="' + oi + '"]'); if (b) b.click(); }, next: next, R: function () { return R; } };
 })();
 </script>
 </body>

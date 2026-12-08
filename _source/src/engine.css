@@ -160,3 +160,16 @@ footer.credit{text-align:center;font-size:12.5px;opacity:.75;padding:16px;color:
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .musbtn{position:relative}.musbtn.off{opacity:.45}.musbtn.off::after{content:'';position:absolute;left:9px;right:9px;top:50%;height:3px;background:currentColor;transform:rotate(-40deg);border-radius:2px}
 a.iconbtn{text-decoration:none}.muhint{margin-top:10px;font-weight:800;font-size:14px;color:var(--panel-muted);animation:bounce 1.6s infinite}
+.playtop{position:sticky;top:0;z-index:6}.playtop .hud{position:relative;top:auto}
+.arena{height:min(36vh,290px);min-height:190px;max-width:980px;margin:0 auto;border-radius:0 0 22px 22px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3);background:#0b1030}
+.arena canvas{width:100%;height:100%;display:block}
+.feedback,.qcard{scroll-margin-top:360px}
+@media (max-width:640px){.arena{height:190px;border-radius:0}.feedback,.qcard{scroll-margin-top:260px}}
+@media (max-width:640px){.hud .streak{display:none}.hud{gap:5px}.hud .pill{font-size:12px;padding:4px 7px}}
+.tbar{position:relative;height:20px;max-width:980px;margin:0 auto;background:rgba(0,0,0,.45);border-radius:0 0 14px 14px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#19d27a,#a7f070);transition:width .1s linear}
+.tbar.warn i{background:linear-gradient(90deg,#ffb020,#ffd34d)}.tbar.danger i{background:#ff3b5c;animation:tpulse .45s infinite alternate}
+.tbar span{position:absolute;left:10px;right:10px;top:0;line-height:20px;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes tpulse{to{opacity:.55}}
+.playtop .arena{border-radius:0}
+.rushbtn{font-size:14px;padding:8px 14px;border-width:2px;opacity:.9}

@@ -77,6 +77,7 @@ def build_grade(g):
     css = (SRC / 'engine.css').read_text(encoding='utf-8')
     theme_js = (SRC / f'theme-g{g}.js').read_text(encoding='utf-8')
     engine_js = (SRC / 'engine.js').read_text(encoding='utf-8')
+    action_js = (SRC / 'action.js').read_text(encoding='utf-8')
     title = GRADE_INFO[g][0]
     page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -101,6 +102,7 @@ def build_grade(g):
 <section class="screen" id="book"></section>
 <noscript><p style="padding:20px;color:#fff">Please turn on JavaScript to play.</p></noscript>
 <script>window.GAME={script_safe(json.dumps(data, ensure_ascii=False, separators=(',', ':')))};</script>
+<script>{script_safe(action_js)}</script>
 <script>{script_safe(theme_js)}</script>
 <script>{script_safe(engine_js)}</script>
 </body>
@@ -111,16 +113,42 @@ def build_grade(g):
     out.write_text(page, encoding='utf-8')
     return out, len(data['items'])
 
+def lobby_music():
+    """Arcade Lobby theme for the landing page (C major chiptune, same note format as the games)."""
+    chords = [['C4', 'E4', 'G4'], ['A3', 'C4', 'E4'], ['F3', 'A3', 'C4'], ['G3', 'B3', 'D4']]
+    roots = ['C2', 'A1', 'F1', 'G1']
+    arp, bass = [], []
+    for b in range(8):
+        ch = chords[b % 4]
+        arp += [ch[i] for i in [0, 1, 2, 1] * 4]
+        r = roots[b % 4]; hi = r[:-1] + str(int(r[-1]) + 1)
+        bass += [r, '.', r, '.', hi, '.', r, '.', r, '.', r, '.', hi, '.', r, '.']
+    lead = ('C5 - E5 - G5 - E5 - C6 - - - G5 - - - | A5 - - - G5 - E5 - C5 - E5 - A4 - - - | '
+            'F5 - - - A5 - C6 - A5 - - - F5 - G5 - | G5 - - - - - D5 - B4 - D5 - G5 - - - | '
+            'E5 - G5 - C6 - - - B5 - C6 - D6 - - - | C6 - - - A5 - - - E5 - G5 - A5 - - - | '
+            'A5 - G5 - F5 - - - C5 - F5 - A5 - - - | G5 - - - B5 - - - D6 - - - . . . .')
+    return {'step': .125, 'vol': .45, 'dvol': .35, 'tracks': [
+        {'seq': lead, 'wave': 'square', 'vol': .045, 's': .7, 'd': .08, 'r': .08, 'cut': 2600, 'echo': True},
+        {'seq': lead, 'wave': 'triangle', 'vol': .05, 's': .7, 'd': .08, 'r': .08},
+        {'seq': ' '.join(arp), 'wave': 'square', 'vol': .018, 's': .3, 'd': .05, 'r': .03, 'cut': 2200},
+        {'seq': ' '.join(bass), 'wave': 'triangle', 'vol': .15, 's': .5, 'd': .12}],
+        'drums': ' '.join(['k . h . s . h . k . h k s . h h'] * 8)}
+
 def build_index(counts):
     heroes = json.loads((HERE / 'src' / 'heroes.json').read_text(encoding='utf-8')) if (HERE / 'src' / 'heroes.json').exists() else {}
-    cards = []
-    for g in range(6, 11):
+    home_js = (HERE / 'src' / 'home.js').read_text(encoding='utf-8')
+    cards, theme_css, sprites = [], [], []
+    for i, g in enumerate(range(6, 11)):
         name, topics, c1, c2 = GRADE_INFO[g]
-        art = heroes.get(str(g), '')
-        cards.append(f"""<a class="card" href="g{g}/index.html" style="--c1:{c1};--c2:{c2}">
-  <div class="art">{art}</div>
+        h = heroes.get(str(g), {})
+        theme_css.append(h.get('css', ''))
+        sprites += h.get('sprites', [])
+        cards.append(f"""<a class="card" href="g{g}/index.html" data-g="{g}" style="--c1:{c1};--c2:{c2};--d:{-i * 1.3}s">
+  <div class="art">{h.get('svg', '')}</div>
   <div class="txt"><span class="gr">Grade {g}</span><h2>{html.escape(name)}</h2>
   <p>{html.escape(topics)}</p><span class="go">{counts[g]} questions · Play ▶</span></div></a>""")
+    home = {'lobby': lobby_music(), 'themes': {str(g): heroes.get(str(g), {}).get('music') for g in range(6, 11)},
+            'names': {str(g): GRADE_INFO[g][0] for g in range(6, 11)}, 'sprites': sprites}
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -131,28 +159,48 @@ def build_index(counts):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Lilita+One&display=swap">
 <style>
-*{{box-sizing:border-box}}body{{margin:0;font-family:'Nunito',system-ui,sans-serif;background:radial-gradient(circle at 15% 0,#2b3a8a 0,transparent 45%),radial-gradient(circle at 90% 100%,#5a189a 0,transparent 45%),#10142b;color:#fff;min-height:100vh}}
-header{{text-align:center;padding:42px 16px 10px}}
-header h1{{font-family:'Lilita One',sans-serif;font-size:clamp(38px,8vw,72px);margin:0;letter-spacing:1px;background:linear-gradient(90deg,#ffd34d,#ff5a5f,#4cc9f0,#19ff8c);-webkit-background-clip:text;background-clip:text;color:transparent}}
-header p{{font-size:18px;opacity:.85;margin:10px auto 0;max-width:640px}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;max-width:1180px;margin:26px auto;padding:0 16px 40px}}
-.card{{display:flex;flex-direction:column;background:#fff;color:#1d1f33;border-radius:24px;overflow:hidden;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s}}
-.card:hover,.card:focus-visible{{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 22px 44px rgba(0,0,0,.5)}}
-.art{{height:190px;background:var(--c1);overflow:hidden}}.art svg{{width:100%;height:100%;display:block}}
+*{{box-sizing:border-box}}body{{margin:0;font-family:'Nunito',system-ui,sans-serif;background:radial-gradient(circle at 15% 0,#2b3a8a 0,transparent 45%),radial-gradient(circle at 90% 100%,#5a189a 0,transparent 45%),#10142b;color:#fff;min-height:100vh;overflow-x:hidden}}
+#bg{{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}}
+header,main,footer,.mus{{position:relative;z-index:1}}
+header{{text-align:center;padding:46px 16px 6px}}
+header h1{{font-family:'Lilita One',sans-serif;font-size:clamp(38px,8vw,76px);margin:0;letter-spacing:1px;background:linear-gradient(90deg,#ffd34d,#ff5a5f,#4cc9f0,#19ff8c,#ffd34d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}}
+@keyframes shine{{to{{background-position:300% 0}}}}
+header p{{font-size:18px;opacity:.9;margin:10px auto 0;max-width:640px}}
+.mus{{position:fixed;top:14px;right:14px;z-index:5;display:flex;align-items:center;gap:8px}}
+#musbtn{{position:relative;width:48px;height:48px;border-radius:14px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}}
+#musbtn.off{{opacity:.5}}#musbtn.off::after{{content:'';position:absolute;left:11px;right:11px;top:50%;height:3px;background:#fff;transform:rotate(-40deg);border-radius:2px}}
+#nowplaying{{font-size:12.5px;font-weight:800;background:rgba(0,0,0,.35);padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px)}}
+#nowplaying:empty{{display:none}}
+#muhint{{text-align:center;font-weight:800;font-size:14px;opacity:.9;margin-top:12px;animation:hb 1.6s ease-in-out infinite;position:relative;z-index:1}}
+@keyframes hb{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-5px)}}}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;max-width:1180px;margin:26px auto;padding:0 16px 40px}}
+.card{{display:flex;flex-direction:column;background:#fff;color:#1d1f33;border-radius:24px;overflow:hidden;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s;animation:cf 6s ease-in-out infinite;animation-delay:var(--d)}}
+@keyframes cf{{0%,100%{{translate:0 0}}50%{{translate:0 -8px}}}}
+.card:hover,.card:focus-visible{{transform:scale(1.03) rotate(-.6deg);box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 4px var(--c2)}}
+.card:hover .art svg{{transform:scale(1.06)}}
+.art{{height:190px;background:var(--c1);overflow:hidden}}.art svg{{width:100%;height:100%;display:block;transition:transform .5s}}
 .txt{{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1;border-top:6px solid var(--c2)}}
 .gr{{align-self:flex-start;background:var(--c1);color:#fff;font-weight:900;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:999px}}
 .txt h2{{margin:4px 0 0;font-family:'Lilita One',sans-serif;font-size:28px;font-weight:400}}
 .txt p{{margin:0;color:#585d7a;line-height:1.45;flex:1}}
 .go{{margin-top:8px;font-weight:900;color:var(--c1)}}
-footer{{text-align:center;opacity:.7;font-size:13px;padding:0 16px 30px}}
+footer{{text-align:center;opacity:.75;font-size:13px;padding:0 16px 30px}}
+@media (max-width:640px){{header{{padding-top:70px}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}}}
+{''.join(theme_css)}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="mus"><span id="nowplaying" aria-live="polite"></span><button id="musbtn" aria-label="Music on/off" title="Music on/off">\U0001F3B5</button></div>
 <header><h1>Tesla Review Arcade</h1><p>Semester 1 · ICT + Technology. Choose your grade, play, and learn every answer before the exam!</p></header>
+<div id="muhint">\U0001F3B5 Tap anywhere to start the music · hover a game to hear its theme</div>
 <main class="grid">
 {''.join(cards)}
 </main>
 <footer>Tesla Primary, Middle and High School · Progress is saved in your browser on this device.</footer>
+<script>window.HOME={script_safe(json.dumps(home, ensure_ascii=False, separators=(',', ':')))};</script>
+<script>{script_safe(home_js)}</script>
 </body>
 </html>
 """

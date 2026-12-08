@@ -176,6 +176,19 @@ footer.credit{text-align:center;font-size:12.5px;opacity:.75;padding:16px;color:
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .musbtn{position:relative}.musbtn.off{opacity:.45}.musbtn.off::after{content:'';position:absolute;left:9px;right:9px;top:50%;height:3px;background:currentColor;transform:rotate(-40deg);border-radius:2px}
 a.iconbtn{text-decoration:none}.muhint{margin-top:10px;font-weight:800;font-size:14px;color:var(--panel-muted);animation:bounce 1.6s infinite}
+.playtop{position:sticky;top:0;z-index:6}.playtop .hud{position:relative;top:auto}
+.arena{height:min(36vh,290px);min-height:190px;max-width:980px;margin:0 auto;border-radius:0 0 22px 22px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3);background:#0b1030}
+.arena canvas{width:100%;height:100%;display:block}
+.feedback,.qcard{scroll-margin-top:360px}
+@media (max-width:640px){.arena{height:190px;border-radius:0}.feedback,.qcard{scroll-margin-top:260px}}
+@media (max-width:640px){.hud .streak{display:none}.hud{gap:5px}.hud .pill{font-size:12px;padding:4px 7px}}
+.tbar{position:relative;height:20px;max-width:980px;margin:0 auto;background:rgba(0,0,0,.45);border-radius:0 0 14px 14px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#19d27a,#a7f070);transition:width .1s linear}
+.tbar.warn i{background:linear-gradient(90deg,#ffb020,#ffd34d)}.tbar.danger i{background:#ff3b5c;animation:tpulse .45s infinite alternate}
+.tbar span{position:absolute;left:10px;right:10px;top:0;line-height:20px;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes tpulse{to{opacity:.55}}
+.playtop .arena{border-radius:0}
+.rushbtn{font-size:14px;padding:8px 14px;border-width:2px;opacity:.9}
 
 body{background:#eef3ff}
       #map{background-color:#f6f9ff;background-image:linear-gradient(#dfe7fb 1px,transparent 1px),linear-gradient(90deg,#dfe7fb 1px,transparent 1px);background-size:32px 32px}
@@ -190,6 +203,598 @@ body{background:#eef3ff}
 <section class="screen" id="book"></section>
 <noscript><p style="padding:20px;color:#fff">Please turn on JavaScript to play.</p></noscript>
 <script>window.GAME={"grade":10,"items":[{"id":"ICT10-Q1","s":"ICT","k":"mcq","src":"Q1","lv":"Developing","body":[["p","The list [5, 1, 4, 2] is sorted into ascending order with bubble sort. What is the list after the FIRST pass?"]],"opts":["[1, 4, 2, 5]","[1, 5, 4, 2]","[1, 2, 4, 5]","[5, 4, 2, 1]"],"ans":0,"exp":"Compare-and-swap pairs: (5,1) swap, (5,4) swap, (5,2) swap, giving [1, 4, 2, 5]; the largest value has moved to the end."},{"id":"ICT10-Q2","s":"ICT","k":"mcq","src":"Q2","lv":"Developing","body":[["p","A shop stores its stock in a dictionary. What is printed by this program?"],["code","stock = {\"pen\": 12, \"ruler\": 5}\nstock[\"ruler\"] = stock[\"ruler\"] + 3\nprint(stock[\"ruler\"])"]],"opts":["3","5","8","15"],"ans":2,"exp":"The value for the key \"ruler\" changes from 5 to 5 + 3 = 8."},{"id":"ICT10-Q3","s":"ICT","k":"mcq","src":"Q3","lv":"Developing","body":[["p","A cinema stores its seat map as a 2D list. What is printed by this program?"],["code","seats = [[\"A1\", \"A2\", \"A3\"],\n         [\"B1\", \"B2\", \"B3\"]]\nprint(seats[1][0])"]],"opts":["B1","A2","A1","B2"],"ans":0,"exp":"seats[1] is the second row [\"B1\", \"B2\", \"B3\"]; index [0] is its first item, B1."},{"id":"ICT10-Q4","s":"ICT","k":"mcq","src":"Q4","lv":"Foundational","body":[["p","In object-oriented programming, what is a class?"]],"opts":["A template that defines the attributes and methods that its objects will have","A single value stored in a variable","A loop that repeats a fixed number of times","A file that stores records separated by commas"],"ans":0,"exp":"Objects are created from a class, which defines their data (attributes) and behaviour (methods)."},{"id":"ICT10-Q5","s":"ICT","k":"mcq","src":"Q5","lv":"Foundational","body":[["p","Why do designers using GIMP usually put different parts of an image on separate layers?"]],"opts":["Layers are needed before an image can be printed","Layers reduce the number of pixels in the image","Layers turn a raster image into a vector image","Each part can be edited, moved or hidden without changing the other parts"],"ans":3,"exp":"Layers keep elements independent, which allows non-destructive editing."},{"id":"ICT10-Q6","s":"ICT","k":"mcq","src":"Q6","lv":"Developing","body":[["p","A logo must sit on a coloured app background without a white rectangle around it. What must the logo image file have?"]],"opts":["A higher frame rate","Transparent pixels stored in an alpha channel (for example a PNG with a transparent background)","All its layers merged into one white layer","The highest JPEG quality setting"],"ans":1,"exp":"The alpha channel stores the transparency of each pixel; JPEG has no transparency."},{"id":"ICT10-Q7","s":"ICT","k":"mcq","src":"Q7","lv":"Developing","body":[["p","An image uses a colour depth of 8 bits per pixel. How many different colours can each pixel have?"]],"opts":["8","16","256","65,536"],"ans":2,"exp":"2^8 = 256 combinations."},{"id":"ICT10-Q8","s":"ICT","k":"mcq","src":"Q8","lv":"Proficient","body":[["p","A 400 × 400-pixel raster image is enlarged to 1600 × 1600 pixels in a raster editor. What usually happens?"]],"opts":["The image becomes sharper because it has more pixels","The editor has to invent new pixels, so the image looks blurred or blocky","Nothing changes, because raster images can be resized without any loss","The image turns into a vector image"],"ans":1,"exp":"Upscaling interpolates new pixels from existing ones; no real detail is added."},{"id":"ICT10-Q9","s":"ICT","k":"mcq","src":"Q9","lv":"Foundational","body":[["p","A video clip lasts 10 seconds and is recorded at 25 frames per second. How many frames does it contain?"]],"opts":["25","35","250","2,500"],"ans":2,"exp":"10 s × 25 frames/s = 250 frames."},{"id":"ICT10-Q10","s":"ICT","k":"mcq","src":"Q10","lv":"Foundational","body":[["p","Which of these is a common video file format?"]],"opts":["HTML","MP4","PNG","CSV"],"ans":1,"exp":"MP4 is a video container format; PNG is an image, CSV is data, HTML is a web page."},{"id":"ICT10-Q11","s":"ICT","k":"mcq","src":"Q11","lv":"Developing","body":[["p","In Figma, the colour of a main button component is changed. What happens to the instances of this button on the app screens?"]],"opts":["They turn into images that can no longer be edited","They keep the old colour until each one is redrawn by hand","They are deleted","They update automatically to the new colour (unless that property was overridden)"],"ans":3,"exp":"Instances inherit changes from the main component."},{"id":"ICT10-Q12","s":"ICT","k":"mcq","src":"Q12","lv":"Proficient","body":[["p","An icon must stay perfectly sharp on every screen size of a web page. Which export format is the most suitable?"],["p","2. True/False (4.0 points)"],["p","Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each question has 4 statements; each correct choice: 0.25 points."]],"opts":["PNG exported at 1× size only","JPG","GIF","SVG"],"ans":3,"exp":"SVG is a vector format that scales without loss; the others are raster formats."},{"id":"ICT10-Q13a","s":"ICT","k":"tf","src":"Q13 a)","lv":"Foundational","body":[["p","A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."]],"prompt":"A CSV file stores each record on its own line, with the fields separated by commas.","opts":["True","False"],"ans":0,"exp":"Comma-separated values.","grp":"ICT10-Q13"},{"id":"ICT10-Q13b","s":"ICT","k":"tf","src":"Q13 b)","lv":"Developing","body":[["p","A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."]],"prompt":"Opening the file in \"w\" mode to add today's orders keeps yesterday's orders in the file.","opts":["True","False"],"ans":1,"exp":"\"w\" overwrites the file; \"a\" (append) adds to the end.","grp":"ICT10-Q13"},{"id":"ICT10-Q13c","s":"ICT","k":"tf","src":"Q13 c)","lv":"Developing","body":[["p","A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."]],"prompt":"Insertion sort builds a sorted part of the list one item at a time, inserting each new item into its correct place.","opts":["True","False"],"ans":0,"exp":"Description of insertion sort.","grp":"ICT10-Q13"},{"id":"ICT10-Q13d","s":"ICT","k":"tf","src":"Q13 d)","lv":"Proficient","body":[["p","A canteen pre-order program saves each order to a file orders.csv. Each line holds: student_id,item,time. The program also sorts orders by time."]],"prompt":"For a list that is already sorted, an improved bubble sort that stops when a pass makes no swaps needs only one pass.","opts":["True","False"],"ans":0,"exp":"The first pass makes no swaps, so the algorithm stops.","grp":"ICT10-Q13"},{"id":"ICT10-Q14a","s":"ICT","k":"tf","src":"Q14 a)","lv":"Foundational","body":[["p","A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."]],"prompt":"In RGB colour, each pixel's colour is made by mixing red, green and blue light.","opts":["True","False"],"ans":0,"exp":"RGB additive colour.","grp":"ICT10-Q14"},{"id":"ICT10-Q14b","s":"ICT","k":"tf","src":"Q14 b)","lv":"Developing","body":[["p","A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."]],"prompt":"A 24-bit image can show more different colours than an 8-bit image.","opts":["True","False"],"ans":0,"exp":"2^24 > 2^8.","grp":"ICT10-Q14"},{"id":"ICT10-Q14c","s":"ICT","k":"tf","src":"Q14 c)","lv":"Proficient","body":[["p","A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."]],"prompt":"Saving a photo again and again as a JPEG can slowly reduce its quality, because JPEG uses lossy compression.","opts":["True","False"],"ans":0,"exp":"Each lossy save discards some detail.","grp":"ICT10-Q14"},{"id":"ICT10-Q14d","s":"ICT","k":"tf","src":"Q14 d)","lv":"Proficient","body":[["p","A student edits a photo in GIMP and creates a logo in Inkscape for a school event poster."]],"prompt":"Converting a raster photo into a vector image in Inkscape always keeps every detail of the photo exactly.","opts":["True","False"],"ans":1,"exp":"Tracing a bitmap simplifies it into shapes; detail is lost.","grp":"ICT10-Q14"},{"id":"ICT10-Q15a","s":"ICT","k":"tf","src":"Q15 a)","lv":"Developing","body":[["p","A group builds a web page for a school event. It will be viewed on phones as well as laptops."]],"prompt":"Using relative sizes, such as percentages, helps the layout adapt to different screen widths.","opts":["True","False"],"ans":0,"exp":"Responsive design.","grp":"ICT10-Q15"},{"id":"ICT10-Q15b","s":"ICT","k":"tf","src":"Q15 b)","lv":"Foundational","body":[["p","A group builds a web page for a school event. It will be viewed on phones as well as laptops."]],"prompt":"Very large uncompressed images make a web page load more slowly on mobile data.","opts":["True","False"],"ans":0,"exp":"More data to download.","grp":"ICT10-Q15"},{"id":"ICT10-Q15c","s":"ICT","k":"tf","src":"Q15 c)","lv":"Proficient","body":[["p","A group builds a web page for a school event. It will be viewed on phones as well as laptops."]],"prompt":"Showing error messages only in red text is enough for all users, including users with colour blindness.","opts":["True","False"],"ans":1,"exp":"Colour alone is not accessible; add text or icons.","grp":"ICT10-Q15"},{"id":"ICT10-Q15d","s":"ICT","k":"tf","src":"Q15 d)","lv":"Developing","body":[["p","A group builds a web page for a school event. It will be viewed on phones as well as laptops."]],"prompt":"A page that looks correct in one browser on one laptop has been fully tested for all users.","opts":["True","False"],"ans":1,"exp":"Testing must cover other browsers, devices and screen sizes.","grp":"ICT10-Q15"},{"id":"ICT10-Q16a","s":"ICT","k":"tf","src":"Q16 a)","lv":"Foundational","body":[["p","Three students build a clickable prototype of a school app in Figma."],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"A frame in Figma can represent one screen of a mobile app.","opts":["True","False"],"ans":0,"exp":"Frames are the screens/artboards.","grp":"ICT10-Q16"},{"id":"ICT10-Q16b","s":"ICT","k":"tf","src":"Q16 b)","lv":"Developing","body":[["p","Three students build a clickable prototype of a school app in Figma."],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"Prototype connections between frames let testers click through the app without any code.","opts":["True","False"],"ans":0,"exp":"Prototyping mode links frames with interactions.","grp":"ICT10-Q16"},{"id":"ICT10-Q16c","s":"ICT","k":"tf","src":"Q16 c)","lv":"Developing","body":[["p","Three students build a clickable prototype of a school app in Figma."],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"A shared library of styles and components helps the three students keep colours and buttons the same on every screen.","opts":["True","False"],"ans":0,"exp":"Shared styles/components keep a design consistent.","grp":"ICT10-Q16"},{"id":"ICT10-Q16d","s":"ICT","k":"tf","src":"Q16 d)","lv":"Proficient","body":[["p","Three students build a clickable prototype of a school app in Figma."],["p","PART II. WRITTEN QUESTIONS (3.0 points)"]],"prompt":"Exporting a frame as a PNG image keeps its prototype interactions working when the PNG is opened.","opts":["True","False"],"ans":1,"exp":"A PNG is a flat image; interactions exist only in the prototype.","grp":"ICT10-Q16"},{"id":"ICT10-W17a-0","s":"ICT","k":"boss","src":"Q17a","lv":"Written","body":[["p","A photo for the school app is 1200 × 800 pixels and uses 24-bit colour."]],"prompt":"What is the UNCOMPRESSED file size of the photo?","opts":["2,880 bytes = 0.00288 MB","2,880,000 bytes = 2.88 MB","23,040,000 bytes = 23.04 MB","960,000 bytes = 0.96 MB"],"ans":1,"exp":"1200 × 800 = 960,000 pixels; 24 bits = 3 bytes per pixel (0.25); 960,000 × 3 = 2,880,000 bytes = 2.88 MB (0.25).","code":false},{"id":"ICT10-W17b-1","s":"ICT","k":"boss","src":"Q17b","lv":"Written","body":[["p","A photo for the school app is 1200 × 800 pixels and uses 24-bit colour."]],"prompt":"After JPEG compression the file is 0.48 MB. By what FACTOR has the size been reduced?","opts":["6 times smaller (6 : 1)","60 times smaller","2.4 times smaller","0.17 times smaller"],"ans":0,"exp":"2.88 ÷ 0.48 = 6 (0.25).","code":false},{"id":"ICT10-W17c-2","s":"ICT","k":"boss","src":"Q17c","lv":"Written","body":[["p","A photo for the school app is 1200 × 800 pixels and uses 24-bit colour."]],"prompt":"Why is LOSSY compression acceptable for the photo but less suitable for a logo with sharp text?","opts":["Lossy compression adds extra colours to logos.","Logos are always bigger files than photos.","Lossy compression only works on photos taken with phones.","Small losses are hard to see in a photo, but lossy compression creates visible blur and artefacts around sharp edges and text."],"ans":3,"exp":"Small losses are hard to notice in photos; around sharp edges and text they show as blur/artefacts (0.25).","code":false},{"id":"ICT10-W18a-3","s":"ICT","k":"boss","src":"Q18a","lv":"Written","body":[["p","A group records a 30-second promotional video for its app at 1920 × 1080 pixels and 30 frames per second."]],"prompt":"How many FRAMES does the 30-second video contain?","opts":["60","1,800","900","1,080"],"ans":2,"exp":"30 seconds × 30 frames per second = 900 frames (0.25).","code":false},{"id":"ICT10-W18b-4","s":"ICT","k":"boss","src":"Q18b","lv":"Written","body":[["p","A group records a 30-second promotional video for its app at 1920 × 1080 pixels and 30 frames per second."]],"prompt":"One uncompressed frame is 6,220,800 bytes. Estimate the uncompressed size of the whole video.","opts":["About 56 GB","About 5.6 GB","About 6.2 MB","About 0.19 GB"],"ans":1,"exp":"900 × 6,220,800 = 5,598,720,000 bytes ≈ 5.6 GB (0.25).","code":false},{"id":"ICT10-W18c-5","s":"ICT","k":"boss","src":"Q18c","lv":"Written","body":[["p","A group records a 30-second promotional video for its app at 1920 × 1080 pixels and 30 frames per second."]],"prompt":"Which TWO export settings could bring the video under the 200 MB limit?","opts":["Export as a compressed MP4 (H.264) and lower the resolution to 720p.","Raise the frame rate to 60 fps and export uncompressed.","Make the clip longer and raise the bit rate.","Rename the file and change its title."],"ans":0,"exp":"Valid settings (0.25 each): compressed format/codec such as MP4 (H.264), lower bit rate, lower resolution (720p), lower frame rate, shorter clip.","code":false},{"id":"ICT10-W19a-6","s":"ICT","k":"boss","src":"Q19a","lv":"Written","body":[["p","The sign-up page of the club website needs a link that looks like a button."]],"prompt":"Which line of HTML makes a link with the text \"Sign up\" that opens signup.html and has the class name btn?","opts":["<button href=\"signup.html\">btn<\/button>","<a class=\"signup.html\" href=\"btn\">Sign up<\/a>","<a src=\"signup.html\" class=\"btn\">Sign up<\/a>","<a href=\"signup.html\" class=\"btn\">Sign up<\/a>"],"ans":3,"exp":"<a href=\"signup.html\">…<\/a> with the text Sign up (0.25) + class=\"btn\" inside the opening tag (0.25).","code":true},{"id":"ICT10-W19b-7","s":"ICT","k":"boss","src":"Q19b","lv":"Written","body":[["p","The sign-up page of the club website needs a link that looks like a button."]],"prompt":"Which CSS rule gives the class btn a blue background and white text?","opts":["btn { background: blue; text: white; }","#btn { background-color: blue; color: white; }",".btn { background-color: blue; color: white; }",".btn { color: blue; background-color: white; }"],"ans":2,"exp":"Class selector .btn with braces (0.25) + background-color: blue; color: white; (0.25). \"#\" selects an id; \"color\" sets the TEXT colour.","code":true},{"id":"TECH10-Q1","s":"TECH","k":"mcq","src":"Q1","lv":"Proficient","body":[["p","Developers are told to \"adapt rather than memorise\". Which is the best example of this?"]],"opts":["Choosing insertion sort for a small, almost-sorted list of orders after comparing it with other options","Always using the first algorithm learned, whatever the problem","Choosing the longest algorithm because it looks advanced","Copying a whole program from the Internet without changes"],"ans":0,"exp":"Adapting means selecting and justifying a technique for the needs of the problem."},{"id":"TECH10-Q2","s":"TECH","k":"mcq","src":"Q2","lv":"Foundational","body":[["p","Which of the following belongs in a design brief for a Library Circulation System?"]],"opts":["The need of the library, who will use the system, and the main limits such as time and budget","The marks the team expects","The test results","The final Python code"],"ans":0,"exp":"A design brief summarises the need, the users and the constraints."},{"id":"TECH10-Q3","s":"TECH","k":"mcq","src":"Q3","lv":"Developing","body":[["p","Which design choice makes a program easier for other developers to extend later?"]],"opts":["Variable names such as a1, a2, a3 for everything","All the code in one very long block","Clear, well-named functions or classes with comments","No documentation at all"],"ans":2,"exp":"Modular, documented code is adaptable."},{"id":"TECH10-Q4","s":"TECH","k":"mcq","src":"Q4","lv":"Developing","body":[["p","Why should an Esports Tournament Manager save completed matches to a CSV file instead of keeping them only in a list in memory?"]],"opts":["CSV files make the program run without Python","Lists cannot store text","A CSV file automatically sorts the data","The data is kept after the program closes and can be opened in other software, such as a spreadsheet"],"ans":3,"exp":"Files give persistent storage that other tools can read."},{"id":"TECH10-Q5","s":"TECH","k":"mcq","src":"Q5","lv":"Foundational","body":[["p","UX (user experience) design is mainly about ..."]],"opts":["the size of the app file only","how easy, useful and satisfying a product is to use","the price of the phone the app runs on","the speed of the Internet connection"],"ans":1,"exp":"UX covers the whole experience of using a product."},{"id":"TECH10-Q6","s":"TECH","k":"mcq","src":"Q6","lv":"Developing","body":[["p","Which research best identifies the real problem with club sign-up at Tesla?"]],"opts":["Asking only the designers in the group","Interviewing and surveying students and teachers who use the current sign-up process","Guessing what students want","Copying a sign-up app from another school"],"ans":1,"exp":"Primary research with real users reveals their needs."},{"id":"TECH10-Q7","s":"TECH","k":"mcq","src":"Q7","lv":"Developing","body":[["p","Why is a low-fidelity wireframe useful at the start of an app design?"]],"opts":["It is the final version of the app","It contains all the final colours and photos","It can be published in the app store","It is quick and cheap to change, so many layout ideas can be tried before detailed design"],"ans":3,"exp":"Low-fidelity prototypes support fast iteration."},{"id":"TECH10-Q8","s":"TECH","k":"mcq","src":"Q8","lv":"Foundational","body":[["p","Which choice creates a clear visual hierarchy on an app screen?"]],"opts":["A different font for every line","Different sizes and weights for the title, subheadings and body text","The same size and weight for all text","All text in capital letters"],"ans":1,"exp":"Hierarchy is created by contrast in size and weight."},{"id":"TECH10-Q9","s":"TECH","k":"mcq","src":"Q9","lv":"Proficient","body":[["p","Which use of colour is the most suitable for a school bus tracker app?"]],"opts":["A small, consistent colour palette with one strong accent colour for the main actions","As many colours as possible on each button","A different background colour on every screen","Red for all text so that it stands out"],"ans":0,"exp":"Consistent colour with a clear accent guides users."},{"id":"TECH10-Q10","s":"TECH","k":"mcq","src":"Q10","lv":"Foundational","body":[["p","Before filming a promotional video for the app, the group makes a storyboard. The storyboard mainly helps the group to ..."]],"opts":["choose the frame rate of the camera","upload the video to the website","plan the shots, their order and timing before filming","compress the video file"],"ans":2,"exp":"Storyboards are planning drawings for media products."},{"id":"TECH10-Q11","s":"TECH","k":"mcq","src":"Q11","lv":"Developing","body":[["p","The Student Council compares two app concepts. Which of these is an ECONOMIC criterion?"]],"opts":["How quickly the app responds","How much energy the servers use","How the app affects students' friendships","The cost of developing and maintaining the app"],"ans":3,"exp":"Economic criteria concern costs; the others are technical, social and environmental criteria."},{"id":"TECH10-Q12","s":"TECH","k":"mcq","src":"Q12","lv":"Proficient","body":[["p","During testing, 4 out of 5 users could not find the \"Book room\" button. What is the best conclusion?"],["p","PART II. TRUE/FALSE (4 questions, 4.0 points)"],["p","Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each correct choice: 0.25 points."]],"opts":["The app is finished","The users were not clever enough","The button's position or label needs to be redesigned and then tested again","The test should be repeated until users find it"],"ans":2,"exp":"Usability problems found by most users point to a design issue."},{"id":"TECH10-Q13a","s":"TECH","k":"tf","src":"Q13 a)","lv":"Developing","body":[["p","Minh writes a design specification for a Canteen Pre-Order and Queue System."]],"prompt":"\"Sort the orders by the time they were placed\" is a requirement that the system must carry out.","opts":["True","False"],"ans":0,"exp":"It states a function of the system.","grp":"TECH10-Q13"},{"id":"TECH10-Q13b","s":"TECH","k":"tf","src":"Q13 b)","lv":"Foundational","body":[["p","Minh writes a design specification for a Canteen Pre-Order and Queue System."]],"prompt":"\"The system should be good\" is a measurable success criterion.","opts":["True","False"],"ans":1,"exp":"It cannot be tested.","grp":"TECH10-Q13"},{"id":"TECH10-Q13c","s":"TECH","k":"tf","src":"Q13 c)","lv":"Developing","body":[["p","Minh writes a design specification for a Canteen Pre-Order and Queue System."]],"prompt":"Analysing an existing program, such as Battle Boats, can show how data is stored and searched in a way that Minh could adapt.","opts":["True","False"],"ans":0,"exp":"Analysis of existing solutions informs design.","grp":"TECH10-Q13"},{"id":"TECH10-Q13d","s":"TECH","k":"tf","src":"Q13 d)","lv":"Proficient","body":[["p","Minh writes a design specification for a Canteen Pre-Order and Queue System."]],"prompt":"Choosing the most complicated algorithm is always the best design decision, whatever the amount of data and the client's needs.","opts":["True","False"],"ans":1,"exp":"The best choice fits the problem; complexity has costs.","grp":"TECH10-Q13"},{"id":"TECH10-Q14a","s":"TECH","k":"tf","src":"Q14 a)","lv":"Foundational","body":[["p","A group is designing a Library Book Booking app for Tesla students."]],"prompt":"Light grey text on a white background is harder to read, especially outdoors.","opts":["True","False"],"ans":0,"exp":"Low contrast reduces readability.","grp":"TECH10-Q14"},{"id":"TECH10-Q14b","s":"TECH","k":"tf","src":"Q14 b)","lv":"Foundational","body":[["p","A group is designing a Library Book Booking app for Tesla students."]],"prompt":"Using many different fonts on each screen makes the app look more professional.","opts":["True","False"],"ans":1,"exp":"Too many fonts look inconsistent.","grp":"TECH10-Q14"},{"id":"TECH10-Q14c","s":"TECH","k":"tf","src":"Q14 c)","lv":"Developing","body":[["p","A group is designing a Library Book Booking app for Tesla students."]],"prompt":"Placing related items close together helps users see that they belong together.","opts":["True","False"],"ans":0,"exp":"Principle of proximity.","grp":"TECH10-Q14"},{"id":"TECH10-Q14d","s":"TECH","k":"tf","src":"Q14 d)","lv":"Developing","body":[["p","A group is designing a Library Book Booking app for Tesla students."]],"prompt":"On a phone, buttons should be large enough to tap easily with a finger.","opts":["True","False"],"ans":0,"exp":"Touch-target size is a usability rule.","grp":"TECH10-Q14"},{"id":"TECH10-Q15a","s":"TECH","k":"tf","src":"Q15 a)","lv":"Foundational","body":[["p","The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."]],"prompt":"Evaluating a technology includes its cost, how well it works, and its effects on people and the environment.","opts":["True","False"],"ans":0,"exp":"Economic, technical, social and environmental criteria.","grp":"TECH10-Q15"},{"id":"TECH10-Q15b","s":"TECH","k":"tf","src":"Q15 b)","lv":"Foundational","body":[["p","The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."]],"prompt":"If the app works on the designer's own phone, it has been fully evaluated.","opts":["True","False"],"ans":1,"exp":"One device and one user is not a full evaluation.","grp":"TECH10-Q15"},{"id":"TECH10-Q15c","s":"TECH","k":"tf","src":"Q15 c)","lv":"Developing","body":[["p","The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."]],"prompt":"Showing students' live locations to the public is a privacy concern that should count against the concept.","opts":["True","False"],"ans":0,"exp":"A social/ethical criterion.","grp":"TECH10-Q15"},{"id":"TECH10-Q15d","s":"TECH","k":"tf","src":"Q15 d)","lv":"Proficient","body":[["p","The Student Council evaluates a School Bus Tracker concept before deciding whether to build it."]],"prompt":"The cheapest concept should always be chosen, even if it does not solve the users' problem.","opts":["True","False"],"ans":1,"exp":"Cost is one criterion; the solution must meet the need.","grp":"TECH10-Q15"},{"id":"TECH10-Q16a","s":"TECH","k":"tf","src":"Q16 a)","lv":"Developing","body":[["p","Three students test their high-fidelity Lost and Found app prototype with five users."],["p","PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"]],"prompt":"Testing with real target users, such as students and parents, gives more useful feedback than testing only with the designers.","opts":["True","False"],"ans":0,"exp":"Designers know how their app works; real users reveal problems.","grp":"TECH10-Q16"},{"id":"TECH10-Q16b","s":"TECH","k":"tf","src":"Q16 b)","lv":"Developing","body":[["p","Three students test their high-fidelity Lost and Found app prototype with five users."],["p","PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"]],"prompt":"Asking users \"Do you like it?\" is the best way to find out whether they can complete a task.","opts":["True","False"],"ans":1,"exp":"Task-based testing with observation measures usability.","grp":"TECH10-Q16"},{"id":"TECH10-Q16c","s":"TECH","k":"tf","src":"Q16 c)","lv":"Proficient","body":[["p","Three students test their high-fidelity Lost and Found app prototype with five users."],["p","PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"]],"prompt":"Recording how long each user takes to complete a task gives data that can be compared after improvements are made.","opts":["True","False"],"ans":0,"exp":"Quantitative data allows before/after comparison.","grp":"TECH10-Q16"},{"id":"TECH10-Q16d","s":"TECH","k":"tf","src":"Q16 d)","lv":"Foundational","body":[["p","Three students test their high-fidelity Lost and Found app prototype with five users."],["p","PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"]],"prompt":"After one round of user testing, the design is finished and no more changes are needed.","opts":["True","False"],"ans":1,"exp":"Design is iterative.","grp":"TECH10-Q16"},{"id":"TECH10-W17a-0","s":"TECH","k":"boss","src":"Q17a","lv":"Written","body":[["p","Design a \"Lost and Found\" app for Tesla students. Students use it to report lost items and to search for found items."]],"prompt":"Your home-screen wireframe must label FOUR different elements. Which set suits a Lost and Found app best?","opts":["Background music, animated intro, advertisement banner, settings icon","Title, search bar, \"Report a lost item\" button, list of recently found items","Long welcome paragraph, school history, terms and conditions, postal address","A school map game, a chat room, a clock, a weather widget"],"ans":1,"exp":"Four elements drawn and labelled, with a clear and usable layout (0.25 each).","code":false},{"id":"TECH10-W17b-1","s":"TECH","k":"boss","src":"Q17b","lv":"Written","body":[["p","Design a \"Lost and Found\" app for Tesla students. Students use it to report lost items and to search for found items."]],"prompt":"Which design decision is best JUSTIFIED for Tesla students?","opts":["Large, high-contrast \"Report\" and \"Search\" buttons near the top, because students use phones quickly between classes and need the main tasks to be easy to find.","Very small buttons, so more items fit on one screen.","Six different fonts, so the screen looks exciting.","Red for every button, so everything looks important."],"ans":0,"exp":"Each decision justified with a design principle AND the audience (0.25 each).","code":false},{"id":"TECH10-W17c-2","s":"TECH","k":"boss","src":"Q17c","lv":"Written","body":[["p","Design a \"Lost and Found\" app for Tesla students. Students use it to report lost items and to search for found items."]],"prompt":"Which is a realistic USABILITY TEST task, with suitable data to collect?","opts":["Check that the app icon is square.","Ask users whether they like the name of the app.","Ask the developer to use the app once.","Ask users to \"report a lost water bottle\"; record time taken, success rate, errors and comments."],"ans":3,"exp":"A realistic task (0.25) + the data collected: time, success rate, errors, comments (0.25).","code":false},{"id":"TECH10-W18-3","s":"TECH","k":"boss","src":"Q18","lv":"Written","body":[["p","The Student Council has money for ONE app. Compare the two concepts in the table below."],["table",[["","Concept A: Club Sign-up app","Concept B: School Bus Tracker app"],["Cost to build","15,000,000 VND","60,000,000 VND (includes GPS devices)"],["Cost each year","2,000,000 VND","12,000,000 VND"],["Technical needs","Works on any phone; no extra devices","GPS device on every bus; needs mobile data"],["Users","About 600 students who join clubs","About 250 students and their parents"],["Other points","Ends paper forms and long queues","Live location of children must be kept private"]]]],"prompt":"Which ECONOMIC and TECHNICAL comparison is correct?","opts":["Both cost the same; both need GPS devices.","B is cheaper to build; A needs a GPS device on every phone.","A is cheaper to build and to run each year, and works on any phone; B needs a GPS device on every bus and mobile data.","A costs 60,000,000 VND to build; B works without any extra devices."],"ans":2,"exp":"Economic: A is cheaper to build and maintain (0.25). Technical: A needs no extra devices; B needs GPS on every bus (0.25).","code":false},{"id":"TECH10-W18-4","s":"TECH","k":"boss","src":"Q18","lv":"Written","body":[["p","The Student Council has money for ONE app. Compare the two concepts in the table below."],["table",[["","Concept A: Club Sign-up app","Concept B: School Bus Tracker app"],["Cost to build","15,000,000 VND","60,000,000 VND (includes GPS devices)"],["Cost each year","2,000,000 VND","12,000,000 VND"],["Technical needs","Works on any phone; no extra devices","GPS device on every bus; needs mobile data"],["Users","About 600 students who join clubs","About 250 students and their parents"],["Other points","Ends paper forms and long queues","Live location of children must be kept private"]]]],"prompt":"Which SOCIAL comparison is correct?","opts":["Only A raises privacy concerns, because it stores club names.","B helps parents and student safety but raises privacy concerns about children’s live location; A helps about 600 students join clubs and ends paper forms and queues.","B helps more students than A.","Neither concept has any social impact."],"ans":1,"exp":"Social comparison: safety and privacy for B; reaching many students and ending queues for A (0.25).","code":false},{"id":"TECH10-W18-5","s":"TECH","k":"boss","src":"Q18","lv":"Written","body":[["p","The Student Council has money for ONE app. Compare the two concepts in the table below."],["table",[["","Concept A: Club Sign-up app","Concept B: School Bus Tracker app"],["Cost to build","15,000,000 VND","60,000,000 VND (includes GPS devices)"],["Cost each year","2,000,000 VND","12,000,000 VND"],["Technical needs","Works on any phone; no extra devices","GPS device on every bus; needs mobile data"],["Users","About 600 students who join clubs","About 250 students and their parents"],["Other points","Ends paper forms and long queues","Live location of children must be kept private"]]]],"prompt":"Which RECOMMENDATION would earn the final mark?","opts":["Concept A, because it is cheaper to build and run, works on any phone without extra devices, and helps about 600 students.","Concept B, because it is more expensive, so it must be better.","Neither, because apps should not be compared.","Concept A, because its name is shorter."],"ans":0,"exp":"A recommendation justified by the economic, technical and social comparison (0.25). In the exam either concept can earn the mark if the comparison supports it; the other options here give no real reason.","code":false}],"stages":[{"s":"ICT","k":"mcq","items":["ICT10-Q1","ICT10-Q2","ICT10-Q3","ICT10-Q4","ICT10-Q5","ICT10-Q6","ICT10-Q7","ICT10-Q8","ICT10-Q9","ICT10-Q10","ICT10-Q11","ICT10-Q12"]},{"s":"TECH","k":"mcq","items":["TECH10-Q1","TECH10-Q2","TECH10-Q3","TECH10-Q4","TECH10-Q5","TECH10-Q6","TECH10-Q7","TECH10-Q8","TECH10-Q9","TECH10-Q10","TECH10-Q11","TECH10-Q12"]},{"s":"ICT","k":"tf","items":["ICT10-Q13a","ICT10-Q13b","ICT10-Q13c","ICT10-Q13d","ICT10-Q14a","ICT10-Q14b","ICT10-Q14c","ICT10-Q14d"]},{"s":"TECH","k":"tf","items":["TECH10-Q13a","TECH10-Q13b","TECH10-Q13c","TECH10-Q13d","TECH10-Q14a","TECH10-Q14b","TECH10-Q14c","TECH10-Q14d"]},{"s":"ICT","k":"tf","items":["ICT10-Q15a","ICT10-Q15b","ICT10-Q15c","ICT10-Q15d","ICT10-Q16a","ICT10-Q16b","ICT10-Q16c","ICT10-Q16d"]},{"s":"TECH","k":"tf","items":["TECH10-Q15a","TECH10-Q15b","TECH10-Q15c","TECH10-Q15d","TECH10-Q16a","TECH10-Q16b","TECH10-Q16c","TECH10-Q16d"]},{"s":"ICT","k":"boss","items":["ICT10-W17a-0","ICT10-W17b-1","ICT10-W17c-2","ICT10-W18a-3","ICT10-W18b-4","ICT10-W18c-5","ICT10-W19a-6","ICT10-W19b-7"]},{"s":"TECH","k":"boss","items":["TECH10-W17a-0","TECH10-W17b-1","TECH10-W17c-2","TECH10-W18-3","TECH10-W18-4","TECH10-W18-5"]}]};</script>
+<script>/* Action arena: every question is an encounter. Correct answers move / attack, wrong answers get you hit.
+   Power of moves scales with the points of the answer (streak bonus).  Shared by all grades; worlds come from THEME.action. */
+window.ActionGame = (function () {
+'use strict';
+var TAU = Math.PI * 2;
+var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mkImg(svg) { var i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); return i; }
+function rng(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+function need(x) { return Math.max(1, Math.ceil(x - 1e-9)); }
+
+/* ---------- sprites ---------- */
+function Sprite(d) { this.d = d; this.img = mkImg(d.svg); this.tints = {}; }
+Sprite.prototype.ready = function () { return this.img.complete && this.img.naturalWidth > 0; };
+Sprite.prototype.tint = function (col) {
+  if (this.tints[col]) return this.tints[col];
+  if (!this.ready()) return null;
+  var cv = document.createElement('canvas'); cv.width = Math.ceil(this.d.w * 2); cv.height = Math.ceil(this.d.h * 2);
+  var c = cv.getContext('2d'); c.drawImage(this.img, 0, 0, cv.width, cv.height);
+  c.globalCompositeOperation = 'source-atop'; c.fillStyle = col; c.fillRect(0, 0, cv.width, cv.height);
+  return (this.tints[col] = cv);
+};
+Sprite.prototype.draw = function (c, x, y, o) {
+  if (!this.ready()) return;
+  o = o || {};
+  var s = o.s || 1, w = this.d.w * s, h = this.d.h * s, ax = this.d.ax == null ? .5 : this.d.ax, ay = this.d.ay == null ? 1 : this.d.ay;
+  c.save(); c.translate(x, y);
+  if (o.rot) c.rotate(o.rot);
+  if (o.flip) c.scale(-1, 1);
+  if (o.sx || o.sy) c.scale(o.sx || 1, o.sy || 1);
+  if (o.a != null) c.globalAlpha *= clamp(o.a, 0, 1);
+  c.drawImage(this.img, -w * ax, -h * ay, w, h);
+  if (o.tint && o.tintA > 0) { var t = this.tint(o.tint); if (t) { c.globalAlpha *= clamp(o.tintA, 0, 1); c.drawImage(t, -w * ax, -h * ay, w, h); } }
+  c.restore();
+};
+
+/* ---------- background / foreground layers ---------- */
+function noise(x, seed) { return Math.sin(x * .011 + seed) * .5 + Math.sin(x * .027 + seed * 2.3) * .3 + Math.sin(x * .0053 + seed * .7) * .2; }
+var L = {
+  sky: function (g, o) { var c = g.c, gr = c.createLinearGradient(0, 0, 0, g.H); o.c.forEach(function (col, i) { gr.addColorStop(i / (o.c.length - 1), col); }); c.fillStyle = gr; c.fillRect(-20, -20, g.W + 40, g.H + 40); },
+  glow: function (g, o) { var c = g.c, x = o.x * g.W, r = c.createRadialGradient(x, o.y, 0, x, o.y, o.r); r.addColorStop(0, o.c); r.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = r; c.fillRect(0, 0, g.W, g.H); },
+  sun: function (g, o) { var c = g.c, x = o.x * g.W; L.glow(g, { x: o.x, y: o.y, r: o.r * 3, c: o.halo || 'rgba(255,230,120,.35)' }); c.fillStyle = o.c; c.beginPath(); c.arc(x, o.y, o.r, 0, TAU); c.fill(); },
+  stars: function (g, o) {
+    var c = g.c, tile = 640, off = (g.scroll * o.speed + g.t * (o.drift || 0)) % tile;
+    if (!o._p) { var R = rng(o.seed || 7); o._p = []; for (var i = 0; i < o.n; i++) o._p.push([R() * tile, R() * (o.h || g.H), R() * 1.8 + .5, R() * TAU]); }
+    c.fillStyle = o.c || '#fff';
+    for (var k = -1; k <= Math.ceil(g.W / tile); k++) o._p.forEach(function (p) {
+      var x = p[0] + k * tile - off; if (x < -4 || x > g.W + 4) return;
+      c.globalAlpha = .4 + .6 * Math.abs(Math.sin(g.t * 1.3 + p[3]));
+      if (o.streak && g.speed > 0) c.fillRect(x, p[1], p[2] + g.speed * .03 * o.speed, p[2] * .7); else c.fillRect(x, p[1], p[2], p[2]);
+    });
+    c.globalAlpha = 1;
+  },
+  clouds: function (g, o) {
+    var c = g.c, tile = 820, off = (g.scroll * o.speed + g.t * 6) % tile, R = rng(o.seed || 3);
+    if (!o._p) { o._p = []; for (var i = 0; i < (o.n || 5); i++) o._p.push([R() * tile, (o.y || 40) + R() * 50, 30 + R() * 30]); }
+    c.fillStyle = o.c || '#fff';
+    for (var k = -1; k <= Math.ceil(g.W / tile); k++) o._p.forEach(function (p) {
+      var x = p[0] + k * tile - off; if (x < -120 || x > g.W + 120) return;
+      c.beginPath(); c.ellipse(x, p[1], p[2] * 1.6, p[2] * .5, 0, 0, TAU); c.ellipse(x + p[2] * .5, p[1] - p[2] * .3, p[2] * .9, p[2] * .55, 0, 0, TAU); c.ellipse(x - p[2] * .6, p[1] - p[2] * .1, p[2] * .7, p[2] * .4, 0, 0, TAU); c.fill();
+    });
+  },
+  hills: function (g, o) {
+    var c = g.c, off = g.scroll * o.speed; c.fillStyle = o.c; c.beginPath(); c.moveTo(-10, g.H);
+    for (var x = -10; x <= g.W + 10; x += 8) {
+      var v = noise(x + off, o.seed || 1);
+      if (o.island) v = Math.max(0, v - .15) * 1.8;
+      c.lineTo(x, o.base - v * o.amp);
+    }
+    c.lineTo(g.W + 10, g.H); c.closePath(); c.fill();
+  },
+  waves: function (g, o) {
+    var c = g.c, off = g.scroll * o.speed + g.t * 30 * (o.speed || 1); c.fillStyle = o.c; c.beginPath(); c.moveTo(-10, g.H + 10);
+    for (var x = -10; x <= g.W + 10; x += 8) c.lineTo(x, o.y + Math.sin((x + off) * .045) * o.amp + Math.sin((x + off) * .013) * o.amp * .6);
+    c.lineTo(g.W + 10, g.H + 10); c.closePath(); c.fill();
+    if (o.foam) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 2; c.beginPath(); for (x = -10; x <= g.W + 10; x += 8) { var y = o.y + Math.sin((x + off) * .045) * o.amp + Math.sin((x + off) * .013) * o.amp * .6; if (x === -10) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); }
+  },
+  skyline: function (g, o) {
+    var c = g.c, tile = 1400, off = (g.scroll * o.speed) % tile;
+    if (!o._b) { var R = rng(o.seed || 11), x = 0; o._b = []; while (x < tile) { var w = 40 + R() * 70, h = o.min + R() * (o.max - o.min); o._b.push([x, w, h, Math.floor(R() * 99)]); x += w + (o.gap || 4); } }
+    for (var k = -1; k <= Math.ceil(g.W / tile); k++) o._b.forEach(function (b) {
+      var x = b[0] + k * tile - off; if (x > g.W + 10 || x + b[1] < -10) return;
+      c.fillStyle = Array.isArray(o.c) ? o.c[b[3] % o.c.length] : o.c; c.fillRect(x, o.base - b[2], b[1], b[2] + 2);
+      if (o.win) { c.fillStyle = o.win; for (var yy = o.base - b[2] + 8; yy < o.base - 8; yy += 13) for (var xx = x + 6; xx < x + b[1] - 8; xx += 11) if ((xx * 7 + yy * 3 + b[3]) % 5 > 1) c.fillRect(xx, yy, 5, 6); }
+      if (o.leds) { c.fillStyle = (b[3] % 3 && Math.sin(g.t * 4 + b[3]) > 0) ? o.leds[0] : o.leds[1]; for (yy = o.base - b[2] + 10; yy < o.base - 6; yy += 16) c.fillRect(x + b[1] - 10, yy, 4, 4); }
+    });
+  },
+  bricks: function (g, o) {
+    var c = g.c, off = (g.scroll * o.speed) % 64; c.fillStyle = o.c; c.fillRect(0, 0, g.W, o.h);
+    c.strokeStyle = o.line; c.lineWidth = 3;
+    for (var y = 0, r = 0; y < o.h; y += 28, r++) { c.beginPath(); c.moveTo(0, y); c.lineTo(g.W, y); c.stroke(); for (var x = -64 - off + (r % 2) * 32; x < g.W + 64; x += 64) { c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 28); c.stroke(); } }
+  },
+  torches: function (g, o) {
+    var c = g.c, sp = o.every || 380, off = (g.scroll * o.speed) % sp;
+    for (var x = -off + 120; x < g.W + 60; x += sp) {
+      var r = c.createRadialGradient(x, o.y - 18, 0, x, o.y - 18, 80); r.addColorStop(0, 'rgba(255,170,60,.35)'); r.addColorStop(1, 'rgba(255,170,60,0)'); c.fillStyle = r; c.fillRect(x - 80, o.y - 98, 160, 160);
+      c.fillStyle = '#5a3a1a'; c.fillRect(x - 4, o.y, 8, 26); c.fillStyle = '#4a4a4a'; c.fillRect(x - 10, o.y - 2, 20, 6);
+      var f = 1 + Math.sin(g.t * 18 + x) * .12; c.fillStyle = '#ff8c1a'; c.beginPath(); c.ellipse(x, o.y - 12 * f, 8, 15 * f, 0, 0, TAU); c.fill(); c.fillStyle = '#ffe14d'; c.beginPath(); c.ellipse(x, o.y - 8, 4, 8 * f, 0, 0, TAU); c.fill();
+    }
+  },
+  floor: function (g, o) {
+    var c = g.c; c.fillStyle = o.c; c.fillRect(-20, o.y, g.W + 40, g.H - o.y + 20);
+    if (o.top) { c.fillStyle = o.top; c.fillRect(-20, o.y, g.W + 40, 5); }
+    if (o.dash) { var sp = o.every || 70, off = (g.scroll * (o.speed || 1)) % sp; c.fillStyle = o.dash; for (var x = -off; x < g.W + sp; x += sp) c.fillRect(x, o.dy || (o.y + 22), o.dw || 34, o.dh || 4); }
+    if (o.tiles) { var t = o.tiles, off2 = (g.scroll * (o.speed || 1)) % 56; c.strokeStyle = t; c.lineWidth = 2; for (var x2 = -off2; x2 < g.W + 56; x2 += 56) { c.beginPath(); c.moveTo(x2, o.y + 5); c.lineTo(x2 - 14, g.H); c.stroke(); } }
+  },
+  grid: function (g, o) {
+    var c = g.c; c.fillStyle = o.bg; c.fillRect(-20, o.y, g.W + 40, g.H - o.y + 20); c.strokeStyle = o.c; c.lineWidth = 1.5;
+    var off = (g.scroll * .5) % 40;
+    for (var i = 0; i < 9; i++) { var p = ((i * 40 + off) % 360) / 360, y = o.y + Math.pow(p, 1.8) * (g.H - o.y); c.globalAlpha = .25 + p * .6; c.beginPath(); c.moveTo(0, y); c.lineTo(g.W, y); c.stroke(); }
+    c.globalAlpha = .45; var vx = g.W * .5, sp2 = 70, off2 = (g.scroll * 1.6) % sp2;
+    for (var x = -g.W - off2; x < g.W * 2; x += sp2) { c.beginPath(); c.moveTo(vx + (x - vx) * .25, o.y); c.lineTo(x, g.H); c.stroke(); }
+    c.globalAlpha = 1; c.fillStyle = o.edge; c.fillRect(-20, o.y - 2, g.W + 40, 3);
+  },
+  binary: function (g, o) {
+    var c = g.c; if (!o._p) { var R = rng(5); o._p = []; for (var i = 0; i < o.n; i++) o._p.push([R() * 900, R() * 400, 20 + R() * 40, R() < .5 ? '1' : '0']); }
+    c.font = 'bold 14px monospace'; c.fillStyle = o.c;
+    var off = (g.scroll * o.speed) % 900;
+    for (var k = -1; k <= Math.ceil(g.W / 900); k++) o._p.forEach(function (p, i) {
+      var x = p[0] + k * 900 - off; if (x < -10 || x > g.W + 10) return;
+      for (var j = 0; j < 5; j++) { var y = (p[1] + g.t * p[2] + j * 16) % (o.h + 80) - 40; c.globalAlpha = (.12 + j * .06) * (o.a || 1); c.fillText((i + j) % 3 ? p[3] : (p[3] === '1' ? '0' : '1'), x, y); }
+    });
+    c.globalAlpha = 1;
+  },
+  planets: function (g, o) {
+    var c = g.c, tile = 1500, off = (g.scroll * o.speed) % tile;
+    o.list.forEach(function (p) {
+      for (var k = -1; k <= Math.ceil(g.W / tile); k++) {
+        var x = p[0] + k * tile - off; if (x < -p[2] * 2 || x > g.W + p[2] * 2) continue;
+        c.fillStyle = p[3]; c.beginPath(); c.arc(x, p[1], p[2], 0, TAU); c.fill();
+        c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.arc(x + p[2] * .35, p[1] + p[2] * .25, p[2] * .85, 0, TAU); c.fill();
+        if (p[4]) { c.strokeStyle = p[4]; c.lineWidth = p[2] * .14; c.beginPath(); c.ellipse(x, p[1], p[2] * 1.7, p[2] * .4, -.3, 0, TAU); c.stroke(); }
+      }
+    });
+  },
+  pillars: function (g, o) {
+    var c = g.c, sp = o.every || 520, off = (g.scroll * o.speed) % sp; c.fillStyle = o.c;
+    for (var x = -off + 200; x < g.W + 80; x += sp) { c.fillRect(x, 0, o.w || 46, g.H); c.fillRect(x - 8, 0, (o.w || 46) + 16, 16); }
+  }
+};
+
+/* ---------- game ---------- */
+function Game(canvas, cfg, opt) {
+  var self = this;
+  this.cv = canvas; this.c = canvas.getContext('2d'); this.cfg = cfg; this.opt = opt;
+  this.H = 300; this.t = 0; this.scroll = 0; this.speed = 0; this.alive = true; this.streak = 0;
+  this.S = {}; for (var k in cfg.sprites) this.S[k] = new Sprite(cfg.sprites[k]);
+  this.ents = []; this.shots = []; this.parts = []; this.texts = []; this.fxs = []; this.tasks = [];
+  this.shake = 0; this.stopT = 0; this.flashA = 0; this.flashC = '#fff'; this.banner = null; this.emitT = 0;
+  this.n = opt.n; this.need = [need(.4 * this.n), need(.7 * this.n), need(.9 * this.n)];
+  this.hits = 0; this.bossHits = 0; this.boss = null; this.cur = null; this.pending = null; this.awaiting = false;
+  this.player = { ox: 0, oy: 0, rot: 0, flash: 0, ghost: 0, sx: 1 };
+  this.plan = this.makePlan();
+  this.resize();
+  this._rs = function () { self.resize(); }; addEventListener('resize', this._rs);
+  this.last = performance.now();
+  var loop = function (now) { if (!self.alive) return; self.frame(now); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+var P = Game.prototype;
+P.resize = function () {
+  var r = this.cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (!r.width || !r.height) return;
+  this.cv.width = Math.round(r.width * dpr); this.cv.height = Math.round(r.height * dpr);
+  this.k = r.height / this.H; this.W = r.width / this.k; this.dpr = dpr;
+  this.px = clamp(this.W * .17, 80, 200);
+  this.py = this.cfg.playerY;
+  if (this.boss && this.boss.engaged) this.boss.x = this.bossX();
+};
+P.bossX = function () { return Math.max(this.px + 300, this.W - (this.cfg.bossRight || 130)); };
+P.makePlan = function () {
+  var a = [], R = rng((this.opt.seed || 1) * 97 + 13);
+  for (var i = 0; i < this.n; i++) {
+    if (this.opt.mode === 'boss') { a.push('boss'); continue; }
+    var ob = i > 0 && R() < .42 && !(a[i - 1] === 'obstacle' && a[i - 2] === 'obstacle');
+    a.push(ob ? 'obstacle' : 'enemy');
+  }
+  return a;
+};
+P.runSpeed = function () { return 250 * (this.opt.pace || 1) * (1 + .14 * Math.min(this.streak, 5)); };
+P.destroy = function () { this.alive = false; removeEventListener('resize', this._rs); };
+
+/* tasks */
+P.tween = function (dur, fn, done, delay) { this.tasks.push({ t: -(delay || 0), dur: Math.max(dur, .0001), fn: fn, done: done }); };
+P.wait = function (delay, fn) { this.tween(.0001, null, fn, delay); };
+P.flush = function () {
+  for (var guard = 0; guard < 60 && this.tasks.length; guard++) {
+    var ts = this.tasks; this.tasks = [];
+    ts.forEach(function (k) { if (k.fn) k.fn(1); if (k.done) k.done(); });
+  }
+  var self = this;
+  this.shots.forEach(function (s) { if (s.cb) s.cb(); }); this.shots = [];
+  this.ents = this.ents.filter(function (e) { return !e.dying && !e.dead && (e.kind === 'boss' || e.x > self.px - 60 || !e.passed); });
+  this.player.ox = 0; this.player.oy = 0; this.player.rot = 0; this.player.ghost = 0;
+};
+
+/* ---------- public API ---------- */
+P.question = function (i) {
+  this.flush(); this.pending = null; this.i = i;
+  var self = this;
+  this.ents.forEach(function (e) {
+    if (e.kind === 'boss' || e.dead) return;
+    if (e.passed && e.x < self.px) return;               // already behind the player: let it scroll away
+    if (e.x > -60 && e.x < self.W + 40) for (var k = 0; k < 8; k++) self.part(e.x + rnd(-25, 25), e.y - e.d.h * .5 + rnd(-20, 20), { vx: rnd(-50, 50), vy: rnd(-70, -10), life: .5, size: rnd(6, 12), col: 'rgba(210,210,220,.6)', shape: 'smoke' });
+    e.dead = true;
+  });
+  if (this.opt.mode === 'boss') {
+    if (!this.boss) this.spawnBoss(); else this.awaiting = true;
+    this.cur = this.boss; return;
+  }
+  var kind = this.plan[i] || 'enemy', cfg = this.cfg, key;
+  if (kind === 'obstacle') key = cfg.obstacles[(i * 7 + (this.opt.seed || 0)) % cfg.obstacles.length];
+  else key = cfg.pickEnemy ? cfg.pickEnemy(this.opt.stage, i) : cfg.enemies[(i * 5 + (this.opt.seed || 0)) % cfg.enemies.length];
+  var d = cfg.sprites[key];
+  var e = { kind: kind, key: key, sp: this.S[key], d: d, x: this.W + 70, y: this.py + (d.dy || 0), s: 1, a: 1, ox: 0, oy: 0, rot: 0, flash: 0, bob: Math.random() * 6,
+    engageX: this.px + (kind === 'obstacle' ? 175 : clamp(this.W * .45, 240, 430)) };
+  this.ents.push(e); this.cur = e; this.awaiting = false; this.speed = Math.max(this.runSpeed(), (e.x - e.engageX) / 1.2);
+};
+P.resolve = function (ok, pts, streak) {
+  this.streak = ok ? streak : 0; this.awaiting = false;
+  if (!this.cur) return;
+  if (!this.cur.engaged) { this.pending = [ok, pts]; this.speed = Math.max(this.speed, this.runSpeed() * 2.6); return; }
+  this.act(ok, pts);
+};
+P.act = function (ok, pts) {
+  var e = this.cur, self = this;
+  if (ok) this.hits++;
+  if (e.kind === 'obstacle') { if (ok) this.dodge(e, pts); else this.crash(e); }
+  else if (e.kind === 'enemy') { if (ok) this.attack(e, pts, function () { self.kill(e); }); else this.enemyAtk(e, function () { self.flee(e); }); }
+  else { if (ok) this.attack(e, pts, function () { self.bossHit(); }); else this.enemyAtk(e, null, true); }
+};
+P.finale = function (correct, n, stars, done) {
+  var self = this, called = false;
+  function fin() { if (!called) { called = true; done && done(); } }
+  this.flush(); this.pending = null; this.awaiting = false; this.cur = null;
+  if (this.opt.mode === 'boss') { this.wait(.35, function () { self.outcome(stars, fin); }); return; }
+  this.speed = this.runSpeed();
+  this.wait(.5, function () {
+    self.speed = 0; self.spawnBoss(true, function () {
+      var k = 0, gap = clamp(1.6 / Math.max(1, correct), .07, .26);
+      self.text(self.px, self.py - (self.cfg.fly ? 70 : 150), correct ? correct + ' HIT COMBO!' : 'NO POWER…', 26, correct ? '#ffd34d' : '#ff4d6d', 1.2);
+      (function hit() {
+        if (k >= correct) { self.wait(.35, function () { self.outcome(stars, fin); }); return; }
+        k++; self.quickShot(self.boss, function () { self.bossHits = k; self.phaseCheck(k); });
+        self.wait(gap, hit);
+      })();
+    });
+  });
+  setTimeout(fin, 9000);
+};
+
+/* ---------- encounters ---------- */
+P.spawnBoss = function (finale, cb) {
+  var self = this, key = this.cfg.boss(this.opt.stage), d = this.cfg.sprites[key];
+  var b = { kind: 'boss', key: key, sp: this.S[key], d: d, x: this.W + 220, y: this.py + (d.dy || 0), s: 1, a: 1, ox: 0, oy: 0, rot: 0, flash: 0, bob: 0, engaged: false, rage: 0 };
+  this.boss = b; this.ents.push(b); this.bossHits = 0;
+  this.setBanner((this.cfg.bossName(this.opt.stage) || 'BOSS') + '!', '#ff4d6d');
+  var x0 = b.x, x1 = this.bossX();
+  this.tween(1.3, function (t) { b.x = lerp(x0, x1, easeOut(t)); }, function () {
+    b.engaged = true; self.shake = 10; self.roar(b);
+    if (!finale) { self.awaiting = true; if (self.pending) { var p = self.pending; self.pending = null; self.act(p[0], p[1]); } }
+    if (cb) self.wait(.5, cb);
+  });
+};
+P.roar = function (b) { for (var i = 0; i < 3; i++) this.fx({ type: 'ring', x: b.x, y: b.y - b.d.h * .5, r0: 20, r1: 160 + i * 40, dur: .7, delay: i * .12, col: 'rgba(255,255,255,.5)', w: 4 }); };
+P.dodge = function (e, pts) {
+  var self = this, p = this.player, mv = this.cfg.dodge || 'jump', dur = .8, dist = e.x - (this.px - 150);
+  this.speed = dist / dur; e.passed = true;
+  this.text(this.px, this.py - (this.cfg.fly ? 80 : 150), pick(this.cfg.dodgeWords || ['NICE!', 'CLEAN!', 'SMOOTH!']), 22, '#fff', .9);
+  this.tween(dur, function (t) {
+    var a = Math.sin(t * Math.PI);
+    if (mv === 'jump') { p.oy = -a * 105; p.rot = (t - .5) * .35; }
+    else if (mv === 'roll') { p.oy = -a * 85; p.rot = t * TAU; }
+    else if (mv === 'phase') { p.ghost = a; p.oy = -a * 30; if (Math.random() < .5) self.part(self.px + rnd(-30, 30), self.py - rnd(10, 90), { vx: -80, vy: 0, life: .4, size: 4, col: self.cfg.aura, shape: 'r' }); }
+  }, function () { p.oy = 0; p.rot = 0; p.ghost = 0; self.speed = 0; self.text(self.px + 40, self.py - (self.cfg.fly ? 60 : 120), '+' + pts, 20, '#ffd34d', 1); self.sparkle(self.px, self.py - 60, 12); });
+};
+P.crash = function (e) {
+  var self = this, dur = .38, dist = e.x - (this.px + (e.d.hitDx || 45));
+  this.speed = dist / dur;
+  this.wait(dur, function () {
+    self.speed = 0; e.dead = true; e.passed = true;
+    self.debris(e.x, e.y - e.d.h * .4, e.d.debris || '#888', 22); self.hurt();
+    self.text(self.px, self.py - (self.cfg.fly ? 70 : 140), 'CRASH!  −1 ❤', 22, '#ff4d6d', 1.1);
+  });
+};
+P.hurt = function () {
+  var p = this.player, self = this;
+  p.flash = 1; this.shake = 14; this.stopT = .07; this.flashA = .35; this.flashC = '#ff2b2b'; this.snd('boom');
+  this.tween(.45, function (t) { p.ox = -38 * Math.sin(t * Math.PI) * (1 - t * .3); p.rot = -.18 * Math.sin(t * Math.PI); }, function () { p.ox = 0; p.rot = 0; });
+  for (var i = 0; i < 10; i++) this.part(this.px + rnd(-20, 20), this.py - rnd(20, 90), { vx: rnd(-160, 40), vy: rnd(-200, -40), g: 500, life: .6, size: rnd(2, 5), col: '#ff4d6d', shape: 'c' });
+  void self;
+};
+P.muzzle = function () { var m = this.cfg.muzzle || [50, -50]; return [this.px + this.player.ox + m[0], this.py + this.player.oy + m[1]]; };
+P.target = function (e) { return [e.x + e.ox, e.y + e.oy - e.d.h * ((e.d.ay == null ? 1 : e.d.ay) - .5) + (e.d.hy || 0)]; };
+P.attack = function (e, pts, onHit) {
+  var self = this, power = 1 + clamp((pts - 100) / 100, 0, 1), count = pts >= 180 ? 3 : pts >= 140 ? 2 : 1, style = this.cfg.attack, done = 0;
+  var tg = this.target(e);
+  function landed(j) {
+    var big = j === count - 1;
+    e.flash = 1; self.stopT = .05; self.shake = Math.max(self.shake, 4 + 3 * power); self.snd('hit');
+    self.boom(tg[0] + rnd(-14, 14), tg[1] + rnd(-14, 14), power * (big ? 1.2 : .8));
+    if (big) {
+      self.text(tg[0], tg[1] - 40, '−' + pts, 22 + 10 * (power - 1), '#ffd34d', 1.1);
+      if (count > 1) self.text(tg[0], tg[1] - 70, count + 'x COMBO!', 16, '#fff', 1);
+      onHit && onHit();
+    }
+  }
+  if (style === 'slash') {
+    var p = this.player, reach = Math.max(0, e.x - this.px - 70);
+    this.tween(.18, function (t) { p.ox = reach * easeOut(t); p.rot = .1 * t; }, function () {
+      for (var j = 0; j < count; j++) (function (j) {
+        self.wait(j * .14, function () {
+          self.fx({ type: 'slash', x: e.x - 10, y: tg[1], r: 55 + 10 * power, a0: j % 2 ? 2.2 : -1.0, a1: j % 2 ? -.6 : 1.6, dur: .16, col: self.cfg.slashCol || '#fff', w: 7 + 3 * power });
+          landed(j);
+        });
+      })(j);
+      self.wait(count * .14 + .1, function () { self.tween(.22, function (t) { p.ox = reach * (1 - easeOut(t)); p.rot = .1 * (1 - t); }, function () { p.ox = 0; p.rot = 0; }); });
+    });
+    return;
+  }
+  for (var j = 0; j < count; j++) (function (j) {
+    self.wait(j * .16, function () {
+      var m = self.muzzle();
+      if (style === 'cannon') {
+        for (var s = 0; s < 6; s++) self.part(m[0], m[1], { vx: rnd(20, 120), vy: rnd(-60, 20), life: .6, size: rnd(5, 10), col: 'rgba(230,230,230,.8)', shape: 'smoke' });
+        self.shot({ x0: m[0], y0: m[1], x1: tg[0], y1: tg[1], dur: .45, arc: 70, r: 6 + 2 * power, col: self.cfg.shotCol || '#222', trail: 'smoke', cb: function () { landed(j); } });
+      } else if (style === 'throw') {
+        self.shot({ x0: m[0], y0: m[1], x1: tg[0], y1: tg[1], dur: .5, arc: 90, r: 9 + 2 * power, col: self.cfg.shotCol || '#ffd34d', spin: true, trail: 'spark', cb: function () { landed(j); } });
+      } else {
+        var zig = style === 'zap';
+        self.fx({ type: 'beam', x0: m[0], y0: m[1], x1: tg[0], y1: tg[1] + rnd(-10, 10), w: (zig ? 4 : 5) * power, col: self.cfg.beamCol || '#4cf0ff', dur: .18, zig: zig });
+        self.wait(.06, function () { landed(j); });
+      }
+    });
+  })(j);
+};
+P.quickShot = function (e, cb) {
+  var self = this, tg = this.target(e), m = this.muzzle(), style = this.cfg.attack;
+  function land() { e.flash = 1; self.shake = Math.max(self.shake, 5); self.snd('hit'); self.boom(tg[0] + rnd(-30, 30), tg[1] + rnd(-30, 30), .7); self.text(tg[0] + rnd(-40, 40), tg[1] - 30 + rnd(-20, 20), '−' + (100 + Math.round(Math.random() * 80)), 16, '#ffd34d', .7); cb && cb(); }
+  if (style === 'slash') { this.fx({ type: 'slash', x: e.x - 10, y: tg[1] + rnd(-30, 30), r: 70, a0: Math.random() < .5 ? -1 : 2.2, a1: Math.random() < .5 ? 1.6 : -.6, dur: .12, col: this.cfg.slashCol || '#fff', w: 8 }); land(); }
+  else if (style === 'cannon' || style === 'throw') this.shot({ x0: m[0], y0: m[1], x1: tg[0] + rnd(-20, 20), y1: tg[1] + rnd(-20, 20), dur: .22, arc: 30, r: 7, col: this.cfg.shotCol || '#222', spin: style === 'throw', cb: land });
+  else { this.fx({ type: 'beam', x0: m[0], y0: m[1], x1: tg[0] + rnd(-20, 20), y1: tg[1] + rnd(-25, 25), w: 4, col: this.cfg.beamCol || '#4cf0ff', dur: .12, zig: style === 'zap' }); land(); }
+};
+P.kill = function (e) {
+  var self = this, how = e.d.death || this.cfg.death || 'poof', tg = this.target(e);
+  e.dying = true; this.coins(tg[0], tg[1], 7);
+  if (how === 'sink') { this.tween(1.1, function (t) { e.rot = -.6 * t; e.oy = 70 * t; e.a = 1 - t; if (Math.random() < .3) self.part(e.x + rnd(-40, 40), self.py, { vx: rnd(-40, 40), vy: rnd(-160, -60), g: 400, life: .5, size: rnd(2, 4), col: '#e8f7ff', shape: 'c' }); }, function () { e.dead = true; }); }
+  else if (how === 'explode') { this.boom(tg[0], tg[1], 1.8); this.fx({ type: 'ring', x: tg[0], y: tg[1], r0: 10, r1: 120, dur: .45, col: this.cfg.aura || '#fff', w: 5 }); this.debris(tg[0], tg[1], e.d.debris || '#999', 26); e.dead = true; }
+  else if (how === 'tumble') { this.tween(.9, function (t) { e.ox = 260 * t; e.oy = -160 * t + 260 * t * t; e.rot = 7 * t; e.a = 1 - t * t; }, function () { e.dead = true; }); }
+  else { for (var i = 0; i < 16; i++) this.part(tg[0] + rnd(-30, 30), tg[1] + rnd(-30, 30), { vx: rnd(-60, 60), vy: rnd(-90, -10), life: .8, size: rnd(8, 16), col: 'rgba(200,200,210,.7)', shape: 'smoke' }); this.tween(.45, function (t) { e.a = 1 - t; e.sy = 1 - .5 * t; }, function () { e.dead = true; }); }
+};
+P.flee = function (e) {
+  var self = this; e.dying = true;
+  this.text(e.x, e.y - e.d.h, 'ESCAPED', 14, '#ddd', .8);
+  this.tween(.7, function (t) { e.ox = 340 * t * t; e.a = 1 - t; }, function () { e.dead = true; void self; });
+};
+P.enemyAtk = function (e, after, isBoss) {
+  var self = this, style = e.d.atk || (isBoss ? this.cfg.bossAtk : this.cfg.enemyAtk) || 'lunge', tg = this.target(e);
+  var me = [this.px + 10, this.py - (this.cfg.fly ? 0 : 55)];
+  function hit() { self.hurt(); self.text(self.px, self.py - (self.cfg.fly ? 70 : 140), '−1 ❤', 24, '#ff4d6d', 1); if (after) self.wait(.35, after); }
+  if (style === 'cannon') {
+    this.shot({ x0: tg[0] - 40, y0: tg[1], x1: me[0], y1: me[1], dur: .5, arc: 70, r: 7, col: e.d.shotCol || '#222', trail: 'smoke', cb: function () { self.boom(me[0], me[1], 1); hit(); } });
+  } else if (style === 'beam') {
+    this.fx({ type: 'beam', x0: tg[0] - 20, y0: tg[1], x1: me[0], y1: me[1], w: 2, col: 'rgba(255,255,255,.5)', dur: .3 });
+    this.wait(.3, function () { self.fx({ type: 'beam', x0: tg[0] - 20, y0: tg[1], x1: me[0], y1: me[1], w: isBoss ? 16 : 8, col: e.d.beamCol || self.cfg.enemyBeam || '#ff2bd6', dur: .3 }); self.boom(me[0], me[1], 1); hit(); });
+  } else if (style === 'fire') {
+    this.tween(.65, function (t) { for (var k = 0; k < 3; k++) self.part(tg[0] - e.d.w * .3, tg[1] + 10, { vx: rnd(-520, -380), vy: rnd(-60, 60), life: .55, size: rnd(6, 14), col: Math.random() < .5 ? '#ff8c1a' : '#ffd34d', shape: 'c', grow: 2 }); }, null);
+    this.wait(.4, hit);
+  } else if (style === 'swarm') {
+    for (var i = 0; i < 16; i++) (function (i) { self.wait(i * .025, function () { self.shot({ x0: tg[0] + rnd(-20, 20), y0: tg[1] + rnd(-20, 20), x1: me[0] + rnd(-15, 15), y1: me[1] + rnd(-25, 25), dur: .45, arc: rnd(-60, 60), r: 4, col: e.d.swarmCol || self.cfg.enemyBeam || '#ff2bd6', cb: i === 15 ? hit : null }); }); })(i);
+  } else {
+    var reach = (e.x - this.px) - 80;
+    this.tween(.42, function (t) { e.ox = -reach * Math.sin(t * Math.PI); if (e.d.fly) e.oy = 40 * Math.sin(t * Math.PI); }, function () { e.ox = 0; e.oy = 0; });
+    this.wait(.21, function () { self.fx({ type: 'slash', x: self.px + 20, y: self.py - 60, r: 45, a0: -2.4, a1: -.6, dur: .15, col: '#ff4d6d', w: 6 }); hit(); });
+  }
+};
+P.bossHit = function () { this.bossHits = this.hits; this.phaseCheck(this.hits); this.boss.flash = 1; };
+P.phaseCheck = function (h) {
+  var st = this.need.filter(function (x) { return h >= x; }).length, b = this.boss;
+  if (!b) return;
+  if (st > (b.rage || 0)) {
+    b.rage = st; this.shake = 16; this.stopT = .1; this.flashA = .4; this.flashC = '#fff'; this.snd('boom');
+    var tg = this.target(b); this.boom(tg[0], tg[1], 2.2); this.debris(tg[0], tg[1], b.d.debris || '#999', 20);
+    this.setBanner(Array(st + 1).join('★') + (st >= 3 ? '  FINAL PHASE BROKEN!' : '  PHASE BROKEN!'), '#ffd34d');
+  }
+};
+P.outcome = function (stars, done) {
+  var self = this, b = this.boss;
+  if (!b) { done(); return; }
+  var tg = this.target(b);
+  if (stars >= 3) {
+    this.setBanner('PERFECT VICTORY! ★★★', '#ffd34d', 2.2);
+    for (var i = 0; i < 6; i++) (function (i) { self.wait(i * .15, function () { self.boom(tg[0] + rnd(-60, 60), tg[1] + rnd(-60, 60), 1.8); self.shake = 12; }); })(i);
+    this.wait(.9, function () { self.debris(tg[0], tg[1], b.d.debris || '#999', 40); self.coins(tg[0], tg[1], 20); b.dead = true; });
+    this.wait(2, done);
+  } else if (stars >= 1) {
+    this.setBanner('VICTORY! ' + Array(stars + 1).join('★') + ' — boss fled', '#ffd34d', 2.2);
+    this.boom(tg[0], tg[1], 1.4); b.dying = true;
+    this.tween(1, function (t) { b.ox = 360 * t * t; b.oy = b.d.fly ? -80 * t : 0; b.a = 1 - t; }, function () { b.dead = true; });
+    this.wait(2, done);
+  } else {
+    this.setBanner('DEFEATED… try again!', '#ff4d6d', 2.2);
+    this.enemyAtk(b, null, true);
+    this.wait(2, done);
+  }
+};
+P.snd = function (k) { if (this.opt.sfx) try { this.opt.sfx(k); } catch (e) { } };
+P.overtime = function () {
+  var e = this.cur; this.awaiting = true; this.setBanner('TIME UP!', '#ff4d6d', 1.1);
+  if (!e || e.dying || e.dead || e.kind === 'obstacle' || !e.engaged) { this.hurt(); this.text(this.px, this.py - (this.cfg.fly ? 70 : 140), '\u22121 \u2764', 24, '#ff4d6d', 1); return; }
+  this.enemyAtk(e, null, e.kind === 'boss');
+};
+P.setBanner = function (text, col, dur) { this.banner = { text: text, col: col, t: 0, dur: dur || 1.5 }; };
+
+/* ---------- effects ---------- */
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+P.part = function (x, y, o) { if (REDUCED && this.parts.length > 40) return; o.x = x; o.y = y; o.t = 0; o.vx = o.vx || 0; o.vy = o.vy || 0; o.rot = Math.random() * TAU; this.parts.push(o); };
+P.text = function (x, y, txt, size, col, dur) { this.texts.push({ x: x, y: y, txt: txt, size: size, col: col, t: 0, dur: dur || 1 }); };
+P.fx = function (o) { o.t = -(o.delay || 0); this.fxs.push(o); };
+P.shot = function (o) { o.t = 0; this.shots.push(o); };
+P.boom = function (x, y, p) {
+  p = p || 1; var cols = this.cfg.boomCols || ['#fff3b0', '#ffb703', '#fb5607', '#ffffff'];
+  for (var i = 0; i < 14 * p; i++) { var a = Math.random() * TAU, v = rnd(80, 300) * p; this.part(x, y, { vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.25, .5), size: rnd(2, 5) * p, col: pick(cols), shape: 'spark', drag: 3 }); }
+  for (i = 0; i < 5 * p; i++) this.part(x + rnd(-10, 10), y + rnd(-10, 10), { vx: rnd(-40, 40), vy: rnd(-60, 0), life: rnd(.4, .8), size: rnd(8, 16) * p, col: 'rgba(120,120,130,.55)', shape: 'smoke' });
+  this.fx({ type: 'ring', x: x, y: y, r0: 4, r1: 40 * p, dur: .25, col: 'rgba(255,255,255,.9)', w: 4 });
+};
+P.debris = function (x, y, col, n) { for (var i = 0; i < n; i++) this.part(x, y, { vx: rnd(-260, 260), vy: rnd(-320, -60), g: 700, life: rnd(.6, 1.1), size: rnd(3, 8), col: col, shape: 'r', vr: rnd(-10, 10) }); };
+P.coins = function (x, y, n) { for (var i = 0; i < n; i++) this.part(x, y, { vx: rnd(-160, 160), vy: rnd(-380, -180), g: 650, life: 1.1, size: 6, col: '#ffc61a', shape: 'coin' }); };
+P.sparkle = function (x, y, n) { for (var i = 0; i < n; i++) this.part(x + rnd(-40, 40), y + rnd(-40, 40), { vx: 0, vy: rnd(-60, -20), life: .7, size: rnd(2, 4), col: this.cfg.aura || '#fff', shape: 'star' }); };
+
+/* ---------- loop ---------- */
+P.frame = function (now) {
+  var dt = Math.min(.05, (now - this.last) / 1000); this.last = now;
+  if (!this.W) { this.resize(); if (!this.W) return; }
+  if (this.stopT > 0) { this.stopT -= dt; this.draw(); return; }
+  this.update(dt); this.draw();
+};
+P.update = function (dt) {
+  var self = this; this.t += dt;
+  var ts = this.tasks.slice();
+  ts.forEach(function (k) {
+    k.t += dt; if (k.t < 0) return;
+    var p = Math.min(1, k.t / k.dur); if (k.fn) k.fn(p);
+    if (p >= 1) { var i = self.tasks.indexOf(k); if (i >= 0) self.tasks.splice(i, 1); if (k.done) k.done(); }
+  });
+  var mv = this.speed * dt; this.scroll += mv;
+  this.ents.forEach(function (e) {
+    if (e.kind !== 'boss' || !e.engaged) { if (!(e.kind === 'boss' && !e.engaged)) e.x -= mv; }
+    if (e.flash > 0) e.flash = Math.max(0, e.flash - dt * 4);
+  });
+  var c = this.cur;
+  if (c && c.kind !== 'boss' && !c.engaged && !c.passed && c.x <= c.engageX) {
+    c.x = c.engageX; c.engaged = true; this.speed = 0;
+    if (this.pending) { var p = this.pending; this.pending = null; this.act(p[0], p[1]); } else this.awaiting = true;
+  }
+  this.ents = this.ents.filter(function (e) { return !e.dead && e.x > -260; });
+  this.shots = this.shots.filter(function (s) {
+    s.t += dt; var p = Math.min(1, s.t / s.dur);
+    s.x = lerp(s.x0, s.x1, p); s.y = lerp(s.y0, s.y1, p) - Math.sin(p * Math.PI) * (s.arc || 0);
+    if (s.trail === 'smoke' && Math.random() < .5) self.part(s.x, s.y, { vx: 0, vy: -10, life: .35, size: 4, col: 'rgba(220,220,220,.6)', shape: 'smoke' });
+    if (s.trail === 'spark' && Math.random() < .7) self.part(s.x, s.y, { vx: rnd(-30, 30), vy: rnd(-30, 30), life: .3, size: 2, col: self.cfg.aura || '#fff', shape: 'star' });
+    if (p >= 1) { if (s.cb) s.cb(); return false; } return true;
+  });
+  this.parts = this.parts.filter(function (q) {
+    q.t += dt; if (q.t >= q.life) return false;
+    if (q.drag) { q.vx *= 1 - q.drag * dt; q.vy *= 1 - q.drag * dt; }
+    q.vy += (q.g || 0) * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.rot += (q.vr || 0) * dt; return true;
+  });
+  this.texts = this.texts.filter(function (x) { x.t += dt; x.y -= 30 * dt; return x.t < x.dur; });
+  this.fxs = this.fxs.filter(function (f) { f.t += dt; return f.t < f.dur; });
+  if (this.banner) { this.banner.t += dt; if (this.banner.t > this.banner.dur) this.banner = null; }
+  this.shake = Math.max(0, this.shake - dt * 40); this.flashA = Math.max(0, this.flashA - dt * 1.6);
+  var pl = this.player; if (pl.flash > 0) pl.flash = Math.max(0, pl.flash - dt * 2.5);
+  // ambient emitters
+  this.emitT -= dt;
+  if (this.emitT <= 0) {
+    this.emitT = .05;
+    var ex = this.px + pl.ox, ey = this.py + pl.oy, cf = this.cfg;
+    if (cf.trail === 'flame') { this.part(ex + (cf.flameX || -62), ey + (cf.flameY || 0) + rnd(-4, 4), { vx: rnd(-260, -160) - this.speed * .3, vy: rnd(-20, 20), life: .35, size: rnd(4, 8), col: pick(['#ffb703', '#fb8500', '#ffd60a']), shape: 'c', grow: -1 }); }
+    else if (cf.trail === 'wake' && this.speed > 0) { this.part(ex - 50, this.py - 4, { vx: -this.speed * .6, vy: rnd(-40, -10), g: 200, life: .5, size: rnd(2, 4), col: '#ffffff', shape: 'c' }); }
+    else if (cf.trail === 'dust' && this.speed > 0 && pl.oy > -5) { this.part(ex - 20, this.py - 2, { vx: -this.speed * .4, vy: rnd(-50, -10), life: .4, size: rnd(4, 8), col: cf.dustCol || 'rgba(200,200,200,.5)', shape: 'smoke' }); }
+    if (this.streak >= 3 && this.speed > 0) this.part(this.W + 10, rnd(20, this.H - 40), { vx: -this.speed * 3, vy: 0, life: .5, size: 2, col: 'rgba(255,255,255,.6)', shape: 'line' });
+  }
+};
+P.draw = function () {
+  var c = this.c, g = this, cf = this.cfg, self = this;
+  c.setTransform(this.k * this.dpr, 0, 0, this.k * this.dpr, 0, 0);
+  c.save();
+  if (this.shake > 0 && !REDUCED) c.translate(rnd(-1, 1) * this.shake * .6, rnd(-1, 1) * this.shake * .6);
+  cf.bg.forEach(function (o) { L[o.t](g, o); });
+  // entities (back to front by x)
+  var t = this.t;
+  this.ents.forEach(function (e) {
+    if (!e.sp) return;
+    var bob = e.d.float ? Math.sin(t * 2.4 + e.bob) * 4 : (e.d.fly ? Math.sin(t * 3 + e.bob) * 7 : 0);
+    var rage = e.kind === 'boss' ? (e.rage || 0) : 0;
+    e.sp.draw(c, e.x + e.ox, e.y + e.oy + bob, { s: e.s, rot: e.rot + (e.d.float ? Math.sin(t * 1.7 + e.bob) * .05 : 0), a: e.a, flip: e.d.flip, sy: e.sy,
+      tint: e.flash > 0 ? '#ffffff' : '#ff2020', tintA: e.flash > 0 ? e.flash * .85 : rage * .12 });
+  });
+  // player
+  var pl = this.player, ps = this.S.player, run = cf.trail === 'dust' && this.speed > 0 && pl.oy > -5;
+  var pbob = cf.fly ? Math.sin(t * 2.6) * 6 : cf.trail === 'wake' ? Math.sin(t * 2.2) * 3 : (run ? -Math.abs(Math.sin(t * 14)) * 7 : Math.sin(t * 3) * 1.5);
+  var prot = pl.rot + (cf.trail === 'wake' ? Math.sin(t * 1.6) * .05 : run ? Math.sin(t * 14) * .05 : 0);
+  if (this.streak >= 3) { var ax = this.px + pl.ox, ay = this.py + pl.oy + pbob - (cf.fly ? 0 : ps.d.h * .45), rg = c.createRadialGradient(ax, ay, 0, ax, ay, 90); rg.addColorStop(0, (cf.auraRGBA || 'rgba(255,211,77,') + (.35 + .15 * Math.sin(t * 8)) + ')'); rg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = rg; c.fillRect(ax - 90, ay - 90, 180, 180); }
+  ps.draw(c, this.px + pl.ox, this.py + pl.oy + pbob, { rot: prot, a: 1 - pl.ghost * .6, tint: '#ff2020', tintA: pl.flash * .7 });
+  if (pl.ghost > .1) ps.draw(c, this.px + pl.ox - 26, this.py + pl.oy + pbob, { rot: prot, a: pl.ghost * .35, tint: cf.aura, tintA: 1 });
+  // shots
+  this.shots.forEach(function (s) {
+    c.save(); c.translate(s.x, s.y); if (s.spin) c.rotate(t * 14);
+    if (s.spin) { c.fillStyle = s.col; star(c, 0, 0, s.r, s.r * .45); c.fill(); }
+    else { c.fillStyle = s.col; c.beginPath(); c.arc(0, 0, s.r, 0, TAU); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(-s.r * .3, -s.r * .3, s.r * .35, 0, TAU); c.fill(); }
+    c.restore();
+  });
+  // fx
+  this.fxs.forEach(function (f) {
+    if (f.t < 0) return; var p = f.t / f.dur;
+    c.save(); c.globalAlpha = 1 - p; c.strokeStyle = f.col; c.lineCap = 'round';
+    if (f.type === 'ring') { c.lineWidth = f.w * (1 - p) + 1; c.beginPath(); c.arc(f.x, f.y, lerp(f.r0, f.r1, easeOut(p)), 0, TAU); c.stroke(); }
+    else if (f.type === 'slash') { c.lineWidth = f.w * (1 - p * .5); c.shadowColor = f.col; c.shadowBlur = 12; c.beginPath(); var a1 = lerp(f.a0, f.a1, Math.min(1, p * 2)); c.arc(f.x, f.y, f.r, Math.min(f.a0, a1), Math.max(f.a0, a1)); c.stroke(); }
+    else if (f.type === 'beam') {
+      c.globalAlpha = 1 - p * .7; c.shadowColor = f.col; c.shadowBlur = 16; c.lineWidth = f.w; c.beginPath(); c.moveTo(f.x0, f.y0);
+      if (f.zig) { var n = 7; for (var i = 1; i < n; i++) c.lineTo(lerp(f.x0, f.x1, i / n) + rnd(-6, 6), lerp(f.y0, f.y1, i / n) + rnd(-16, 16)); }
+      c.lineTo(f.x1, f.y1); c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = Math.max(1, f.w * .35); c.stroke();
+    }
+    c.restore();
+  });
+  // particles
+  this.parts.forEach(function (q) {
+    var p = q.t / q.life, s = q.size * (q.shape === 'smoke' ? 1 + p * 1.5 : q.grow ? Math.max(.1, 1 + q.grow * p) : 1);
+    c.globalAlpha = q.shape === 'coin' ? 1 - p * p : 1 - p; c.fillStyle = q.col;
+    if (q.shape === 'r') { c.save(); c.translate(q.x, q.y); c.rotate(q.rot); c.fillRect(-s / 2, -s / 2, s, s * .7); c.restore(); }
+    else if (q.shape === 'spark' || q.shape === 'line') { c.strokeStyle = q.col; c.lineWidth = q.shape === 'line' ? 1.5 : s * .6; c.beginPath(); c.moveTo(q.x, q.y); c.lineTo(q.x - q.vx * .04, q.y - q.vy * .04); c.stroke(); }
+    else if (q.shape === 'coin') { c.save(); c.translate(q.x, q.y); c.scale(Math.abs(Math.cos(q.t * 9)) + .15, 1); c.beginPath(); c.arc(0, 0, s, 0, TAU); c.fill(); c.fillStyle = '#fff2a8'; c.fillRect(-1.5, -s * .5, 3, s); c.restore(); }
+    else if (q.shape === 'star') { star(c, q.x, q.y, s * 1.6, s * .6); c.fill(); }
+    else { c.beginPath(); c.arc(q.x, q.y, s, 0, TAU); c.fill(); }
+  });
+  c.globalAlpha = 1;
+  (cf.fg || []).forEach(function (o) { L[o.t](g, o); });
+  // floating texts
+  this.texts.forEach(function (x) {
+    var p = x.t / x.dur, sc = p < .15 ? .6 + p / .15 * .6 : 1.2 - Math.min(.2, (p - .15)); c.save(); c.globalAlpha = p > .7 ? (1 - p) / .3 : 1;
+    c.translate(x.x, x.y); c.scale(sc, sc); c.font = '900 ' + x.size + 'px Nunito, system-ui, sans-serif'; c.textAlign = 'center';
+    c.lineWidth = 5; c.strokeStyle = 'rgba(0,0,0,.65)'; c.strokeText(x.txt, 0, 0); c.fillStyle = x.col; c.fillText(x.txt, 0, 0); c.restore();
+  });
+  c.restore();
+  // HUD inside arena: power / boss bar, prompt bubble, banner, flash
+  this.drawBar(); this.drawBubble();
+  if (this.banner) {
+    var b = this.banner, p = b.t / b.dur, s = p < .12 ? .5 + p / .12 * .5 : 1; c.save(); c.globalAlpha = p > .8 ? (1 - p) / .2 : 1;
+    c.translate(this.W / 2, this.H * .42); c.scale(s, s); c.font = '900 ' + Math.min(34, this.W / 18) + 'px Nunito, system-ui, sans-serif'; c.textAlign = 'center';
+    c.lineWidth = 7; c.strokeStyle = 'rgba(0,0,0,.7)'; c.strokeText(b.text, 0, 0); c.fillStyle = b.col; c.fillText(b.text, 0, 0); c.restore();
+  }
+  if (this.flashA > 0) { c.globalAlpha = this.flashA; c.fillStyle = this.flashC; c.fillRect(0, 0, this.W, this.H); c.globalAlpha = 1; }
+  void self;
+};
+P.drawBar = function () {
+  var c = this.c, bossBar = !!this.boss && this.ents.indexOf(this.boss) >= 0, h = bossBar ? this.bossHits : this.hits, full = this.need[2];
+  var w = Math.min(280, this.W * .42), x = this.W - w - 14, y = 12;
+  c.save(); c.fillStyle = 'rgba(0,0,0,.55)'; roundRect(c, x - 8, y - 4, w + 16, 34, 10); c.fill();
+  c.font = '900 11px Nunito, system-ui, sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'left';
+  c.fillText(bossBar ? (this.cfg.bossName(this.opt.stage) || 'BOSS') : '⚡ POWER — charges the boss combo', x, y + 9);
+  var fr = clamp(h / full, 0, 1), by = y + 14;
+  c.fillStyle = 'rgba(255,255,255,.18)'; roundRect(c, x, by, w, 10, 5); c.fill();
+  c.fillStyle = bossBar ? '#ff3b5c' : (this.cfg.powerCol || '#ffd34d');
+  if (bossBar) { roundRect(c, x + w * fr, by, w * (1 - fr), 10, 5); } else roundRect(c, x, by, Math.max(0.01, w * fr), 10, 5);
+  c.fill();
+  var self = this;
+  this.need.forEach(function (n, i) {
+    var tx = x + w * (n / full), lit = h >= n; c.font = '900 14px system-ui, sans-serif'; c.textAlign = 'center';
+    c.fillStyle = lit ? '#ffd34d' : 'rgba(255,255,255,.45)'; c.fillText('★', Math.min(tx, x + w - 4), by + 23 > y + 30 ? by + 9 : by + 9);
+    void i; void self;
+  });
+  c.restore();
+};
+P.drawBubble = function () {
+  if (!this.awaiting || !this.cur || this.cur.dying) return;
+  var e = this.cur, c = this.c, verb = (this.cfg.verbs || {})[e.kind] || 'Answer to act!', tg = this.target(e);
+  var y = Math.max(66, tg[1] - (e.d.h * .55) - 18), x = clamp(e.x, 90, this.W - 90), pulse = 1 + Math.sin(this.t * 6) * .04;
+  c.save(); c.translate(x, y); c.scale(pulse, pulse); c.font = '900 13px Nunito, system-ui, sans-serif'; c.textAlign = 'center';
+  var w = c.measureText(verb).width + 20; c.fillStyle = 'rgba(255,255,255,.95)'; roundRect(c, -w / 2, -14, w, 26, 13); c.fill();
+  c.beginPath(); c.moveTo(-6, 12); c.lineTo(6, 12); c.lineTo(0, 20); c.fill(); c.fillStyle = '#1b1f3b'; c.fillText(verb, 0, 4); c.restore();
+};
+function roundRect(c, x, y, w, h, r) { r = Math.min(r, h / 2, w / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function star(c, x, y, r1, r2) { c.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? r2 : r1; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); }
+
+Game.svg = function (vb, inner) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '">' + inner + '<\/svg>'; };
+return Game;
+})();
+</script>
 <script>window.THEME = (function () {
 var PAL = ['#2d6cdf', '#ff5a5f', '#00b894', '#fdcb6e', '#6c5ce7', '#00cec9', '#e17055', '#0984e3'];
 function bulb(mood) {
@@ -219,7 +824,7 @@ var css = '' +
 var T = {
   id: 'g10', title: 'Startup Tycoon', tagline: 'Grow your tech startup from a garage idea to IPO. Every right answer builds your city!',
   startLabel: 'Launch Startup', mapTitle: '📈 Growth Roadmap', mapHint: 'Climb the roadmap from Garage to IPO. The last two milestones are Boss pitches (written questions).',
-  currency: 'Valuation', currencyIcon: '💰', stageWord: 'Milestone', comboWord: 'DEAL STREAK', lives: 0, mapUp: true,
+  currency: 'Valuation', currencyIcon: '💰', stageWord: 'Milestone', comboWord: 'DEAL STREAK', lives: 3, livesIcon: '\u2764\uFE0F', koTitle: 'Out of runway!', koText: '3 setbacks in a row. Raise new funding and keep going?', reviveLabel: '\uD83D\uDCB8 New funding', mapUp: true,
   lifeline: { name: 'Mentor Tip', icon: '💡' },
   stageNames: ['Garage Idea', 'First Prototype', 'Seed Round', 'Beta Launch', 'Series A', 'Global Expansion', 'Investor Pitch', 'IPO Day'],
   bossIntro: 'BOSS PITCH! Built from the written questions. Choose the answer that would earn full marks.',
@@ -258,49 +863,72 @@ var T = {
     }
     return '<svg viewBox="-60 -60 120 120"><circle r="50" fill="' + col + '" stroke="#fff" stroke-width="6"/>' + inner + (s ? '<circle cx="34" cy="-34" r="14" fill="#fff"/><path d="M27 -34 l5 5 9 -10" stroke="#00b894" stroke-width="4" fill="none" stroke-linecap="round"/>' : '') + '<\/svg>';
   },
-  scene: (function () {
-    var root, n, W, slotW, users;
+  action: (function () {
+    var S = window.ActionGame.svg;
+    var board = '<rect x="-50" y="58" width="100" height="9" rx="4" fill="#2d3436"/><circle cx="-30" cy="72" r="7" fill="#ff5a5f"/><circle cx="30" cy="72" r="7" fill="#ff5a5f"/>';
+    var cone = '<rect x="-26" y="-6" width="52" height="8" rx="2" fill="#2d3436"/><path d="M-20 -6 L-6 -60 L6 -60 L20 -6Z" fill="#ff7f11"/><path d="M-14 -26 h28 l-3 -10 h-22z M-9 -46 h18 l-2 -7 h-14z" fill="#fff"/>';
+    var barrier = '<rect x="-46" y="-4" width="10" height="6" fill="#2d3436"/><rect x="36" y="-4" width="10" height="6" fill="#2d3436"/><rect x="-42" y="-40" width="6" height="38" fill="#636e72"/><rect x="36" y="-40" width="6" height="38" fill="#636e72"/>' +
+      '<rect x="-52" y="-56" width="104" height="20" rx="3" fill="#fdcb6e" stroke="#2d3436" stroke-width="3"/><path d="M-40 -56 l12 20 M-16 -56 l12 20 M8 -56 l12 20 M32 -56 l12 20" stroke="#2d3436" stroke-width="7"/>';
+    var bug = '<path d="M-20 -30 Q-30 -52 -40 -50 M20 -30 Q30 -52 40 -50" stroke="#2d3436" stroke-width="4" fill="none"/>' +
+      '<g stroke="#2d3436" stroke-width="5" stroke-linecap="round"><path d="M-30 0 L-50 -10 M-30 14 L-52 18 M-26 26 L-44 40 M30 0 L50 -10 M30 14 L52 18 M26 26 L44 40"/><\/g>' +
+      '<ellipse cx="0" cy="8" rx="34" ry="30" fill="#00b894" stroke="#006b56" stroke-width="4"/><path d="M0 -22 V38" stroke="#006b56" stroke-width="3"/><circle cx="0" cy="-26" r="16" fill="#2d3436"/>' +
+      '<circle cx="-6" cy="-28" r="4" fill="#ff5a5f"/><circle cx="7" cy="-28" r="4" fill="#ff5a5f"/><text x="-16" y="16" font-size="16" font-weight="900" fill="#fff" font-family="monospace">{}<\/text>';
+    var drone = '<rect x="-56" y="-28" width="40" height="6" rx="3" fill="#636e72"/><rect x="16" y="-28" width="40" height="6" rx="3" fill="#636e72"/><path d="M-36 -22 V-8 M36 -22 V-8" stroke="#2d3436" stroke-width="4"/>' +
+      '<rect x="-34" y="-10" width="68" height="34" rx="12" fill="#b2bec3" stroke="#2d3436" stroke-width="4"/><circle cx="0" cy="7" r="10" fill="#2d3436"/><circle cx="0" cy="7" r="5" fill="#ff5a5f"/>';
+    var bear = '<circle cx="-46" cy="-112" r="16" fill="#7a4a2c"/><circle cx="46" cy="-112" r="16" fill="#7a4a2c"/><circle cx="-46" cy="-112" r="7" fill="#c08457"/><circle cx="46" cy="-112" r="7" fill="#c08457"/>' +
+      '<path d="M-62 40 Q-74 -40 -50 -70 L50 -70 Q74 -40 62 40Z" fill="#8d5a3b" stroke="#4a2c18" stroke-width="5"/>' +
+      '<path d="M-36 -10 h72 v42 h-72z" fill="#fff" stroke="#4a2c18" stroke-width="3"/><path d="M-30 -2 L-12 12 L2 4 L22 24" stroke="#e84343" stroke-width="5" fill="none"/><path d="M14 26 L26 26 L24 14Z" fill="#e84343"/>' +
+      '<ellipse cx="0" cy="-98" rx="50" ry="42" fill="#8d5a3b" stroke="#4a2c18" stroke-width="5"/><ellipse cx="0" cy="-82" rx="22" ry="15" fill="#c08457"/><ellipse cx="0" cy="-88" rx="9" ry="6" fill="#2d3436"/>' +
+      '<path d="M-30 -118 l16 7 M30 -118 l-16 7" stroke="#2d3436" stroke-width="6" stroke-linecap="round"/><circle cx="-19" cy="-104" r="6" fill="#2d3436"/><circle cx="19" cy="-104" r="6" fill="#2d3436"/>' +
+      '<path d="M-10 -74 q10 -6 20 0" stroke="#2d3436" stroke-width="3" fill="none"/><path d="M-62 -40 Q-98 -20 -88 10 M62 -40 Q98 -20 88 10" stroke="#8d5a3b" stroke-width="20" stroke-linecap="round" fill="none"/>' +
+      '<path d="M-96 6 l-6 10 M-88 10 l-2 12 M-80 8 l2 12" stroke="#f5f6fa" stroke-width="3"/>';
+    var bot = '<rect x="-6" y="-120" width="12" height="20" fill="#636e72"/><circle cx="0" cy="-124" r="8" fill="#ff5a5f"/><rect x="-56" y="-104" width="112" height="76" rx="14" fill="#636e72" stroke="#2d3436" stroke-width="5"/>' +
+      '<rect x="-42" y="-90" width="84" height="44" rx="8" fill="#2d3436"/><text x="-30" y="-58" font-size="30" font-weight="900" fill="#ffd34d" font-family="monospace">$ $<\/text>' +
+      '<rect x="-46" y="-24" width="92" height="64" rx="10" fill="#b2bec3" stroke="#2d3436" stroke-width="5"/><text x="-34" y="16" font-size="20" font-weight="900" fill="#2d3436" font-family="sans-serif">CORP<\/text>' +
+      '<rect x="-80" y="-20" width="26" height="50" rx="10" fill="#636e72"/><rect x="54" y="-20" width="26" height="50" rx="10" fill="#636e72"/>';
     return {
-      init: function (el, ctx) {
-        root = el; n = ctx.n; W = ctx.W || 800; slotW = Math.min(44, (W - 230) / n); users = 0;
-        el.innerHTML = '<svg viewBox="0 0 ' + W + ' 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g10ss" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5c8ff"/><stop offset="1" stop-color="#ffe0c2"/><\/linearGradient><\/defs>' +
-          '<rect width="' + W + '" height="170" fill="url(#g10ss)"/><g id="g10sun" style="transform:translate(40px,40px)"><circle r="18" fill="#ffd34d"/><\/g>' +
-          '<g id="g10city"><\/g><rect y="150" width="' + W + '" height="20" fill="#2d3436"/><path d="M0 160 H' + W + '" stroke="#fdcb6e" stroke-width="2" stroke-dasharray="14 10"/>' +
-          '<rect x="' + (W - 196) + '" y="16" width="180" height="64" rx="12" fill="#fff" opacity=".92"/><text x="' + (W - 182) + '" y="38" font-size="12" font-weight="800" fill="#636e72">ACTIVE USERS<\/text>' +
-          '<text id="g10users" x="' + (W - 182) + '" y="68" font-size="26" font-weight="900" fill="#2d6cdf" font-family="Sora,sans-serif">0<\/text>' +
-          '<g class="g10-fw"><g transform="translate(' + (W * .3) + ' 50)"><circle r="30" fill="none" stroke="#ff5a5f" stroke-width="4" stroke-dasharray="4 8"/><\/g><\/g>' +
-          '<g class="g10-fw" style="animation-delay:.4s"><g transform="translate(' + (W * .55) + ' 40)"><circle r="26" fill="none" stroke="#00b894" stroke-width="4" stroke-dasharray="4 8"/><\/g><\/g>' +
-          '<text class="g10-banner" id="g10ban" x="' + (W / 2) + '" y="110" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" stroke="#2d3436" stroke-width="6" paint-order="stroke" font-family="Sora,sans-serif"><\/text><\/svg>';
+      playerY: 254, trail: 'dust', dustCol: 'rgba(120,120,120,.45)', attack: 'throw', shotCol: '#ffd34d', enemyAtk: 'lunge', bossAtk: 'lunge',
+      death: 'tumble', dodge: 'jump', muzzle: [30, -62], aura: '#ffd34d', bossRight: 160, powerCol: '#00b894',
+      boomCols: ['#ffd34d', '#ff5a5f', '#2d6cdf', '#00b894', '#ffffff'],
+      verbs: { obstacle: 'Answer right to ollie over it!', enemy: 'Answer right to launch an idea!', boss: 'Answer right to win the pitch!' },
+      dodgeWords: ['OLLIE!', 'KICKFLIP!', 'SMOOTH!'],
+      sprites: {
+        player: { svg: S('-68 -78 136 160', bulb('happy') + board), w: 86, h: 101, ay: .98 },
+        cone: { svg: S('-30 -64 60 68', cone), w: 46, h: 52, ay: .97, debris: '#ff7f11' },
+        barrier: { svg: S('-56 -60 112 64', barrier), w: 92, h: 53, ay: .97, debris: '#fdcb6e', hitDx: 35 },
+        bug: { svg: S('-58 -56 116 100', bug), w: 92, h: 79, ay: .82, debris: '#00b894' },
+        drone: { svg: S('-60 -34 120 62', drone), w: 98, h: 51, ay: .5, dy: -80, fly: true, atk: 'beam', beamCol: '#ff5a5f', debris: '#b2bec3' },
+        megabot: { svg: S('-84 -134 168 178', bot), w: 175, h: 185, ay: .99, debris: '#636e72' },
+        bear: { svg: S('-104 -150 208 196', bear), w: 200, h: 188, ay: .97, debris: '#8d5a3b' }
       },
-      answer: function (ok, i, ctx) {
-        var city = root.querySelector('#g10city'), x = 16 + i * slotW, w = slotW - 6;
-        var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        if (ok) { var hgt = 46 + ((i * 47 + 13) % 70); g.innerHTML = building(x, 150, w, hgt, PAL[i % PAL.length], i, 'g10-rise'); users += 1000 + ((i * 731) % 900); }
-        else { g.innerHTML = '<g class="g10-cone"><path d="M' + (x + w / 2) + ' 118 L' + (x + w / 2 + 10) + ' 150 L' + (x + w / 2 - 10) + ' 150Z" fill="#ff7f11"/><rect x="' + (x + w / 2 - 7) + '" y="134" width="14" height="4" fill="#fff"/><\/g>'; root.classList.remove('g10-shake'); void root.offsetWidth; root.classList.add('g10-shake'); }
-        city.append(g);
-        root.querySelector('#g10users').textContent = users.toLocaleString('en-US');
-        var f = (i + 1) / n; root.querySelector('#g10sun').style.transform = 'translate(' + (40 + f * (W - 280)) + 'px,' + (40 - Math.sin(f * Math.PI) * 22) + 'px)';
-      },
-      finish: function (ctx, s) {
-        var b = root.querySelector('#g10ban');
-        if (s >= 1) { b.textContent = s === 3 ? '🔔 IPO! UNICORN!' : 'FUNDED! 🚀'; root.classList.add('g10-ipo'); }
-        else { b.textContent = 'PIVOT TIME…'; root.classList.add('g10-pivot'); }
-      }
+      obstacles: ['cone', 'barrier'], enemies: ['bug', 'drone', 'bug'],
+      boss: function (st) { return st != null && st >= 6 ? 'bear' : 'megabot'; },
+      bossName: function (st) { return st != null && st >= 6 ? 'BEAR MARKET' : 'MEGACORP BOT'; },
+      bg: [{ t: 'sky', c: ['#a5c8ff', '#ffe0c2'] }, { t: 'sun', x: .8, y: 52, r: 22, c: '#ffd34d' }, { t: 'clouds', speed: .05, y: 30, n: 4, c: 'rgba(255,255,255,.9)' },
+        { t: 'skyline', speed: .12, base: 254, min: 70, max: 160, c: '#b8c6ea', seed: 21 },
+        { t: 'skyline', speed: .4, base: 254, min: 40, max: 120, c: ['#2d6cdf', '#6c5ce7', '#00b894', '#ff5a5f', '#e17055'], win: 'rgba(255,255,255,.85)', gap: 16, seed: 8 },
+        { t: 'floor', y: 254, c: '#2d3436', top: '#636e72', dash: '#fdcb6e', every: 70, dy: 274 }]
     };
   })(),
   music: (function () {
-    var C = ['C4+E4+G4', 'B3+D4+G4', 'A3+C4+E4', 'A3+C4+F4'], R = [['C3', 'C4'], ['G2', 'G3'], ['A2', 'A3'], ['F2', 'F3']], comp = [], bass = [];
-    for (var b = 0; b < 8; b++) { var c = C[b % 4], r = R[b % 4]; comp.push(c + ' . . ' + c + ' . . ' + c + ' .'); bass.push(r[0] + ' . . ' + r[0] + ' . . ' + r[1] + ' .'); }
+    var C = ['C4+E4+G4', 'B3+D4+G4', 'A3+C4+E4', 'A3+C4+F4'], R = [['C3', 'C4'], ['G2', 'G3'], ['A2', 'A3'], ['F2', 'F3']], T3 = [['C5', 'E5', 'G5'], ['B4', 'D5', 'G5'], ['A4', 'C5', 'E5'], ['A4', 'C5', 'F5']], comp = [], bass = [], hi = [];
+    for (var b = 0; b < 8; b++) {
+      var c = C[b % 4], r = R[b % 4], t = T3[b % 4];
+      comp.push(c + ' . . ' + c + ' . . ' + c + ' .'); bass.push(r[0] + ' . . ' + r[0] + ' . . ' + r[1] + ' .');
+      [0, 1, 2, 1, 0, 1, 2, 1].forEach(function (i) { hi.push(t[i].replace(/\d/, function (d) { return +d + 1; })); });
+    }
     var mel = 'E5 - G5 - E5 D5 C5 - | D5 - - B4 - D5 G5 - | C5 - E5 - A5 - G5 E5 | F5 - - E5 - D5 C5 - | E5 - G5 - C6 - B5 G5 | A5 - G5 - D5 - - - | E5 - C5 - A4 - C5 E5 | D5 - - C5 - - . .';
+    function rep(s) { return Array(9).join(s + ' '); }
     return {
-      step: .28, vol: .5, dvol: .35,
+      step: .22, vol: .5, dvol: .36,
       tracks: [
         { seq: mel, wave: 'sine', vol: .1, s: .75, d: .1, r: .15 },
-        { seq: mel, wave: 'triangle', vol: .025, s: .6, d: .1, r: .1 },
         { seq: comp.join(' '), wave: 'triangle', vol: .045, s: .25, d: .25, r: .1, cut: 2400 },
-        { seq: bass.join(' '), wave: 'triangle', vol: .16, s: .5, d: .2 }
+        { seq: bass.join(' '), wave: 'triangle', vol: .16, s: .5, d: .2 },
+        { lvl: 2, seq: mel, wave: 'triangle', vol: .03, s: .6, d: .1, r: .1 },
+        { lvl: 3, seq: hi.join(' '), wave: 'square', vol: .016, s: .3, d: .05, cut: 3000, echo: true }
       ],
-      drums: Array(9).join('k . h . s . h k ')
+      drums: ['', rep('k . h . k . h .'), rep('k . h . s . h k'), rep('k h h h s h o k')]
     };
   })(),
   css: css
@@ -372,7 +1000,11 @@ var SFX = {
       clear: [[523, 0, .18], [659, .12, .18], [784, .24, .18], [659, .36, .14], [784, .46, .18], [1047, .58, .45]],
       fail: [[392, 0, .25], [349, .16, .25], [311, .32, .25], [262, .5, .5]],
       click: [[520, 0, .05, 'square', .05]],
-      hint: [[880, 0, .08], [1175, .06, .12]]
+      hit: [[170, 0, .07, 'square', .05], [85, .02, .12, 'sawtooth', .05]],
+      boom: [[110, 0, .2, 'sawtooth', .07], [60, .05, .3, 'square', .05]],
+      hint: [[880, 0, .08], [1175, .06, .12]],
+      tick: [[1800, 0, .03, 'square', .06]],
+      warn: [[220, 0, .25, 'sawtooth', .1], [165, .12, .35, 'sawtooth', .1]]
     }[name] || [];
     seq.forEach(function (s) { self.tone(s[0], s[1], s[2], s[3] || w, s[4]); });
   }
@@ -393,28 +1025,31 @@ function noteFreq(n) {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 var MUSIC = {
-  playing: false, timer: null, bus: null, song: null, step: 0, next: 0, rate: 1, noise: null,
+  playing: false, timer: null, bus: null, song: null, step: 0, next: 0, noise: null,
+  level: 0, base: 1, boost: 1, hurry: 1,   // intensity layers 0-3 and tempo factors (grade, stage, streak/fever, timer hurry)
   compile: function (spec) {
-    var events = [], L = 0;
+    var by = [], L = 0;
+    function toks(s) { return s.split(/\s+/).filter(function (t) { return t && t !== '|'; }); }
     spec.tracks.forEach(function (tr, ti) {
-      var toks = tr.seq.split(/\s+/).filter(function (t) { return t && t !== '|'; }), last = null;
-      toks.forEach(function (t, i) {
+      var tk = toks(tr.seq), last = null;
+      tk.forEach(function (t, i) {
         if (t === '-') { if (last) last.len++; return; }
         if (t === '.') { last = null; return; }
-        last = { at: i, len: 1, tr: ti, f: t.split('+').map(noteFreq) }; events.push(last);
+        last = { at: i, len: 1, tr: ti, f: t.split('+').map(noteFreq) }; (by[i] = by[i] || []).push(last);
       });
-      L = Math.max(L, toks.length);
+      L = Math.max(L, tk.length);
     });
-    var drums = [];
-    if (spec.drums) spec.drums.split(/\s+/).filter(function (t) { return t && t !== '|'; }).forEach(function (t, i) { if (t !== '.') drums.push({ at: i, k: t }); L = Math.max(L, i + 1); });
-    var by = []; for (var i = 0; i < L; i++) by.push([]);
-    events.forEach(function (e) { by[e.at].push(e); });
-    drums.forEach(function (d) { by[d.at].push(d); });
-    return { L: L, by: by, spec: spec };
+    var dr = Array.isArray(spec.drums) ? spec.drums : [spec.drums || ''], dby = [];
+    dr.forEach(function (s, lv) { dby[lv] = []; toks(s || '').forEach(function (t, i) { if (t !== '.') (dby[lv][i] = dby[lv][i] || []).push(t); L = Math.max(L, i + 1); }); });
+    for (var i = 0; i < L; i++) by[i] = by[i] || [];
+    return { L: L, by: by, dby: dby, spec: spec };
   },
   build: function (c) {
     if (this.bus) return;
-    this.bus = c.createGain(); this.bus.gain.value = 0.0001; this.bus.connect(c.destination);
+    this.bus = c.createGain(); this.bus.gain.value = 0.0001;
+    this.lp = c.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 18000;
+    var comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+    this.bus.connect(this.lp); this.lp.connect(comp); comp.connect(c.destination);
     var d = c.createDelay(1); d.delayTime.value = (T.music.echo || .33); var fb = c.createGain(); fb.gain.value = .35;
     var wet = c.createGain(); wet.gain.value = .45; d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(this.bus);
     this.echoIn = d;
@@ -451,14 +1086,17 @@ var MUSIC = {
     g.gain.setValueAtTime(lv, t); g.gain.exponentialRampToValueAtTime(.0001, t + dec); n.start(t); n.stop(t + dec + .02);
     if (k === 's') { var o2 = c.createOscillator(), g2 = c.createGain(); o2.type = 'triangle'; o2.frequency.value = 190; g2.gain.setValueAtTime(v * .3, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .08); o2.connect(g2); g2.connect(this.bus); o2.start(t); o2.stop(t + .1); }
   },
+  rate: function () { return Math.min(1.45, this.base * this.boost * this.hurry); },
   tick: function () {
-    var c = SFX.ctx, self = this, sd = this.song.spec.step / this.rate;
+    var c = SFX.ctx, self = this, song = this.song, sd = song.spec.step / this.rate(), lv = this.level;
+    var dl = lv; while (dl > 0 && !(song.dby[dl] && song.dby[dl].length)) dl--;
     while (this.next < c.currentTime + .15) {
-      this.song.by[this.step].forEach(function (e) {
-        if (e.k) self.drum(c, e.k, self.next);
-        else { var tr = self.song.spec.tracks[e.tr]; e.f.forEach(function (f) { if (f) self.voice(c, tr, f, self.next, e.len * sd * .95); }); }
+      song.by[this.step].forEach(function (e) {
+        var tr = song.spec.tracks[e.tr]; if ((tr.lvl || 0) > lv) return;
+        e.f.forEach(function (f) { if (f) self.voice(c, tr, f, self.next, e.len * sd * .95); });
       });
-      this.next += sd; this.step = (this.step + 1) % this.song.L;
+      var ds = song.dby[dl] && song.dby[dl][this.step]; if (ds) ds.forEach(function (k) { self.drum(c, k, self.next); });
+      this.next += sd; this.step = (this.step + 1) % song.L;
     }
   },
   start: function () {
@@ -474,7 +1112,23 @@ var MUSIC = {
     this.bus.gain.cancelScheduledValues(c.currentTime); this.bus.gain.setValueAtTime(this.bus.gain.value, c.currentTime);
     this.bus.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .3);
   },
-  setRate: function (r) { this.rate = r; }
+  /* level 0-3 = how many instrument layers play; base = tempo factor for this grade + stage */
+  set: function (level, base) { this.level = Math.max(0, Math.min(3, level)); this.base = base; this.boost = 1; this.hurry = 1; },
+  setBoost: function (b) { this.boost = b; },
+  setHurry: function (h) { this.hurry = h; },
+  muffle: function (on) { if (!this.lp || !SFX.ctx) return; var t = SFX.ctx.currentTime; this.lp.frequency.cancelScheduledValues(t); this.lp.frequency.setTargetAtTime(on ? 650 : 18000, t, .08); }
+};
+/* the "rush" curve: higher grades start faster, deeper stages add speed and layers (like PIXORA's rounds) */
+var RUSH = {
+  grade: 1 + (G.grade - 6) * .04,
+  time: 1.15 - (G.grade - 6) * .07,
+  menu: function () { MUSIC.set(0, RUSH.grade); },
+  forRun: function (cfg) {
+    var n = G.stages.length, st = cfg.stage;
+    if (cfg.kind === 'boss') return { level: 3, base: RUSH.grade * (1 + .035 * (st == null ? n : st)) * 1.05, time: RUSH.time * (1 - .035 * (st == null ? n : st)) };
+    if (st == null) return cfg.kind === 'mix' ? { level: 2, base: RUSH.grade * 1.1, time: RUSH.time * .9 } : { level: 1, base: RUSH.grade, time: RUSH.time };
+    return { level: st <= 1 ? 1 : 2, base: RUSH.grade * (1 + .035 * st), time: RUSH.time * (1 - .035 * st) };
+  }
 };
 document.addEventListener('visibilitychange', function () { if (document.hidden) MUSIC.stop(); else MUSIC.start(); });
 
@@ -518,6 +1172,7 @@ function combo(text) {
 /* ---------------- screens ---------------- */
 function show(id) {
   document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  if (id === 'title' || id === 'map' || id === 'book') RUSH.menu();
   window.scrollTo(0, 0);
 }
 function soundBtn() {
@@ -554,7 +1209,8 @@ function renderTitle() {
         h('div', { class: 'row' },
           h('button', { class: 'btn alt', onclick: quickMix }, '⚡ Quick Mix (15)'),
           h('button', { class: 'btn alt', onclick: mistakes, disabled: S.missed.length ? null : 'disabled' }, '🔁 Fix Mistakes (' + S.missed.length + ')')),
-        h('button', { class: 'btn alt', onclick: function () { renderBook(); show('book'); } }, '📖 Answer Book — all questions & answers')),
+        h('button', { class: 'btn alt', onclick: function () { renderBook(); show('book'); } }, '📖 Answer Book — all questions & answers'),
+        h('button', { class: 'btn ghost rushbtn', onclick: function () { S.relaxed = !S.relaxed; persist(); this.textContent = rushLabel(); SFX.play('click'); } }, rushLabel())),
       h('div', { class: 'stats' },
         h('span', null, '⭐ ', h('b', null, totalStars() + '/' + G.stages.length * 3)),
         h('span', null, T.currencyIcon + ' ', h('b', null, fmt(S.pts)), ' ' + T.currency),
@@ -564,6 +1220,7 @@ function renderTitle() {
         h('summary', { style: 'cursor:pointer;font-weight:800' }, 'How to play'),
         h('ul', { style: 'line-height:1.6;margin:8px 0 0;padding-left:20px' },
           h('li', null, T.howto),
+          h('li', null, 'Rush timer: every question has a countdown that gets shorter in higher stages and grades. Answer in the first half for FAST bonus points (+20/+40) and stronger attacks. If time runs out the enemy strikes first (\u22121 heart), but you can still answer. Turn it off for relaxed mode.'),
           h('li', null, 'Every question comes from your Semester 1 ICT and Technology papers. Written questions are turned into "Boss" multiple-choice questions.'),
           h('li', null, 'After each answer you see the correct answer and WHY. Read it — that is how you learn!'),
           h('li', null, 'Streaks give bonus ' + T.currency + '. Use ' + T.lifeline.icon + ' ' + T.lifeline.name + ' (2 per round) to remove two wrong answers.'),
@@ -631,7 +1288,7 @@ function stageModal(i) {
 function closeModal() { $('#modal').classList.remove('on'); }
 
 /* ---------------- runs ---------------- */
-var R = null;
+var R = null, GAMEX = null;
 function orderItems(ids, kind) {
   if (kind === 'tf') {
     var groups = [], seen = {};
@@ -656,15 +1313,16 @@ function mistakes() {
 function startRun(cfg) {
   R = { cfg: cfg, q: cfg.ids.map(function (id) { return byId[id]; }), i: 0, score: 0, streak: 0, bestStreak: 0, correct: 0, wrong: [],
     lives: T.lives || 0, ll: 2, locked: false, used: false };
-  MUSIC.setRate(cfg.kind === 'boss' ? 1.12 : 1);
-  show('play'); buildPlay(); R.W = sceneW(); T.scene.init($('#scene'), sctx()); renderQ();
+  R.rush = RUSH.forRun(cfg); MUSIC.set(R.rush.level, R.rush.base);
+  show('play'); buildPlay();
+  if (GAMEX) GAMEX.destroy();
+  GAMEX = new window.ActionGame($('#arena'), T.action, { n: R.q.length, mode: cfg.kind === 'boss' ? 'boss' : 'run', stage: cfg.stage, seed: cfg.stage == null ? 7 : cfg.stage + 1, pace: R.rush.base, sfx: function (k) { SFX.play(k); } });
+  renderQ();
 }
-function sceneW() { var s = $('#scene'); if (!s || !s.clientHeight) return 800; return Math.max(400, Math.min(1000, Math.round(170 * s.clientWidth / s.clientHeight))); }
-function sctx() { return { W: R.W, n: R.q.length, i: R.i, correct: R.correct, stage: R.cfg.stage, title: R.cfg.title, lives: R.lives, score: R.score, kind: R.cfg.kind }; }
 function buildPlay() {
   var sc = $('#play'); sc.innerHTML = '';
   sc.append(
-    h('div', { class: 'hud' },
+    h('div', { class: 'playtop' }, h('div', { class: 'hud' },
       h('button', { class: 'iconbtn', 'aria-label': 'Quit to map', title: 'Quit', onclick: function () { quitRun(false); } }, '✕'),
       h('div', { class: 'sname' }, R.cfg.title),
       h('span', { class: 'pill', id: 'hcount' }, ''),
@@ -673,7 +1331,8 @@ function buildPlay() {
       h('span', { class: 'pill', id: 'hscore' }, ''),
       soundBtn(),
       h('div', { class: 'progress' }, h('i', { id: 'hprog' }))),
-    h('div', { class: 'scene', id: 'scene' }),
+      h('div', { class: 'arena' }, h('canvas', { id: 'arena', role: 'img', 'aria-label': 'Battle arena: correct answers attack or dodge, wrong answers take a hit' })),
+      h('div', { class: 'tbar', id: 'tbar', 'aria-live': 'off' }, h('i'), h('span', { id: 'tsec' }))),
     h('div', { class: 'qcard', id: 'qcard', 'aria-live': 'polite' }));
   updHud();
 }
@@ -709,6 +1368,7 @@ function optContent(it, text) { return it.code ? h('pre', null, text) : text; }
 function renderQ() {
   var it = R.q[R.i], card = $('#qcard'); card.innerHTML = '';
   R.locked = false; R.used = false;
+  if (GAMEX) GAMEX.question(R.i);
   R.order = it.k === 'tf' ? [0, 1] : shuffle(it.opts.map(function (_, i) { return i; }));
   var opts = h('div', { class: 'opts' + (it.k === 'tf' ? ' tf' : '') });
   R.order.forEach(function (oi, di) {
@@ -726,6 +1386,50 @@ function renderQ() {
     h('div', { class: 'feedback', id: 'fb' })]);
   updHud();
   card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'pop .3s ease';
+  startTimer();
+}
+/* ---------------- rush timer ---------------- */
+function rushLabel() { return S.relaxed ? '⏱ Rush timer: OFF (relaxed mode)' : '⏱ Rush timer: ON — answer fast for bonus power'; }
+function qWords(it) {
+  var w = 0;
+  function cnt(s, k) { w += (String(s).match(/\S+/g) || []).length * (k || 1); }
+  it.body.forEach(function (b) {
+    if (b[0] === 'p') cnt(b[1]); else if (b[0] === 'code') cnt(b[1], .6);
+    else if (b[0] === 'table') b[1].forEach(function (r) { r.forEach(function (c) { cnt(c, .7); }); });
+    else if (b[0] === 'img') w += 12;
+  });
+  if (it.prompt) cnt(it.prompt);
+  if (it.k !== 'tf') it.opts.forEach(function (o) { cnt(o, it.code ? .6 : 1); });
+  return w;
+}
+function startTimer() {
+  stopTimer(); R.over = false; R.tMax = 0;
+  if (S.relaxed) { paintTimer(); return; }
+  R.tMax = Math.round(Math.max(12, Math.min(80, (9 + qWords(R.q[R.i]) * .33) * R.rush.time)));
+  R.tLeft = R.tMax; R.lastSec = R.tMax; paintTimer();
+  R.tH = setInterval(function () {
+    if (!R || R.locked || document.hidden || $('#modal').classList.contains('on')) return;
+    R.tLeft = Math.max(0, R.tLeft - .1); paintTimer();
+    var s = Math.ceil(R.tLeft);
+    if (s !== R.lastSec) { R.lastSec = s; if (s <= 5 && s > 0) { SFX.play('tick'); MUSIC.setHurry(1.1); } }
+    if (R.tLeft <= 0) overtime();
+  }, 100);
+}
+function stopTimer() { if (R && R.tH) { clearInterval(R.tH); R.tH = null; } }
+function paintTimer() {
+  var bar = $('#tbar'); if (!bar || !R) return;
+  if (S.relaxed || !R.tMax) { bar.style.display = 'none'; return; }
+  bar.style.display = '';
+  var fr = R.tLeft / R.tMax;
+  bar.firstChild.style.width = (Math.max(0, fr) * 100) + '%';
+  bar.classList.toggle('warn', fr <= .5 && fr > .25); bar.classList.toggle('danger', fr <= .25);
+  $('#tsec').textContent = R.over ? '⏱ TIME UP — you got hit first! You can still answer.' : '⏱ ' + Math.ceil(R.tLeft) + 's' + (fr > .75 ? '  ·  answer now: FAST +40' : fr > .5 ? '  ·  FAST +20' : '');
+}
+function overtime() {
+  stopTimer(); R.over = true; R.tLeft = 0; paintTimer();
+  if (T.lives) R.lives = Math.max(0, R.lives - 1);
+  SFX.play('warn'); MUSIC.setHurry(T.lives && R.lives === 1 ? 1.05 : 1); updHud();
+  if (GAMEX) GAMEX.overtime();
 }
 function lifeline() {
   if (R.locked || R.ll <= 0) return;
@@ -735,8 +1439,9 @@ function lifeline() {
   var l = $('#ll'); l.disabled = true; l.textContent = T.lifeline.icon + ' ' + T.lifeline.name + ' ×' + R.ll;
 }
 function answer(oi, btn) {
-  if (R.locked) return; R.locked = true;
+  if (R.locked) return; R.locked = true; stopTimer();
   var it = R.q[R.i], ok = oi === it.ans;
+  var tf = (!S.relaxed && !R.over && R.tMax) ? R.tLeft / R.tMax : 0, fast = tf > .75 ? 40 : tf > .5 ? 20 : 0;
   S.done++;
   var rect = btn.getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
   document.querySelectorAll('#qcard .opt').forEach(function (b) {
@@ -746,17 +1451,19 @@ function answer(oi, btn) {
   if ($('#ll')) $('#ll').disabled = true;
   if (ok) {
     R.correct++; R.streak++; R.bestStreak = Math.max(R.bestStreak, R.streak);
-    var pts = (R.used ? 50 : 100) + Math.min(R.streak - 1, 5) * 20; R.score += pts;
-    floater('+' + pts, cx, cy); FX.burst(cx, cy, 26);
+    var pts = (R.used ? 50 : 100) + Math.min(R.streak - 1, 5) * 20 + fast; R.score += pts;
+    floater('+' + pts + (fast ? ' \u26A1FAST' : ''), cx, cy); FX.burst(cx, cy, 26);
+    if (R.streak >= 5) { MUSIC.level = Math.min(3, R.rush.level + 1); MUSIC.setBoost(1.04); }
     if ([3, 5, 8, 12, 15, 20].indexOf(R.streak) >= 0) { combo(R.streak + ' ' + T.comboWord + '!'); SFX.play('combo'); } else SFX.play('good');
     var mi = S.missed.indexOf(it.id); if (mi >= 0) S.missed.splice(mi, 1);
   } else {
     R.streak = 0; R.wrong.push(it.id); if (S.missed.indexOf(it.id) < 0) S.missed.push(it.id);
     if (T.lives) R.lives = Math.max(0, R.lives - 1);
-    SFX.play('bad');
+    SFX.play('bad'); MUSIC.level = R.rush.level; MUSIC.setBoost(1);
   }
+  MUSIC.setHurry(T.lives && R.lives === 1 ? 1.05 : 1);
   persist();
-  T.scene.answer(ok, R.i, sctx());
+  if (GAMEX) GAMEX.resolve(ok, ok ? pts : 0, R.streak);
   var correctText = it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : 'ABCD'[R.order.indexOf(it.ans)] + '. ' + it.opts[it.ans];
   var last = R.i === R.q.length - 1;
   var fb = $('#fb'); fb.className = 'feedback on ' + (ok ? 'good' : 'bad'); fb.innerHTML = '';
@@ -779,20 +1486,22 @@ function next() {
   R.i++; renderQ(); window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
 }
 function knockedOut() {
-  var m = $('#modal'), box = $('.box', m); box.innerHTML = '';
+  var m = $('#modal'), box = $('.box', m); box.innerHTML = ''; MUSIC.muffle(true);
   box.append(h('div', { style: 'width:110px;height:110px;margin:0 auto', html: T.avatar('sad') }),
-    h('h3', null, T.koTitle), h('p', null, T.koText),
+    h('h3', null, T.koTitle || 'Out of hearts!'), h('p', null, T.koText || 'You lost all 3 hearts. Revive and keep going?'),
     h('div', { class: 'acts' },
-      h('button', { class: 'btn alt', onclick: function () { closeModal(); quitRun(true); } }, 'Quit'),
-      h('button', { class: 'btn', onclick: function () { closeModal(); R.lives = T.lives; R.score = Math.max(0, R.score - 300); updHud(); next(); } }, T.reviveLabel + ' (−300)')));
+      h('button', { class: 'btn alt', onclick: function () { closeModal(); MUSIC.muffle(false); quitRun(true); } }, 'Quit'),
+      h('button', { class: 'btn', onclick: function () { closeModal(); MUSIC.muffle(false); R.lives = T.lives; MUSIC.setHurry(1); R.score = Math.max(0, R.score - 300); updHud(); next(); } }, (T.reviveLabel || '❤️ Revive') + ' (−300)')));
   m.classList.add('on');
 }
 function quitRun(force) {
   if (!force && R && R.i > 0 && !confirmQuit()) return;
-  R = null; openMap();
+  stopTimer(); R = null; if (GAMEX) { GAMEX.destroy(); GAMEX = null; } openMap();
 }
 function confirmQuit() { return window.confirm('Leave this round? Your progress in this round will be lost.'); }
 function finishRun() {
+  if (R.finishing) return; R.finishing = true; stopTimer();
+  var nb = $('#nextbtn'); if (nb) nb.disabled = true;
   var n = R.q.length, acc = R.correct / n;
   var stars = acc >= .9 ? 3 : acc >= .7 ? 2 : acc >= .4 ? 1 : 0;
   var st = R.cfg.stage, isNewBest = false;
@@ -801,10 +1510,15 @@ function finishRun() {
     if (R.score > (S.best[st] || 0)) { S.best[st] = R.score; isNewBest = true; }
   }
   S.pts += R.score; persist();
-  T.scene.finish(sctx(), stars);
-  SFX.play(stars >= 1 ? 'clear' : 'fail');
-  var run = R;
-  setTimeout(function () { renderResult(run, stars, isNewBest); show('result'); if (stars >= 2) FX.rain(); }, 1100);
+  var run = R, shown = false;
+  function showRes() {
+    if (shown) return; shown = true;
+    if (GAMEX) { GAMEX.destroy(); GAMEX = null; }
+    SFX.play(stars >= 1 ? 'clear' : 'fail');
+    renderResult(run, stars, isNewBest); show('result'); MUSIC.set(stars >= 1 ? 1 : 0, RUSH.grade); if (stars >= 2) FX.rain();
+  }
+  window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+  if (GAMEX) GAMEX.finale(run.correct, n, stars, function () { setTimeout(showRes, 300); }); else setTimeout(showRes, 1100);
 }
 function renderResult(run, stars, isNewBest) {
   var sc = $('#result'); sc.innerHTML = '';
@@ -918,7 +1632,7 @@ var modal = h('div', { class: 'modal', id: 'modal', role: 'dialog', 'aria-modal'
 document.body.append(modal);
 renderTitle(); show('title');
 if (!S.musicOff) { MUSIC.start(); setTimeout(function () { if (SFX.ctx && SFX.ctx.state === 'running') document.querySelectorAll('.muhint').forEach(function (x) { x.remove(); }); }, 400); }
-window.__game = { MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) { var b = document.querySelector('#qcard .opt[data-oi="' + oi + '"]'); if (b) b.click(); }, next: next, R: function () { return R; } };
+window.__game = { X: function () { return GAMEX; }, MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) { var b = document.querySelector('#qcard .opt[data-oi="' + oi + '"]'); if (b) b.click(); }, next: next, R: function () { return R; } };
 })();
 </script>
 </body>

@@ -80,54 +80,56 @@ var T = {
       (s ? '<path d="M-18 16 l12 12 24 -28" stroke="#6dffb3" stroke-width="9" fill="none" stroke-linecap="round"/>' : '') +
       (boss ? '<path d="M-20 -46 l6 -14 8 8 6 -12 6 12 8 -8 6 14z" fill="#ffd34d" stroke="#a87a00" stroke-width="2"/>' : '') + '</svg>';
   },
-  scene: (function () {
-    var root, n, W, hx, mx;
-    function anim(el, frames, dur, delay) { if (el.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate(frames, { duration: dur, delay: delay || 0, easing: 'ease-in-out' }); }
+  action: (function () {
+    var S = window.ActionGame.svg;
+    var crown = '<path d="M-26 -82 l8 -20 10 12 8 -18 8 18 10 -12 8 20z" fill="#ffd34d" stroke="#a87a00" stroke-width="3"/><circle cx="0" cy="-92" r="4" fill="#e63946"/>';
+    var spikes = '<rect x="-56" y="-6" width="112" height="10" rx="3" fill="#4a4152"/>' + (function () { var s = ''; for (var x = -48; x <= 48; x += 16) s += '<path d="M' + (x - 7) + ' -6 L' + x + ' -40 L' + (x + 7) + ' -6Z" fill="#c9d1dc" stroke="#6b7a99" stroke-width="2"/>'; return s; })();
+    var boulder = '<path d="M-34 30 Q-44 -6 -20 -30 Q6 -44 30 -24 Q46 -2 36 30Z" fill="#7a7080" stroke="#3f3846" stroke-width="4"/><path d="M-14 -16 l10 6 M10 4 l12 4 M-20 10 l8 -4" stroke="#3f3846" stroke-width="3"/>';
+    var VB = '-72 -110 144 170', key = ['slime', 'bat', 'skeleton', 'goblin', 'golem', 'dragon', 'lich'];
+    var names = ['KING SLIME', 'BAT LORD', 'SKELETON KING', 'GOBLIN CHIEF', 'STONE GOLEM', 'RED DRAGON', 'THE LICH'];
+    var foot = { slime: 40, bat: 12, skeleton: 48, goblin: 50, golem: 40, dragon: 44, lich: 50 };
+    var spr = {
+      player: { svg: S('-50 -122 94 166', knightFull()), w: 74, h: 130, ay: .975 },
+      spikes: { svg: S('-60 -44 120 50', spikes), w: 100, h: 42, ay: .9, debris: '#9aa5ad', hitDx: 30 },
+      boulder: { svg: S('-48 -48 96 82', boulder), w: 72, h: 62, ay: .95, debris: '#7a7080' }
+    };
+    key.forEach(function (k) {
+      var ay = (foot[k] + 110) / 170;
+      spr[k] = { svg: S(VB, M[k]), w: 112, h: 132, ay: ay, debris: { slime: '#5bd16b', bat: '#6a3fb5', skeleton: '#f1ede0', goblin: '#8cc152', golem: '#8e9aa6', dragon: '#d7263d', lich: '#3c1f6e' }[k] };
+      spr['king_' + k] = { svg: S(VB, M[k] + (k === 'lich' ? '' : crown)), w: 190, h: 224, ay: ay, debris: spr[k].debris };
+    });
+    spr.bat.fly = true; spr.bat.dy = -70; spr.king_bat.fly = true; spr.king_bat.dy = -40;
+    spr.king_dragon.atk = 'fire'; spr.king_dragon.w = 230; spr.king_dragon.h = 271;
+    spr.king_lich.atk = 'beam'; spr.king_lich.beamCol = '#6dffb3';
     return {
-      init: function (el, ctx) {
-        root = el; n = ctx.n; W = ctx.W || 800; hx = Math.max(80, W * .16); mx = W - 150;
-        var m = M[ORDER[(ctx.stage == null ? (ctx.kind === 'mistakes' ? 6 : 3) : ctx.stage) % ORDER.length]];
-        el.innerHTML = '<svg viewBox="0 0 ' + W + ' 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' + bricks + '</defs>' +
-          '<rect width="' + W + '" height="170" fill="url(#g8br)"/>' + torch(W * .4, 50) + torch(W * .6, 50) +
-          '<rect y="140" width="' + W + '" height="30" fill="#1f1a26"/><path d="M0 140 H' + W + '" stroke="#4d4459" stroke-width="4"/>' +
-          '<g id="g8hero" transform="translate(' + hx + ' 118)"><g id="g8heroin"><g transform="scale(.62)">' + knightFull() + '</g></g></g>' +
-          '<g id="g8mon" transform="translate(' + mx + ' 112)"><g id="g8monin" style="transform-box:fill-box;transform-origin:center"><g class="g8-idle"><g transform="scale(.62)">' + m + '</g></g></g></g>' +
-          '<path class="g8-slash" transform="translate(' + (mx - 630) + ' 0)" d="M590 60 Q640 100 690 150" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="160"/>' +
-          '<rect x="' + (mx - 70) + '" y="14" width="140" height="14" rx="7" fill="#1b1424" stroke="#000" stroke-width="2"/><rect id="g8hp" x="' + (mx - 68) + '" y="16" width="136" height="10" rx="5" fill="#e63946"/>' +
-          '<text x="' + mx + '" y="44" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" id="g8hpt">HP ' + n + '/' + n + '</text>' +
-          '<rect class="g8-redflash" width="' + W + '" height="170" fill="#ff0000"/>' +
-          '<text class="g8-win" x="' + (W / 2) + '" y="95" text-anchor="middle" font-size="40" font-weight="900" fill="#ffd34d" stroke="#3b0a0f" stroke-width="6" paint-order="stroke">VICTORY!</text></svg>';
-      },
-      answer: function (ok, i, ctx) {
-        var cls = ok ? 'g8-atk' : 'g8-def';
-        root.classList.remove('g8-atk', 'g8-def'); void root.offsetWidth; root.classList.add(cls);
-        setTimeout(function () { root.classList.remove(cls); }, 800);
-        var hero = root.querySelector('#g8heroin'), mon = root.querySelector('#g8monin'), d = mx - hx - 110;
-        if (ok) anim(hero, [{ transform: 'translateX(0)' }, { transform: 'translateX(' + d + 'px)', offset: .4 }, { transform: 'translateX(0)' }], 500);
-        else anim(mon, [{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-d) + 'px)', offset: .4 }, { transform: 'translateX(0)' }], 550);
-        var hp = n - ctx.correct;
-        root.querySelector('#g8hp').setAttribute('width', Math.max(0, 136 * hp / n));
-        root.querySelector('#g8hpt').textContent = 'HP ' + hp + '/' + n;
-      },
-      finish: function (ctx, s) {
-        if (s >= 1) { root.querySelector('#g8hp').setAttribute('width', 0); root.querySelector('#g8hpt').textContent = 'DEFEATED'; root.classList.add('g8-dead'); }
-        else { root.querySelector('#g8hpt').textContent = 'It escaped!'; }
-      }
+      playerY: 254, trail: 'dust', dustCol: 'rgba(160,140,120,.5)', attack: 'slash', slashCol: '#ffffff', enemyAtk: 'lunge', bossAtk: 'lunge',
+      death: 'poof', dodge: 'jump', muzzle: [40, -70], aura: '#ffd34d', bossRight: 150,
+      verbs: { obstacle: 'Answer right to jump the trap!', enemy: 'Answer right to strike!', boss: 'Answer right to hit the boss!' },
+      dodgeWords: ['NICE JUMP!', 'AGILE!', 'HOP!'],
+      sprites: spr, obstacles: ['spikes', 'boulder'],
+      pickEnemy: function (st, i) { var m = key[st == null ? 3 : Math.min(st, 4)]; return i % 3 === 2 ? ['bat', 'slime', 'skeleton'][i % 3 === 2 ? (i >> 1) % 3 : 0] : m; },
+      boss: function (st) { return 'king_' + key[st == null ? 3 : st]; },
+      bossName: function (st) { return names[st == null ? 3 : st]; },
+      bg: [{ t: 'bricks', c: '#3b3346', line: '#2a2433', h: 254, speed: .45 }, { t: 'torches', y: 110, speed: .45, every: 380 },
+        { t: 'floor', y: 254, c: '#241d2c', top: '#4d4459', tiles: 'rgba(255,255,255,.07)' }]
     };
   })(),
   music: (function () {
     var mel = 'D4 - - A4 - - G4 F4 | E4 - - C#4 - - D4 E4 | F4 - - E4 - - D4 C4 | D4 - - - A3 - - - | D4 - - A4 - - Bb4 A4 | G4 - - F4 - - E4 F4 | G4 - F4 E4 - D4 C#4 - | D4 - - - - - . .';
     var ch = ['D3+F3+A3', 'C#3+E3+A3', 'D3+F3+Bb3', 'D3+F3+A3', 'D3+F3+A3', 'D3+G3+Bb3', 'C#3+E3+A3', 'D3+F3+A3'];
     var rt = ['D2', 'A1', 'Bb1', 'D2', 'D2', 'G1', 'A1', 'D2'];
+    function oct(s, k) { return s.replace(/([A-G][#b]?)(\d)/g, function (m, n, o) { return n + (+o + k); }); }
     return {
-      step: .24, vol: .5, dvol: .42,
+      step: .23, vol: .5, dvol: .42,
       tracks: [
         { seq: mel, wave: 'square', vol: .06, s: .6, d: .15, r: .1, cut: 2200 },
-        { seq: mel.replace(/([A-G][#b]?)(\d)/g, function (m, n, o) { return n + (o - 1); }), wave: 'triangle', vol: .05, s: .6, d: .15, r: .1 },
         { seq: ch.map(function (c) { return c + ' - - - - - - -'; }).join(' '), wave: 'triangle', vol: .035, a: .08, s: .8, r: .3 },
-        { seq: rt.map(function (r) { return r + ' . ' + r + ' . ' + r + ' . ' + r + ' .'; }).join(' '), wave: 'triangle', vol: .16, s: .3, d: .12 }
+        { seq: rt.map(function (r) { return r + ' . ' + r + ' . ' + r + ' . ' + r + ' .'; }).join(' '), wave: 'triangle', vol: .16, s: .3, d: .12 },
+        { lvl: 2, seq: oct(mel, -1), wave: 'triangle', vol: .05, s: .6, d: .15, r: .1 },
+        { lvl: 3, seq: oct(mel, 1), wave: 'sine', vol: .04, s: .5, d: .12, r: .1, echo: true },
+        { lvl: 3, seq: rt.map(function (r) { return Array(9).join(r + ' ').trim(); }).join(' '), wave: 'sawtooth', vol: .03, cut: 500, s: .5, d: .05 }
       ],
-      drums: Array(8).join('k . s . k k s . ') + 'k . s s s s s s'
+      drums: ['', Array(9).join('k . . . k . . . '), Array(8).join('k . s . k k s . ') + 'k . s s s s s s', Array(8).join('k . s k k k s s ') + 's s s s s s s s']
     };
   })(),
   css: css

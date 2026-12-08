@@ -61,7 +61,11 @@ var SFX = {
       clear: [[523, 0, .18], [659, .12, .18], [784, .24, .18], [659, .36, .14], [784, .46, .18], [1047, .58, .45]],
       fail: [[392, 0, .25], [349, .16, .25], [311, .32, .25], [262, .5, .5]],
       click: [[520, 0, .05, 'square', .05]],
-      hint: [[880, 0, .08], [1175, .06, .12]]
+      hit: [[170, 0, .07, 'square', .05], [85, .02, .12, 'sawtooth', .05]],
+      boom: [[110, 0, .2, 'sawtooth', .07], [60, .05, .3, 'square', .05]],
+      hint: [[880, 0, .08], [1175, .06, .12]],
+      tick: [[1800, 0, .03, 'square', .06]],
+      warn: [[220, 0, .25, 'sawtooth', .1], [165, .12, .35, 'sawtooth', .1]]
     }[name] || [];
     seq.forEach(function (s) { self.tone(s[0], s[1], s[2], s[3] || w, s[4]); });
   }
@@ -82,28 +86,31 @@ function noteFreq(n) {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 var MUSIC = {
-  playing: false, timer: null, bus: null, song: null, step: 0, next: 0, rate: 1, noise: null,
+  playing: false, timer: null, bus: null, song: null, step: 0, next: 0, noise: null,
+  level: 0, base: 1, boost: 1, hurry: 1,   // intensity layers 0-3 and tempo factors (grade, stage, streak/fever, timer hurry)
   compile: function (spec) {
-    var events = [], L = 0;
+    var by = [], L = 0;
+    function toks(s) { return s.split(/\s+/).filter(function (t) { return t && t !== '|'; }); }
     spec.tracks.forEach(function (tr, ti) {
-      var toks = tr.seq.split(/\s+/).filter(function (t) { return t && t !== '|'; }), last = null;
-      toks.forEach(function (t, i) {
+      var tk = toks(tr.seq), last = null;
+      tk.forEach(function (t, i) {
         if (t === '-') { if (last) last.len++; return; }
         if (t === '.') { last = null; return; }
-        last = { at: i, len: 1, tr: ti, f: t.split('+').map(noteFreq) }; events.push(last);
+        last = { at: i, len: 1, tr: ti, f: t.split('+').map(noteFreq) }; (by[i] = by[i] || []).push(last);
       });
-      L = Math.max(L, toks.length);
+      L = Math.max(L, tk.length);
     });
-    var drums = [];
-    if (spec.drums) spec.drums.split(/\s+/).filter(function (t) { return t && t !== '|'; }).forEach(function (t, i) { if (t !== '.') drums.push({ at: i, k: t }); L = Math.max(L, i + 1); });
-    var by = []; for (var i = 0; i < L; i++) by.push([]);
-    events.forEach(function (e) { by[e.at].push(e); });
-    drums.forEach(function (d) { by[d.at].push(d); });
-    return { L: L, by: by, spec: spec };
+    var dr = Array.isArray(spec.drums) ? spec.drums : [spec.drums || ''], dby = [];
+    dr.forEach(function (s, lv) { dby[lv] = []; toks(s || '').forEach(function (t, i) { if (t !== '.') (dby[lv][i] = dby[lv][i] || []).push(t); L = Math.max(L, i + 1); }); });
+    for (var i = 0; i < L; i++) by[i] = by[i] || [];
+    return { L: L, by: by, dby: dby, spec: spec };
   },
   build: function (c) {
     if (this.bus) return;
-    this.bus = c.createGain(); this.bus.gain.value = 0.0001; this.bus.connect(c.destination);
+    this.bus = c.createGain(); this.bus.gain.value = 0.0001;
+    this.lp = c.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 18000;
+    var comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+    this.bus.connect(this.lp); this.lp.connect(comp); comp.connect(c.destination);
     var d = c.createDelay(1); d.delayTime.value = (T.music.echo || .33); var fb = c.createGain(); fb.gain.value = .35;
     var wet = c.createGain(); wet.gain.value = .45; d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(this.bus);
     this.echoIn = d;
@@ -140,14 +147,17 @@ var MUSIC = {
     g.gain.setValueAtTime(lv, t); g.gain.exponentialRampToValueAtTime(.0001, t + dec); n.start(t); n.stop(t + dec + .02);
     if (k === 's') { var o2 = c.createOscillator(), g2 = c.createGain(); o2.type = 'triangle'; o2.frequency.value = 190; g2.gain.setValueAtTime(v * .3, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .08); o2.connect(g2); g2.connect(this.bus); o2.start(t); o2.stop(t + .1); }
   },
+  rate: function () { return Math.min(1.45, this.base * this.boost * this.hurry); },
   tick: function () {
-    var c = SFX.ctx, self = this, sd = this.song.spec.step / this.rate;
+    var c = SFX.ctx, self = this, song = this.song, sd = song.spec.step / this.rate(), lv = this.level;
+    var dl = lv; while (dl > 0 && !(song.dby[dl] && song.dby[dl].length)) dl--;
     while (this.next < c.currentTime + .15) {
-      this.song.by[this.step].forEach(function (e) {
-        if (e.k) self.drum(c, e.k, self.next);
-        else { var tr = self.song.spec.tracks[e.tr]; e.f.forEach(function (f) { if (f) self.voice(c, tr, f, self.next, e.len * sd * .95); }); }
+      song.by[this.step].forEach(function (e) {
+        var tr = song.spec.tracks[e.tr]; if ((tr.lvl || 0) > lv) return;
+        e.f.forEach(function (f) { if (f) self.voice(c, tr, f, self.next, e.len * sd * .95); });
       });
-      this.next += sd; this.step = (this.step + 1) % this.song.L;
+      var ds = song.dby[dl] && song.dby[dl][this.step]; if (ds) ds.forEach(function (k) { self.drum(c, k, self.next); });
+      this.next += sd; this.step = (this.step + 1) % song.L;
     }
   },
   start: function () {
@@ -163,7 +173,23 @@ var MUSIC = {
     this.bus.gain.cancelScheduledValues(c.currentTime); this.bus.gain.setValueAtTime(this.bus.gain.value, c.currentTime);
     this.bus.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .3);
   },
-  setRate: function (r) { this.rate = r; }
+  /* level 0-3 = how many instrument layers play; base = tempo factor for this grade + stage */
+  set: function (level, base) { this.level = Math.max(0, Math.min(3, level)); this.base = base; this.boost = 1; this.hurry = 1; },
+  setBoost: function (b) { this.boost = b; },
+  setHurry: function (h) { this.hurry = h; },
+  muffle: function (on) { if (!this.lp || !SFX.ctx) return; var t = SFX.ctx.currentTime; this.lp.frequency.cancelScheduledValues(t); this.lp.frequency.setTargetAtTime(on ? 650 : 18000, t, .08); }
+};
+/* the "rush" curve: higher grades start faster, deeper stages add speed and layers (like PIXORA's rounds) */
+var RUSH = {
+  grade: 1 + (G.grade - 6) * .04,
+  time: 1.15 - (G.grade - 6) * .07,
+  menu: function () { MUSIC.set(0, RUSH.grade); },
+  forRun: function (cfg) {
+    var n = G.stages.length, st = cfg.stage;
+    if (cfg.kind === 'boss') return { level: 3, base: RUSH.grade * (1 + .035 * (st == null ? n : st)) * 1.05, time: RUSH.time * (1 - .035 * (st == null ? n : st)) };
+    if (st == null) return cfg.kind === 'mix' ? { level: 2, base: RUSH.grade * 1.1, time: RUSH.time * .9 } : { level: 1, base: RUSH.grade, time: RUSH.time };
+    return { level: st <= 1 ? 1 : 2, base: RUSH.grade * (1 + .035 * st), time: RUSH.time * (1 - .035 * st) };
+  }
 };
 document.addEventListener('visibilitychange', function () { if (document.hidden) MUSIC.stop(); else MUSIC.start(); });
 
@@ -207,6 +233,7 @@ function combo(text) {
 /* ---------------- screens ---------------- */
 function show(id) {
   document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  if (id === 'title' || id === 'map' || id === 'book') RUSH.menu();
   window.scrollTo(0, 0);
 }
 function soundBtn() {
@@ -243,7 +270,8 @@ function renderTitle() {
         h('div', { class: 'row' },
           h('button', { class: 'btn alt', onclick: quickMix }, '⚡ Quick Mix (15)'),
           h('button', { class: 'btn alt', onclick: mistakes, disabled: S.missed.length ? null : 'disabled' }, '🔁 Fix Mistakes (' + S.missed.length + ')')),
-        h('button', { class: 'btn alt', onclick: function () { renderBook(); show('book'); } }, '📖 Answer Book — all questions & answers')),
+        h('button', { class: 'btn alt', onclick: function () { renderBook(); show('book'); } }, '📖 Answer Book — all questions & answers'),
+        h('button', { class: 'btn ghost rushbtn', onclick: function () { S.relaxed = !S.relaxed; persist(); this.textContent = rushLabel(); SFX.play('click'); } }, rushLabel())),
       h('div', { class: 'stats' },
         h('span', null, '⭐ ', h('b', null, totalStars() + '/' + G.stages.length * 3)),
         h('span', null, T.currencyIcon + ' ', h('b', null, fmt(S.pts)), ' ' + T.currency),
@@ -253,6 +281,7 @@ function renderTitle() {
         h('summary', { style: 'cursor:pointer;font-weight:800' }, 'How to play'),
         h('ul', { style: 'line-height:1.6;margin:8px 0 0;padding-left:20px' },
           h('li', null, T.howto),
+          h('li', null, 'Rush timer: every question has a countdown that gets shorter in higher stages and grades. Answer in the first half for FAST bonus points (+20/+40) and stronger attacks. If time runs out the enemy strikes first (\u22121 heart), but you can still answer. Turn it off for relaxed mode.'),
           h('li', null, 'Every question comes from your Semester 1 ICT and Technology papers. Written questions are turned into "Boss" multiple-choice questions.'),
           h('li', null, 'After each answer you see the correct answer and WHY. Read it — that is how you learn!'),
           h('li', null, 'Streaks give bonus ' + T.currency + '. Use ' + T.lifeline.icon + ' ' + T.lifeline.name + ' (2 per round) to remove two wrong answers.'),
@@ -320,7 +349,7 @@ function stageModal(i) {
 function closeModal() { $('#modal').classList.remove('on'); }
 
 /* ---------------- runs ---------------- */
-var R = null;
+var R = null, GAMEX = null;
 function orderItems(ids, kind) {
   if (kind === 'tf') {
     var groups = [], seen = {};
@@ -345,15 +374,16 @@ function mistakes() {
 function startRun(cfg) {
   R = { cfg: cfg, q: cfg.ids.map(function (id) { return byId[id]; }), i: 0, score: 0, streak: 0, bestStreak: 0, correct: 0, wrong: [],
     lives: T.lives || 0, ll: 2, locked: false, used: false };
-  MUSIC.setRate(cfg.kind === 'boss' ? 1.12 : 1);
-  show('play'); buildPlay(); R.W = sceneW(); T.scene.init($('#scene'), sctx()); renderQ();
+  R.rush = RUSH.forRun(cfg); MUSIC.set(R.rush.level, R.rush.base);
+  show('play'); buildPlay();
+  if (GAMEX) GAMEX.destroy();
+  GAMEX = new window.ActionGame($('#arena'), T.action, { n: R.q.length, mode: cfg.kind === 'boss' ? 'boss' : 'run', stage: cfg.stage, seed: cfg.stage == null ? 7 : cfg.stage + 1, pace: R.rush.base, sfx: function (k) { SFX.play(k); } });
+  renderQ();
 }
-function sceneW() { var s = $('#scene'); if (!s || !s.clientHeight) return 800; return Math.max(400, Math.min(1000, Math.round(170 * s.clientWidth / s.clientHeight))); }
-function sctx() { return { W: R.W, n: R.q.length, i: R.i, correct: R.correct, stage: R.cfg.stage, title: R.cfg.title, lives: R.lives, score: R.score, kind: R.cfg.kind }; }
 function buildPlay() {
   var sc = $('#play'); sc.innerHTML = '';
   sc.append(
-    h('div', { class: 'hud' },
+    h('div', { class: 'playtop' }, h('div', { class: 'hud' },
       h('button', { class: 'iconbtn', 'aria-label': 'Quit to map', title: 'Quit', onclick: function () { quitRun(false); } }, '✕'),
       h('div', { class: 'sname' }, R.cfg.title),
       h('span', { class: 'pill', id: 'hcount' }, ''),
@@ -362,7 +392,8 @@ function buildPlay() {
       h('span', { class: 'pill', id: 'hscore' }, ''),
       soundBtn(),
       h('div', { class: 'progress' }, h('i', { id: 'hprog' }))),
-    h('div', { class: 'scene', id: 'scene' }),
+      h('div', { class: 'arena' }, h('canvas', { id: 'arena', role: 'img', 'aria-label': 'Battle arena: correct answers attack or dodge, wrong answers take a hit' })),
+      h('div', { class: 'tbar', id: 'tbar', 'aria-live': 'off' }, h('i'), h('span', { id: 'tsec' }))),
     h('div', { class: 'qcard', id: 'qcard', 'aria-live': 'polite' }));
   updHud();
 }
@@ -398,6 +429,7 @@ function optContent(it, text) { return it.code ? h('pre', null, text) : text; }
 function renderQ() {
   var it = R.q[R.i], card = $('#qcard'); card.innerHTML = '';
   R.locked = false; R.used = false;
+  if (GAMEX) GAMEX.question(R.i);
   R.order = it.k === 'tf' ? [0, 1] : shuffle(it.opts.map(function (_, i) { return i; }));
   var opts = h('div', { class: 'opts' + (it.k === 'tf' ? ' tf' : '') });
   R.order.forEach(function (oi, di) {
@@ -415,6 +447,50 @@ function renderQ() {
     h('div', { class: 'feedback', id: 'fb' })]);
   updHud();
   card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'pop .3s ease';
+  startTimer();
+}
+/* ---------------- rush timer ---------------- */
+function rushLabel() { return S.relaxed ? '⏱ Rush timer: OFF (relaxed mode)' : '⏱ Rush timer: ON — answer fast for bonus power'; }
+function qWords(it) {
+  var w = 0;
+  function cnt(s, k) { w += (String(s).match(/\S+/g) || []).length * (k || 1); }
+  it.body.forEach(function (b) {
+    if (b[0] === 'p') cnt(b[1]); else if (b[0] === 'code') cnt(b[1], .6);
+    else if (b[0] === 'table') b[1].forEach(function (r) { r.forEach(function (c) { cnt(c, .7); }); });
+    else if (b[0] === 'img') w += 12;
+  });
+  if (it.prompt) cnt(it.prompt);
+  if (it.k !== 'tf') it.opts.forEach(function (o) { cnt(o, it.code ? .6 : 1); });
+  return w;
+}
+function startTimer() {
+  stopTimer(); R.over = false; R.tMax = 0;
+  if (S.relaxed) { paintTimer(); return; }
+  R.tMax = Math.round(Math.max(12, Math.min(80, (9 + qWords(R.q[R.i]) * .33) * R.rush.time)));
+  R.tLeft = R.tMax; R.lastSec = R.tMax; paintTimer();
+  R.tH = setInterval(function () {
+    if (!R || R.locked || document.hidden || $('#modal').classList.contains('on')) return;
+    R.tLeft = Math.max(0, R.tLeft - .1); paintTimer();
+    var s = Math.ceil(R.tLeft);
+    if (s !== R.lastSec) { R.lastSec = s; if (s <= 5 && s > 0) { SFX.play('tick'); MUSIC.setHurry(1.1); } }
+    if (R.tLeft <= 0) overtime();
+  }, 100);
+}
+function stopTimer() { if (R && R.tH) { clearInterval(R.tH); R.tH = null; } }
+function paintTimer() {
+  var bar = $('#tbar'); if (!bar || !R) return;
+  if (S.relaxed || !R.tMax) { bar.style.display = 'none'; return; }
+  bar.style.display = '';
+  var fr = R.tLeft / R.tMax;
+  bar.firstChild.style.width = (Math.max(0, fr) * 100) + '%';
+  bar.classList.toggle('warn', fr <= .5 && fr > .25); bar.classList.toggle('danger', fr <= .25);
+  $('#tsec').textContent = R.over ? '⏱ TIME UP — you got hit first! You can still answer.' : '⏱ ' + Math.ceil(R.tLeft) + 's' + (fr > .75 ? '  ·  answer now: FAST +40' : fr > .5 ? '  ·  FAST +20' : '');
+}
+function overtime() {
+  stopTimer(); R.over = true; R.tLeft = 0; paintTimer();
+  if (T.lives) R.lives = Math.max(0, R.lives - 1);
+  SFX.play('warn'); MUSIC.setHurry(T.lives && R.lives === 1 ? 1.05 : 1); updHud();
+  if (GAMEX) GAMEX.overtime();
 }
 function lifeline() {
   if (R.locked || R.ll <= 0) return;
@@ -424,8 +500,9 @@ function lifeline() {
   var l = $('#ll'); l.disabled = true; l.textContent = T.lifeline.icon + ' ' + T.lifeline.name + ' ×' + R.ll;
 }
 function answer(oi, btn) {
-  if (R.locked) return; R.locked = true;
+  if (R.locked) return; R.locked = true; stopTimer();
   var it = R.q[R.i], ok = oi === it.ans;
+  var tf = (!S.relaxed && !R.over && R.tMax) ? R.tLeft / R.tMax : 0, fast = tf > .75 ? 40 : tf > .5 ? 20 : 0;
   S.done++;
   var rect = btn.getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
   document.querySelectorAll('#qcard .opt').forEach(function (b) {
@@ -435,17 +512,19 @@ function answer(oi, btn) {
   if ($('#ll')) $('#ll').disabled = true;
   if (ok) {
     R.correct++; R.streak++; R.bestStreak = Math.max(R.bestStreak, R.streak);
-    var pts = (R.used ? 50 : 100) + Math.min(R.streak - 1, 5) * 20; R.score += pts;
-    floater('+' + pts, cx, cy); FX.burst(cx, cy, 26);
+    var pts = (R.used ? 50 : 100) + Math.min(R.streak - 1, 5) * 20 + fast; R.score += pts;
+    floater('+' + pts + (fast ? ' \u26A1FAST' : ''), cx, cy); FX.burst(cx, cy, 26);
+    if (R.streak >= 5) { MUSIC.level = Math.min(3, R.rush.level + 1); MUSIC.setBoost(1.04); }
     if ([3, 5, 8, 12, 15, 20].indexOf(R.streak) >= 0) { combo(R.streak + ' ' + T.comboWord + '!'); SFX.play('combo'); } else SFX.play('good');
     var mi = S.missed.indexOf(it.id); if (mi >= 0) S.missed.splice(mi, 1);
   } else {
     R.streak = 0; R.wrong.push(it.id); if (S.missed.indexOf(it.id) < 0) S.missed.push(it.id);
     if (T.lives) R.lives = Math.max(0, R.lives - 1);
-    SFX.play('bad');
+    SFX.play('bad'); MUSIC.level = R.rush.level; MUSIC.setBoost(1);
   }
+  MUSIC.setHurry(T.lives && R.lives === 1 ? 1.05 : 1);
   persist();
-  T.scene.answer(ok, R.i, sctx());
+  if (GAMEX) GAMEX.resolve(ok, ok ? pts : 0, R.streak);
   var correctText = it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : 'ABCD'[R.order.indexOf(it.ans)] + '. ' + it.opts[it.ans];
   var last = R.i === R.q.length - 1;
   var fb = $('#fb'); fb.className = 'feedback on ' + (ok ? 'good' : 'bad'); fb.innerHTML = '';
@@ -468,20 +547,22 @@ function next() {
   R.i++; renderQ(); window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
 }
 function knockedOut() {
-  var m = $('#modal'), box = $('.box', m); box.innerHTML = '';
+  var m = $('#modal'), box = $('.box', m); box.innerHTML = ''; MUSIC.muffle(true);
   box.append(h('div', { style: 'width:110px;height:110px;margin:0 auto', html: T.avatar('sad') }),
-    h('h3', null, T.koTitle), h('p', null, T.koText),
+    h('h3', null, T.koTitle || 'Out of hearts!'), h('p', null, T.koText || 'You lost all 3 hearts. Revive and keep going?'),
     h('div', { class: 'acts' },
-      h('button', { class: 'btn alt', onclick: function () { closeModal(); quitRun(true); } }, 'Quit'),
-      h('button', { class: 'btn', onclick: function () { closeModal(); R.lives = T.lives; R.score = Math.max(0, R.score - 300); updHud(); next(); } }, T.reviveLabel + ' (−300)')));
+      h('button', { class: 'btn alt', onclick: function () { closeModal(); MUSIC.muffle(false); quitRun(true); } }, 'Quit'),
+      h('button', { class: 'btn', onclick: function () { closeModal(); MUSIC.muffle(false); R.lives = T.lives; MUSIC.setHurry(1); R.score = Math.max(0, R.score - 300); updHud(); next(); } }, (T.reviveLabel || '❤️ Revive') + ' (−300)')));
   m.classList.add('on');
 }
 function quitRun(force) {
   if (!force && R && R.i > 0 && !confirmQuit()) return;
-  R = null; openMap();
+  stopTimer(); R = null; if (GAMEX) { GAMEX.destroy(); GAMEX = null; } openMap();
 }
 function confirmQuit() { return window.confirm('Leave this round? Your progress in this round will be lost.'); }
 function finishRun() {
+  if (R.finishing) return; R.finishing = true; stopTimer();
+  var nb = $('#nextbtn'); if (nb) nb.disabled = true;
   var n = R.q.length, acc = R.correct / n;
   var stars = acc >= .9 ? 3 : acc >= .7 ? 2 : acc >= .4 ? 1 : 0;
   var st = R.cfg.stage, isNewBest = false;
@@ -490,10 +571,15 @@ function finishRun() {
     if (R.score > (S.best[st] || 0)) { S.best[st] = R.score; isNewBest = true; }
   }
   S.pts += R.score; persist();
-  T.scene.finish(sctx(), stars);
-  SFX.play(stars >= 1 ? 'clear' : 'fail');
-  var run = R;
-  setTimeout(function () { renderResult(run, stars, isNewBest); show('result'); if (stars >= 2) FX.rain(); }, 1100);
+  var run = R, shown = false;
+  function showRes() {
+    if (shown) return; shown = true;
+    if (GAMEX) { GAMEX.destroy(); GAMEX = null; }
+    SFX.play(stars >= 1 ? 'clear' : 'fail');
+    renderResult(run, stars, isNewBest); show('result'); MUSIC.set(stars >= 1 ? 1 : 0, RUSH.grade); if (stars >= 2) FX.rain();
+  }
+  window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+  if (GAMEX) GAMEX.finale(run.correct, n, stars, function () { setTimeout(showRes, 300); }); else setTimeout(showRes, 1100);
 }
 function renderResult(run, stars, isNewBest) {
   var sc = $('#result'); sc.innerHTML = '';
@@ -607,5 +693,5 @@ var modal = h('div', { class: 'modal', id: 'modal', role: 'dialog', 'aria-modal'
 document.body.append(modal);
 renderTitle(); show('title');
 if (!S.musicOff) { MUSIC.start(); setTimeout(function () { if (SFX.ctx && SFX.ctx.state === 'running') document.querySelectorAll('.muhint').forEach(function (x) { x.remove(); }); }, 400); }
-window.__game = { MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) { var b = document.querySelector('#qcard .opt[data-oi="' + oi + '"]'); if (b) b.click(); }, next: next, R: function () { return R; } };
+window.__game = { X: function () { return GAMEX; }, MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) { var b = document.querySelector('#qcard .opt[data-oi="' + oi + '"]'); if (b) b.click(); }, next: next, R: function () { return R; } };
 })();
