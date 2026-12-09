@@ -6,7 +6,7 @@ Edit _source/questions/g6.json ... g10.json (questions, options, answers, explan
 or the files in _source/src/ (engine + themes), then run this script.
 It rewrites index.html and g6/ ... g10/index.html. Needs Python 3 only.
 """
-import json, re, html
+import json, re, html, hashlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -74,7 +74,9 @@ def script_safe(s):
 def build_grade(g):
     data = json.loads((HERE / 'questions' / f'g{g}.json').read_text(encoding='utf-8'))
     lp = HERE / 'lessons' / f'g{g}.json'
-    if lp.exists(): data['lessons'] = json.loads(lp.read_text(encoding='utf-8'))
+    if lp.exists():
+        data['lessons'] = json.loads(lp.read_text(encoding='utf-8'))
+        data['lessonsVersion'] = hashlib.md5(lp.read_bytes()).hexdigest()[:8]   # new content -> intro and stage lessons show again once
     th = THEMES[g]
     css = (SRC / 'engine.css').read_text(encoding='utf-8')
     theme_js = (SRC / f'theme-g{g}.js').read_text(encoding='utf-8')

@@ -402,3 +402,8 @@ body.lessoning{overflow:hidden}
  .ls.fit2 .ls-col p,.ls.fit2 .ls-note{font-size:3.3cqw}.ls.fit2 .ls-code{font-size:3cqw}
 }
 .lp-screen.fit .lp-host{display:none}
+.btn.lsnbtn{border:2px solid var(--accent);gap:8px}
+.newpill{font-size:11px;font-weight:900;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--accent-ink,#fff);vertical-align:middle;margin-left:6px}
+.lp-b.lp-mus.off{opacity:.45;text-decoration:line-through}
+@media (max-width:430px){.lp-ctl{gap:5px;flex-wrap:nowrap}.lp-b{min-width:40px;padding:0 7px;font-size:15px}.lp-play{min-width:50px}}
+@media (max-width:360px){.lp-ctl{gap:4px}.lp-b{min-width:34px;padding:0 5px;font-size:13px}.lp-play{min-width:44px}}

@@ -117,8 +117,9 @@ var MUSIC = {
     var len = c.sampleRate * .5, buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
     for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
     this.noise = buf;
-    this.song = this.compile(T.music);
+    this.song = this.gameSong = this.compile(T.music);
   },
+  vol: function () { return (this.song && this.song.spec.vol) || T.music.vol || .5; },
   voice: function (c, tr, f, t, dur) {
     var g = c.createGain(), out = g, vol = tr.vol || .08, a = tr.a || .01, s = tr.s == null ? .7 : tr.s, dc = tr.d || .15, r = tr.r || .08;
     g.gain.setValueAtTime(0.0001, t);
@@ -136,7 +137,7 @@ var MUSIC = {
     if (tr.echo) out.connect(this.echoIn);
   },
   drum: function (c, k, t) {
-    var v = (T.music.dvol || .4), g = c.createGain(); g.connect(this.bus);
+    var v = (this.song && this.song.spec.dvol) || T.music.dvol || .4, g = c.createGain(); g.connect(this.bus);
     if (k === 'k') {
       var o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .14);
       g.gain.setValueAtTime(v * .9, t); g.gain.exponentialRampToValueAtTime(.0001, t + .28); o.connect(g); o.start(t); o.stop(t + .3); return;
@@ -161,11 +162,11 @@ var MUSIC = {
     }
   },
   start: function () {
-    if (!T.music || S.musicOff || this.playing || document.hidden) return;
+    if (!T.music || (this.lsn ? S.lmOff : S.musicOff) || this.playing || document.hidden) return;
     var c = SFX.ensure(); if (!c) return;
     this.build(c); this.playing = true; this.step = 0; this.next = c.currentTime + .1;
     this.bus.gain.cancelScheduledValues(c.currentTime); this.bus.gain.setValueAtTime(.0001, c.currentTime);
-    this.bus.gain.exponentialRampToValueAtTime((T.music.vol || .5) * (this.ducked ? .12 : 1), c.currentTime + 1.5);
+    this.bus.gain.exponentialRampToValueAtTime(Math.max(.0001, this.vol() * (this.lsn ? this.lgain : this.ducked ? .12 : 1)), c.currentTime + 1.5);
     var self = this; this.timer = setInterval(function () { self.tick(); }, 30); this.tick();
   },
   stop: function () {
@@ -177,12 +178,93 @@ var MUSIC = {
   set: function (level, base) { this.level = Math.max(0, Math.min(3, level)); this.base = base; this.boost = 1; this.hurry = 1; },
   setBoost: function (b) { this.boost = b; },
   setHurry: function (h) { this.hurry = h; },
+  /* review lessons swap in a calm "lesson bed" of this grade's theme, which dips under the narration */
+  lgain: .6,
+  lessonOn: function () {
+    if (!T.music) return; var c = SFX.ensure(); if (!c) return; this.build(c);
+    if (!this.lsn) {
+      this.saved = { level: this.level, base: this.base, boost: this.boost, hurry: this.hurry };
+      this.stop(); this.lsn = true; this.lsong = this.lsong || this.compile(lessonSong()); this.song = this.lsong;
+      this.level = 1; this.base = 1; this.boost = 1; this.hurry = 1; this.echoIn.delayTime.value = this.lsong.spec.echo || .35; this.muffle(false);
+    }
+    this.start();
+  },
+  lessonOff: function () {
+    if (!this.lsn) return; this.stop(); this.lsn = false; this.ducked = false; this.song = this.gameSong;
+    var sv = this.saved || {}; this.level = sv.level || 0; this.base = sv.base || 1; this.boost = sv.boost || 1; this.hurry = sv.hurry || 1;
+    if (this.echoIn) this.echoIn.delayTime.value = T.music.echo || .33;
+    this.start();
+  },
+  lessonLevel: function (f, tc) {
+    this.lgain = f; if (!this.lsn || !this.playing || !this.bus) return;
+    var t = SFX.ctx.currentTime, g = this.bus.gain;
+    g.cancelScheduledValues(t); g.setValueAtTime(Math.max(.0001, g.value), t); g.setTargetAtTime(Math.max(.0001, this.vol() * f), t, tc || .2);
+  },
   duck: function (on) {
-    this.ducked = on; if (!this.bus || !SFX.ctx || !this.playing) return;
-    var t = SFX.ctx.currentTime, g = this.bus.gain, v = T.music.vol || .5;
+    this.ducked = on; if (!this.bus || !SFX.ctx || !this.playing || this.lsn) return;
+    var t = SFX.ctx.currentTime, g = this.bus.gain, v = this.vol();
     g.cancelScheduledValues(t); g.setValueAtTime(Math.max(.0001, g.value), t); g.exponentialRampToValueAtTime(on ? v * .12 : v, t + .4);
   },
   muffle: function (on) { if (!this.lp || !SFX.ctx) return; var t = SFX.ctx.currentTime; this.lp.frequency.cancelScheduledValues(t); this.lp.frequency.setTargetAtTime(on ? 650 : 18000, t, .08); }
+};
+/* ---------------- review-lesson music bed + sound effects ---------------- */
+function upOct(n) { return n.replace(/(-?\d)$/, function (d) { return +d + 1; }); }
+function lessonSong() {
+  var P = {
+    6: { step: .27, ch: ['D3+F3+A3', 'Bb2+D3+F3', 'F3+A3+C4', 'C3+E3+G3'], bass: ['D2', 'Bb1', 'F2', 'C2'], pad: 'triangle', arp: 'triangle', bell: 'sine', echo: .4 },
+    7: { step: .3, ch: ['A2+C3+E3', 'F2+A2+C3', 'C3+E3+G3', 'G2+B2+D3'], bass: ['A1', 'F1', 'C2', 'G1'], pad: 'sine', arp: 'square', acut: 1300, bell: 'sine', echo: .45 },
+    8: { step: .25, ch: ['E3+G3+B3', 'C3+E3+G3', 'G3+B3+D4', 'D3+F#3+A3'], bass: ['E2', 'C2', 'G2', 'D2'], pad: 'triangle', arp: 'triangle', bell: 'triangle', echo: .3 },
+    9: { step: .23, ch: ['C3+Eb3+G3', 'Ab2+C3+Eb3', 'Eb3+G3+Bb3', 'Bb2+D3+F3'], bass: ['C2', 'Ab1', 'Eb2', 'Bb1'], pad: 'sawtooth', pcut: 900, arp: 'sawtooth', acut: 1500, bell: 'square', bcut: 2200, echo: .35 },
+    10: { step: .26, ch: ['F3+A3+C4', 'D3+F3+A3', 'Bb2+D3+F3', 'C3+E3+G3'], bass: ['F2', 'D2', 'Bb1', 'C2'], pad: 'triangle', arp: 'sine', bell: 'sine', echo: .38 }
+  }, p = P[G.grade] || P[6], pad = [], bass = [], arp = [], bell = [], dr = [];
+  var A = [0, 1, 2, 3, 1, 2, 3, 2], B = [3, 2, 1, 0, 2, 1, 0, 1];
+  for (var bar = 0; bar < 8; bar++) {
+    var ch = p.ch[bar % 4], tn = ch.split('+'); tn.push(upOct(tn[0]));
+    pad.push(ch, '- - - - - - -'); bass.push(p.bass[bar % 4], '- - - . ', p.bass[bar % 4], '- .');
+    (bar < 4 ? A : B).forEach(function (k) { arp.push(bar < 4 ? tn[k] : upOct(tn[k])); });
+    if (bar < 4) bell.push('. . . . . . . .'); else bell.push(upOct(upOct(tn[2])), '- - .', upOct(tn[1]), '- - .');
+    dr.push(bar % 2 ? 'k . . . . . h .' : 'k . . . h . . .');
+  }
+  return {
+    step: p.step, vol: .7, dvol: .16, echo: p.echo, first: p.ch[0],
+    tracks: [
+      { seq: pad.join(' '), wave: p.pad, vol: .045, a: .5, d: .3, s: .85, r: .6, det: 6, cut: p.pcut || 1800 },
+      { seq: bass.join(' '), wave: 'sine', vol: .075, a: .02, d: .25, s: .6, r: .2 },
+      { seq: arp.join(' '), wave: p.arp, vol: .03, a: .005, d: .18, s: .3, r: .15, cut: p.acut || 0, echo: true },
+      { seq: bell.join(' '), wave: p.bell, vol: .022, a: .005, d: .5, s: .2, r: .6, cut: p.bcut || 0, echo: true }
+    ],
+    drums: ['', dr.join(' ')]
+  };
+}
+var LSFX = {
+  noise: null,
+  tone: function (c, f, t, d, type, vol, f2) {
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d * .6);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + .05);
+  },
+  play: function (name, at) {
+    if (S.lmOff) return; var c = SFX.ensure(); if (!c) return;
+    var t = (at != null ? at : c.currentTime) + .01, self = this, i;
+    LSFX.last = name;
+    if (name === 'whoosh') {
+      if (!this.noise) { var len = c.sampleRate * .6, buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0); for (i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1; this.noise = buf; }
+      var n = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(); n.buffer = this.noise;
+      bp.type = 'bandpass'; bp.Q.value = 1.1; bp.frequency.setValueAtTime(320, t); bp.frequency.exponentialRampToValueAtTime(2600, t + .32);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.09, t + .12); g.gain.exponentialRampToValueAtTime(.0001, t + .45);
+      n.connect(bp); bp.connect(g); g.connect(c.destination); n.start(t); n.stop(t + .5);
+    } else if (name === 'pop') this.tone(c, 480, t, .13, 'sine', .07, 920);
+    else if (name === 'tick') this.tone(c, 1320, t, .07, 'sine', .035);
+    else if (name === 'ding') { this.tone(c, 1046.5, t, .7, 'sine', .06); this.tone(c, 1568, t + .08, .8, 'sine', .05); }
+    else if (name === 'chime') [784, 988, 1175].forEach(function (f, k) { self.tone(c, f, t + k * .09, .38, 'triangle', .045); });
+    else if (name === 'intro' || name === 'outro') {
+      var tn = lessonSong().first.split('+').map(function (x) { return noteFreq(upOct(x)); }); tn.push(tn[0] * 2, tn[1] * 2);
+      if (name === 'outro') tn.push(tn[2] * 2, tn[0] * 4);
+      tn.forEach(function (f, k) { self.tone(c, f, t + k * .085, .55, 'triangle', .05); });
+      var e = t + tn.length * .085; tn.slice(0, 3).forEach(function (f) { self.tone(c, f * 2, e, 1.1, 'sine', .035); });
+    }
+  }
 };
 /* the "rush" curve: higher grades start faster, deeper stages add speed and layers (like PIXORA's rounds) */
 var RUSH = {
@@ -273,10 +355,10 @@ function renderTitle() {
       h('p', { class: 'tag' }, T.tagline),
       h('div', { class: 'menu' },
         h('button', { class: 'btn', onclick: function () { SFX.play('click'); openMap(); } }, '▶  ' + T.startLabel),
+        lessonFor('ov') ? h('button', { class: 'btn alt lsnbtn', onclick: function () { SFX.play('click'); LESSON.open('ov', { autoplay: true }); } }, '\uD83C\uDFAC Watch the intro review (' + lessonMins(lessonFor('ov')) + ' min)', S.lw.ov ? null : h('span', { class: 'newpill' }, 'NEW')) : null,
         h('div', { class: 'row' },
           h('button', { class: 'btn alt', onclick: quickMix }, '⚡ Quick Mix (15)'),
           h('button', { class: 'btn alt', onclick: mistakes, disabled: S.missed.length ? null : 'disabled' }, '🔁 Fix Mistakes (' + S.missed.length + ')')),
-        lessonFor('ov') ? h('button', { class: 'btn alt', onclick: function () { SFX.play('click'); LESSON.open('ov', { autoplay: true }); } }, '\uD83C\uDFAC Review lesson \u2014 the big picture (' + lessonMins(lessonFor('ov')) + ' min)') : null,
         h('button', { class: 'btn alt', onclick: function () { renderBook(); show('book'); } }, '📖 Answer Book — all questions & answers'),
         h('button', { class: 'btn ghost rushbtn', onclick: function () { S.relaxed = !S.relaxed; persist(); this.textContent = rushLabel(); SFX.play('click'); } }, rushLabel()),
         h('button', { class: 'btn ghost rushbtn', id: 'ctlbtn', onclick: function () { S.classic = !S.classic; persist(); this.textContent = ctlLabel(); SFX.play('click'); } }, ctlLabel())),
@@ -368,6 +450,7 @@ function closeModal() { $('#modal').classList.remove('on'); }
 /* ---------------- review lessons: narrated slides with captions (EN voice, EN/VI captions) ---------------- */
 var LES = G.lessons || null;
 S.ls = S.ls || {}; S.lw = S.lw || {}; S.lb = S.lb || {};
+if (G.lessonsVersion && S.lver !== G.lessonsVersion) { S.ls = {}; S.lskip = 0; S.lver = G.lessonsVersion; persist(); }   // lessons changed: show them again once
 var SPEEDS = [1, 1.25, 1.5, .75];
 function lessonFor(key) { return !LES ? null : key === 'ov' ? LES.overview || null : (LES.stages || {})[key] || null; }
 function lessonWords(L, only) { var w = 0; L.chapters.forEach(function (c, ci) { if (only == null || only === ci) c.slides.forEach(function (sl) { sl.lines.forEach(function (l) { w += l.en.split(/\s+/).length; }); }); }); return w; }
@@ -458,6 +541,7 @@ var LESSON = {
     this.btnSpeed = h('button', { class: 'lp-b', 'aria-label': 'Speed', onclick: function () { self.cycleSpeed(); } });
     this.btnCC = h('button', { class: 'lp-b', 'aria-label': 'Captions: English, Vietnamese or off', onclick: function () { self.cycleCC(); } });
     this.btnVoice = h('button', { class: 'lp-b', 'aria-label': 'Voice on or off', onclick: function () { self.toggleVoice(); } });
+    this.btnMus = h('button', { class: 'lp-b lp-mus', 'aria-label': 'Music and sound effects on or off', title: 'Music and sound effects (B)', onclick: function () { self.toggleMusic(); } }, '🎵');
     this.chips = h('div', { class: 'lp-chaps' });
     L.chapters.forEach(function (c, ci) { if (!o.only || ci === o.chapter) self.chips.append(h('button', { class: 'lp-chip', 'data-c': ci, onclick: function () { self.seek(self.chStart[ci], true); } }, (ci + 1) + '. ' + c.t)); });
     this.endBox = h('div', { class: 'lp-end' });
@@ -474,7 +558,7 @@ var LESSON = {
           h('button', { class: 'lp-b', 'aria-label': 'Previous part', onclick: function () { self.jumpCh(-1); } }, '⏮'),
           this.btnPlay,
           h('button', { class: 'lp-b', 'aria-label': 'Next part', onclick: function () { self.jumpCh(1); } }, '⏭'),
-          h('span', { class: 'lp-sp' }), this.btnSpeed, this.btnCC, this.btnVoice),
+          h('span', { class: 'lp-sp' }), this.btnSpeed, this.btnCC, this.btnVoice, this.btnMus),
         this.chips));
     this.bar.addEventListener('pointerdown', function (e) { var r = self.bar.getBoundingClientRect(); self.seekFrac((e.clientX - r.left) / r.width); });
     document.body.append(this.el); document.body.classList.add('lessoning');
@@ -493,6 +577,7 @@ var LESSON = {
     this.btnSpeed.textContent = SPEEDS[S.lspd || 0] + '×';
     var cc = S.lcc || 'en'; this.btnCC.textContent = cc === 'off' ? 'CC off' : 'CC ' + cc.toUpperCase();
     this.btnVoice.textContent = (S.lvoff || !TTS.ok || TTS.broken) ? '🔇' : '🔊';
+    this.btnMus.classList.toggle('off', !!S.lmOff); this.btnMus.setAttribute('aria-pressed', S.lmOff ? 'false' : 'true');
     this.btnPlay.textContent = this.playing ? '\u275A\u275A' : '\u25B6';
     this.el.classList.toggle('noCC', cc === 'off');
   },
@@ -516,39 +601,62 @@ var LESSON = {
   play: function () {
     if (!this.el) return;
     if (this.done) { this.done = false; this.endBox.classList.remove('on'); this.idx = this.from; }
-    this.poster.classList.add('gone'); this.playing = true; this.labels(); this.say(this.idx);
+    this.poster.classList.add('gone'); this.playing = true; this.labels();
+    MUSIC.lessonOn(); MUSIC.lessonLevel(this.voiceOn() ? .6 : .55, .15);
+    this.say(this.idx);
   },
   pause: function () {
     this.playing = false; this.tok++; clearTimeout(this.tm); clearTimeout(this.wd);
     if (TTS.ok) try { speechSynthesis.cancel(); } catch (e) { }
+    MUSIC.lessonLevel(.002, .12);
     this.screen.classList.remove('talk'); if (this.el) this.labels();
   },
   toggle: function () { if (this.playing) this.pause(); else this.play(); },
+  voiceOn: function () { return TTS.ok && !TTS.broken && !S.lvoff; },
+  cue: function (i) {   // which sound effect goes with this line: new slide, new part, items appearing, code line, answer reveal
+    var f = this.flat[i], prev = this.flat[i - 1], k;
+    if (!prev || prev.sk !== f.sk) return f.s.k === 'title' ? 'intro' : (!prev || prev.c !== f.c) ? 'chime' : 'whoosh';
+    if (f.l.reveal) { for (k = i - 1; k >= 0 && this.flat[k].sk === f.sk; k--) if (this.flat[k].l.reveal) break; if (k < 0 || this.flat[k].sk !== f.sk) return 'ding'; }
+    if (f.s.k === 'code' && (f.l.hl || []).join() !== (prev.l.hl || []).join()) return 'tick';
+    var r0 = prev.l.r != null ? prev.l.r : prev.li + 1, r1 = f.l.r != null ? f.l.r : f.li + 1;
+    if (r1 > r0 && (f.s.items || f.s.k === 'compare')) return 'pop';
+    return null;
+  },
+  toggleMusic: function () {
+    S.lmOff = !S.lmOff; persist(); this.labels();
+    if (S.lmOff) MUSIC.stop(); else if (this.playing) { MUSIC.lessonOn(); MUSIC.lessonLevel(.6, .2); }
+  },
   say: function (i) {
     var self = this, f = this.flat[i], my = ++this.tok, sp = SPEEDS[S.lspd || 0];
     clearTimeout(this.tm); clearTimeout(this.wd);
     this.idx = i; this.show(i); this.t0 = performance.now(); this.played[i] = 1;
-    var est = this.dur[i];
-    function next() { if (my !== self.tok || !self.playing) return; clearTimeout(self.wd); self.screen.classList.remove('talk'); self.tm = setTimeout(function () { if (my === self.tok) self.adv(); }, 280); }
+    var est = this.dur[i], cue = this.cue(i), wait = { intro: .75, chime: .4, whoosh: .25 }[cue] || 0;
+    if (cue) LSFX.play(cue);
+    function next() { if (my !== self.tok || !self.playing) return; clearTimeout(self.wd); self.screen.classList.remove('talk'); MUSIC.lessonLevel(self.voiceOn() ? .62 : .55, .3); self.tm = setTimeout(function () { if (my === self.tok) self.adv(); }, 280); }
     function settle() {   // a voice that ends far too early (or errors) is not really speaking: keep the caption up for its normal time
       if (my !== self.tok) return;
       var el = (performance.now() - self.t0) / 1000;
       if (el < est * .3) { TTS.short = (TTS.short || 0) + 1; if (TTS.short >= 2) { TTS.broken = true; self.labels(); } clearTimeout(self.wd); self.tm = setTimeout(next, (est - el) * 1000); return; }
       TTS.short = 0; next();
     }
-    if (TTS.ok && !TTS.broken && !S.lvoff) {
-      try {
-        speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(speakable(f.l.en));
-        u.lang = (TTS.voice && TTS.voice.lang) || 'en-US'; if (TTS.voice) u.voice = TTS.voice;
-        u.rate = .95 * sp; u.onend = settle; u.onerror = settle;
-        this.screen.classList.add('talk'); speechSynthesis.speak(u);
-        this.wd = setTimeout(next, this.dur[i] * 2000 + 2500);
-        return;
-      } catch (e) { }
+    function go() {
+      if (my !== self.tok || !self.playing) return;
+      self.t0 = performance.now();
+      if (self.voiceOn()) {
+        try {
+          speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(speakable(f.l.en));
+          u.lang = (TTS.voice && TTS.voice.lang) || 'en-US'; if (TTS.voice) u.voice = TTS.voice;
+          u.rate = .95 * sp; u.onend = settle; u.onerror = settle;
+          self.screen.classList.add('talk'); MUSIC.lessonLevel(.36, .15); speechSynthesis.speak(u);
+          self.wd = setTimeout(next, self.dur[i] * 2000 + 2500);
+          return;
+        } catch (e) { }
+      }
+      self.screen.classList.add('talk');
+      self.tm = setTimeout(next, self.dur[i] * 1000);
     }
-    this.screen.classList.add('talk');
-    this.tm = setTimeout(next, this.dur[i] * 1000);
+    if (wait) this.tm = setTimeout(go, wait * 1000 / sp); else go();
   },
   adv: function () { if (!this.playing) return; if (this.idx + 1 >= this.to) this.finish(); else this.say(this.idx + 1); },
   seek: function (i, keepPlaying) {
@@ -585,13 +693,13 @@ var LESSON = {
         h('button', { class: 'btn alt', onclick: function () { self.play(); } }, '↺ Watch again'),
         stage != null ? h('button', { class: 'btn', onclick: function () { self.close(true); startStage(stage); } }, '▶ Play ' + stageName(stage)) :
           h('button', { class: 'btn', onclick: function () { self.close(true); openMap(); } }, '🗺 Open the map'))]);
-    this.endBox.classList.add('on'); SFX.play('clear');
+    this.endBox.classList.add('on'); LSFX.play('outro'); MUSIC.lessonLevel(.5, .4);
     var b = $('.lp-end .btn:not(.alt)', this.el); if (b) b.focus({ preventScroll: true });
   },
-  skip: function () { this.close(false); },
+  skip: function () { if (this.key === 'ov' && !S.lw.ov) { S.lskip = (S.lskip || 0) + 1; persist(); } this.close(false); },
   close: function (silent) {
     if (!this.el) return;
-    this.pause(); this.el.remove(); this.el = null; document.body.classList.remove('lessoning'); MUSIC.duck(false);
+    this.pause(); this.el.remove(); this.el = null; document.body.classList.remove('lessoning'); MUSIC.ducked = false; MUSIC.lessonOff(); MUSIC.duck(false);
     var after = this.o && this.o.after; this.o = null;
     if (!silent && after) after();
   },
@@ -604,6 +712,7 @@ var LESSON = {
     else if (k === 'ArrowLeft') { e.preventDefault(); this.seek(this.idx - 1, this.playing); }
     else if (k === 'c' || k === 'C') this.cycleCC();
     else if (k === 'm' || k === 'M') this.toggleVoice();
+    else if (k === 'b' || k === 'B') this.toggleMusic();
   }
 };
 document.addEventListener('visibilitychange', function () { if (document.hidden && LESSON.el && LESSON.playing) LESSON.pause(); });
@@ -1209,7 +1318,7 @@ FX.init();
 var modal = h('div', { class: 'modal', id: 'modal', role: 'dialog', 'aria-modal': 'true', onclick: function (e) { if (e.target === modal) closeModal(); } }, h('div', { class: 'box' }));
 document.body.append(modal);
 renderTitle(); show('title');
-if (lessonFor('ov') && !S.ls.ov) LESSON.open('ov', { autoplay: false });
+if (lessonFor('ov') && (!S.ls.ov || (!S.lw.ov && (S.lskip || 0) < 3))) LESSON.open('ov', { autoplay: false });   // intro poster until watched (or skipped 3 times)
 if (!S.musicOff) { MUSIC.start(); setTimeout(function () { if (SFX.ctx && SFX.ctx.state === 'running') document.querySelectorAll('.muhint').forEach(function (x) { x.remove(); }); }, 400); }
 window.__game = { X: function () { return GAMEX; }, MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) {
     if (!R || R.locked) return;

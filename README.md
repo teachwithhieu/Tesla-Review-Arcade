@@ -86,13 +86,14 @@ Có thể mở thử trực tiếp: nháy đúp `g6/index.html` — chạy đư�
 - Kịch bản (lời đọc EN + phụ đề VI) để giáo viên duyệt nằm trong Sheet "Review Lessons G6–G10 — Teacher Script Review" (mỗi dòng một chương, cột Decision: Approve / Edit / Rewrite).
 - Slide quá dài trên màn hình nhỏ sẽ tự thu cỡ chữ; nhân vật dẫn chuyện tự ẩn khi che chữ.
 
-- **Vào game lần đầu:** hiện bài ôn tổng quan với 2 nút ▶ Watch / Skip. Những lần sau không tự hiện; xem lại bằng nút **🎬 Review lesson** ở màn hình tiêu đề hoặc nút 🎬 trên bản đồ.
+- **Vào game:** hiện bài ôn tổng quan với 2 nút ▶ Watch / Skip (xem quy tắc tự hiện bên dưới); xem lại bằng nút **🎬 Watch the intro review** ở màn hình tiêu đề hoặc nút 🎬 trên bản đồ.
 - **Bấm vào một đảo lần đầu:** bài ôn của đảo đó tự chạy, có nút **Skip**. Những lần sau: nút **🎬 Review** trong hộp giới thiệu đảo; đảo nào đã xem có dấu 🎬✓ trên bản đồ.
 - Bài ôn là **slide chuyển động + giọng đọc tiếng Anh của trình duyệt + phụ đề EN/VI** (nút CC), có tạm dừng, tua, chọn chương, tốc độ 0.75–1.5×, tắt giọng (chỉ xem phụ đề). Không phải file video nên rất nhẹ và cập nhật được ngay. Máy nào không có giọng đọc thì tự chuyển sang chạy theo phụ đề.
-- Nhạc game tự nhỏ lại khi bài ôn chạy.
 - **Xem hết bài ôn của một đảo** (ít nhất 60% nội dung) được **+1 lượt trợ giúp** ở lần chơi kế tiếp của đảo đó.
 - **Sai từ 2 câu trở lên** trong một đảo: màn kết quả có nút **🎬 Rewatch: …** mở đúng chương liên quan tới các câu sai.
-- Phím tắt khi xem: Space = dừng/chạy · ← → = câu trước/sau · C = phụ đề EN/VI/tắt · M = bật/tắt giọng · Esc = bỏ qua.
+- **Nhạc nền + hiệu ứng âm thanh:** mỗi khối có một bản nhạc nền nhẹ riêng theo chủ đề (tự tạo bằng trình duyệt, không cần file nhạc), tự nhỏ lại khi giọng đọc nói và to lên giữa các câu, dừng khi tạm dừng bài. Hiệu ứng: mở bài, chuyển phần, chuyển slide, hiện từng ý, tô dòng code, hiện đáp án ví dụ, hoàn thành bài. Nút 🎵 trong trình phát (hoặc phím B) bật/tắt cả nhạc lẫn hiệu ứng của bài ôn.
+- **Bài mở đầu:** tự hiện mỗi lần vào game cho tới khi học sinh xem hết (bỏ qua tối đa 3 lần thì thôi tự hiện). Khi nội dung bài ôn thay đổi (build lại với JSON mới), bài mở đầu và bài của từng màn sẽ tự hiện lại một lần. Luôn xem lại được bằng nút **🎬 Watch the intro review** ngay dưới nút bắt đầu.
+- Phím tắt khi xem: Space = dừng/chạy · ← → = câu trước/sau · C = phụ đề EN/VI/tắt · M = bật/tắt giọng · B = bật/tắt nhạc & hiệu ứng · Esc = bỏ qua.
 
 **Sửa hoặc thêm bài ôn:** sửa `_source/lessons/gN.json` (cùng cấu trúc với `g6.json`), rồi chạy `python3 _source/build.py`.
 - `overview` = bài tổng quan; `stages` = bài của từng đảo, khoá là số thứ tự đảo bắt đầu từ `"0"`.
