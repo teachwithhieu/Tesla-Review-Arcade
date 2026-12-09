@@ -1,0 +1,1188 @@
+{
+ "overview": {
+  "t": "Grade 8 review: the big picture",
+  "chapters": [
+   {
+    "t": "Welcome",
+    "slides": [
+     {
+      "k": "title",
+      "icon": "🏰",
+      "h": "Grade 8 Review",
+      "sub": "ICT + Technology · Semester 1",
+      "lines": [
+       {
+        "en": "Greetings, brave knight! This is your Semester 1 review for ICT and Technology.",
+        "vi": "Chào hiệp sĩ dũng cảm! Đây là phần ôn tập Học kỳ 1 môn ICT và Technology."
+       },
+       {
+        "en": "In about four minutes, you will see the whole map of the dungeon, so you know what each room tests.",
+        "vi": "Trong khoảng bốn phút, bạn sẽ thấy toàn bộ bản đồ hầm ngục, để biết mỗi phòng kiểm tra điều gì."
+       }
+      ]
+     },
+     {
+      "k": "points",
+      "h": "What is in the exam?",
+      "items": [
+       {
+        "i": "💻",
+        "t": "ICT paper",
+        "s": "12 multiple choice · 16 true/false · 3 written questions"
+       },
+       {
+        "i": "🛠️",
+        "t": "Technology paper",
+        "s": "20 multiple choice · 3 written questions"
+       },
+       {
+        "i": "🐉",
+        "t": "Boss rooms",
+        "s": "the written questions, turned into challenges"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Your ICT paper has twelve multiple-choice questions, sixteen true or false statements, and three written questions.",
+        "vi": "Đề ICT có mười hai câu trắc nghiệm, mười sáu nhận định Đúng/Sai và ba câu tự luận."
+       },
+       {
+        "en": "Your Technology paper has twenty multiple-choice questions and three written questions.",
+        "vi": "Đề Technology có hai mươi câu trắc nghiệm và ba câu tự luận."
+       },
+       {
+        "en": "In this game, the written questions become the Boss rooms, so you practise them too.",
+        "vi": "Trong game, các câu tự luận trở thành phòng Boss, nên bạn cũng được luyện phần này."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "ICT big ideas",
+    "slides": [
+     {
+      "k": "points",
+      "h": "ICT: three big ideas",
+      "items": [
+       {
+        "i": "📊",
+        "t": "Data investigation",
+        "s": "PPDAC · outliers · correlation · clean the data"
+       },
+       {
+        "i": "🧭",
+        "t": "Algorithms",
+        "s": "pseudocode · flowcharts · logic gates · testing"
+       },
+       {
+        "i": "🐍",
+        "t": "Python",
+        "s": "print · input · int · if/elif/else · while loops"
+       }
+      ],
+      "lines": [
+       {
+        "en": "ICT has three big ideas. First, investigating data with the PPDAC cycle: Problem, Plan, Data, Analysis, Conclusion.",
+        "vi": "ICT có ba ý lớn. Thứ nhất, điều tra dữ liệu theo chu trình PPDAC: Vấn đề, Kế hoạch, Dữ liệu, Phân tích, Kết luận."
+       },
+       {
+        "en": "Second, algorithms: planning steps with pseudocode and flowcharts, logic gates, and testing with good test data.",
+        "vi": "Thứ hai, thuật toán: lên các bước bằng mã giả và lưu đồ, cổng logic, và kiểm thử bằng dữ liệu phù hợp."
+       },
+       {
+        "en": "Third, Python: print, input, int, decisions with if, elif and else, and while loops.",
+        "vi": "Thứ ba, Python: print, input, int, rẽ nhánh với if, elif, else, và vòng lặp while."
+       }
+      ]
+     },
+     {
+      "k": "code",
+      "h": "Python you must read and write",
+      "code": "qty = int(input(\"How many? \"))\nif qty >= 10:\n    print(\"Big order\")\nelif qty >= 5:\n    print(\"Medium order\")\nelse:\n    print(\"Small order\")",
+      "lines": [
+       {
+        "en": "Input always gives text, so int turns it into a whole number you can calculate with.",
+        "vi": "Input luôn trả về chữ, nên int đổi nó thành số nguyên để tính toán.",
+        "hl": [
+         0
+        ]
+       },
+       {
+        "en": "Python checks the conditions from the top. The first true condition runs, and the rest are skipped.",
+        "vi": "Python xét các điều kiện từ trên xuống. Điều kiện đúng đầu tiên được chạy, các nhánh còn lại bị bỏ qua.",
+        "hl": [
+         1,
+         3
+        ]
+       },
+       {
+        "en": "Else runs only when no condition is true. And remember the colon and the indentation.",
+        "vi": "Else chỉ chạy khi không điều kiện nào đúng. Và nhớ dấu hai chấm cùng thụt lề.",
+        "hl": [
+         5,
+         6
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Technology big ideas",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Technology: build a program for a client",
+      "items": [
+       {
+        "i": "🎯",
+        "t": "Inquire",
+        "s": "specific problem statement · client · primary research"
+       },
+       {
+        "i": "📏",
+        "t": "Specify",
+        "s": "measurable success criteria · compare design ideas with evidence"
+       },
+       {
+        "i": "🗓️",
+        "t": "Plan and build",
+        "s": "tasks, people, time, resources · log every change"
+       },
+       {
+        "i": "🧪",
+        "t": "Test and evaluate",
+        "s": "test plan · user testing · judge against the criteria · impact"
+       }
+      ],
+      "lines": [
+       {
+        "en": "In Technology you design a program for a client. Start with a specific problem statement and primary research.",
+        "vi": "Trong Technology, bạn thiết kế chương trình cho một khách hàng. Bắt đầu bằng mô tả vấn đề cụ thể và nghiên cứu sơ cấp."
+       },
+       {
+        "en": "Write success criteria that can be measured, and choose between design ideas using evidence.",
+        "vi": "Viết tiêu chí thành công đo được, và chọn giữa các ý tưởng dựa trên bằng chứng."
+       },
+       {
+        "en": "Plan the tasks, the people, the time and the resources, and record every change in a development log.",
+        "vi": "Lên kế hoạch công việc, người làm, thời gian và nguồn lực, và ghi mọi thay đổi vào nhật ký phát triển."
+       },
+       {
+        "en": "Finally, test with real users and judge the program against each criterion, with evidence.",
+        "vi": "Cuối cùng, kiểm thử với người dùng thật và đánh giá chương trình theo từng tiêu chí, có bằng chứng."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Exam traps",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Watch out for these traps",
+      "items": [
+       {
+        "i": "➗",
+        "t": "// and %",
+        "s": "17 // 5 = 3 (whole part) · 17 % 5 = 2 (remainder)"
+       },
+       {
+        "i": "⚖️",
+        "t": ">= vs >",
+        "s": "\"at least 2\" means >= 2"
+       },
+       {
+        "i": "🔁",
+        "t": "Loops",
+        "s": "trace every check of the condition, including the last false one"
+       },
+       {
+        "i": "🧾",
+        "t": "Evaluate, not describe",
+        "s": "criterion + evidence + reason"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Now, the traps. Double slash gives the whole-number part of a division, and percent gives the remainder.",
+        "vi": "Giờ đến các bẫy. Hai dấu gạch chéo cho phần nguyên của phép chia, còn dấu phần trăm cho số dư."
+       },
+       {
+        "en": "At least two means greater than or equal to two, not greater than two.",
+        "vi": "\"Ít nhất hai\" nghĩa là lớn hơn hoặc bằng hai, không phải lớn hơn hai."
+       },
+       {
+        "en": "When you trace a loop, write a row for every check of the condition, including the last one that is false.",
+        "vi": "Khi dò vòng lặp, ghi một dòng cho mỗi lần kiểm tra điều kiện, kể cả lần cuối cho kết quả sai."
+       },
+       {
+        "en": "And an evaluation is not a description: name the criterion, give the evidence, and explain why.",
+        "vi": "Và đánh giá không phải mô tả: nêu tiêu chí, đưa bằng chứng và giải thích lý do."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Your quest plan",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Your plan",
+      "items": [
+       {
+        "i": "🗝️",
+        "t": "Clear the rooms in order",
+        "s": "each room gives up to 3 stars"
+       },
+       {
+        "i": "🎬",
+        "t": "Short review first",
+        "s": "skip it, or watch again with the film button"
+       },
+       {
+        "i": "📖",
+        "t": "Read WHY",
+        "s": "after every answer"
+       },
+       {
+        "i": "🔁",
+        "t": "Fix Mistakes",
+        "s": "replays the questions you missed"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Here is your quest plan. Clear the rooms in order. Each one gives up to three stars.",
+        "vi": "Kế hoạch chinh phục: đi qua các phòng theo thứ tự. Mỗi phòng cho tối đa ba sao."
+       },
+       {
+        "en": "Every room starts with a short review. Skip it, or watch it again with the film button.",
+        "vi": "Mỗi phòng mở đầu bằng một bài ôn ngắn. Có thể bỏ qua, hoặc xem lại bằng nút 🎬."
+       },
+       {
+        "en": "Read the explanation after every answer, and use Fix Mistakes to practise what you missed. Onward, knight!",
+        "vi": "Đọc phần giải thích sau mỗi câu, và dùng Fix Mistakes để luyện lại câu sai. Tiến lên, hiệp sĩ!"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "stages": {
+  "0": {
+   "t": "Slime Cellar review: data, Python basics and loops",
+   "chapters": [
+    {
+     "t": "Investigating data",
+     "slides": [
+      {
+       "k": "points",
+       "h": "PPDAC and clean data",
+       "items": [
+        {
+         "i": "🔁",
+         "t": "PPDAC",
+         "s": "Problem → Plan → Data → Analysis → Conclusion"
+        },
+        {
+         "i": "🚩",
+         "t": "Outlier",
+         "s": "a value far from the others · check it before using it"
+        },
+        {
+         "i": "📈",
+         "t": "Positive correlation",
+         "s": "both go up together · correlation is not proof of cause"
+        },
+        {
+         "i": "🧹",
+         "t": "Clean the data",
+         "s": "one format for every value · use drop-down lists next time"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Slime Cellar. Data investigations follow PPDAC: problem, plan, data, analysis, and conclusion.",
+         "vi": "Chào mừng đến Slime Cellar. Điều tra dữ liệu đi theo PPDAC: vấn đề, kế hoạch, dữ liệu, phân tích và kết luận."
+        },
+        {
+         "en": "An outlier is a value far away from the others, like ninety in a list of tens. Check it before you use it.",
+         "vi": "Giá trị ngoại lai là giá trị nằm rất xa các giá trị khác, như chín mươi giữa một dãy số khoảng mười. Hãy kiểm tra trước khi dùng."
+        },
+        {
+         "en": "When points on a scatter graph rise from left to right, there is a positive correlation. But that alone does not prove one thing causes the other.",
+         "vi": "Khi các điểm trên biểu đồ phân tán đi lên từ trái sang phải, đó là tương quan thuận. Nhưng chỉ vậy thì chưa chứng minh cái này gây ra cái kia."
+        },
+        {
+         "en": "If people typed the same answer in many ways, clean the data into one format, and use a drop-down list next time.",
+         "vi": "Nếu mọi người gõ cùng một câu trả lời theo nhiều cách, hãy làm sạch dữ liệu về một định dạng, và dùng danh sách thả xuống lần sau."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ]
+    },
+    {
+     "t": "Python basics",
+     "slides": [
+      {
+       "k": "code",
+       "h": "Input, numbers and operators",
+       "code": "print(\"Hello\")         → Hello\nage = int(input(\"Age: \"))\nprint(23 // 4, 23 % 4)  → 5 3\nscore = 0              ← a variable",
+       "lines": [
+        {
+         "en": "Print displays text on the screen.",
+         "vi": "Print hiển thị chữ lên màn hình.",
+         "hl": [
+          0
+         ]
+        },
+        {
+         "en": "Input always returns text, so wrap it in int to get a whole number for calculations.",
+         "vi": "Input luôn trả về chữ, nên bọc nó trong int để có số nguyên dùng tính toán.",
+         "hl": [
+          1
+         ]
+        },
+        {
+         "en": "Double slash is whole-number division, and percent is the remainder. Twenty-three divided by four gives five, remainder three.",
+         "vi": "Hai dấu gạch chéo là chia lấy phần nguyên, dấu phần trăm là lấy dư. Hai mươi ba chia bốn được năm, dư ba.",
+         "hl": [
+          2
+         ]
+        },
+        {
+         "en": "A variable is a named storage location whose value can change while the program runs.",
+         "vi": "Biến là một vùng lưu trữ có tên, giá trị của nó có thể thay đổi khi chương trình chạy.",
+         "hl": [
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q11"
+     ]
+    },
+    {
+     "t": "Decisions and loops",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: trace the loop",
+       "q": "How many numbers are printed?",
+       "opts": [
+        "2",
+        "3",
+        "4",
+        "8"
+       ],
+       "ans": 1,
+       "lines": [
+        {
+         "en": "Pseudocode writes an algorithm in structured plain language, before you code it. Now trace this loop.",
+         "vi": "Mã giả viết thuật toán bằng ngôn ngữ thường có cấu trúc, trước khi lập trình. Giờ hãy dò vòng lặp này."
+        },
+        {
+         "en": "N starts at two. Each time it is less than eight, it is printed, then increased by two.",
+         "vi": "N bắt đầu bằng hai. Mỗi lần còn nhỏ hơn tám thì được in ra, rồi tăng thêm hai."
+        },
+        {
+         "en": "It prints two, four and six. Then n becomes eight, the condition is false, and the loop stops. So three numbers.",
+         "vi": "Chương trình in hai, bốn và sáu. Rồi n thành tám, điều kiện sai, vòng lặp dừng. Vậy là ba số.",
+         "reveal": true
+        },
+        {
+         "en": "For decisions, if, elif and else are checked from the top, and and means both conditions must be true. Good luck in the cellar!",
+         "vi": "Với rẽ nhánh, if, elif, else được xét từ trên xuống, và \"and\" nghĩa là cả hai điều kiện phải đúng. Chúc may mắn dưới hầm!",
+         "reveal": true
+        }
+       ],
+       "code": "n = 2\nwhile n < 8:\n    print(n)\n    n = n + 2"
+      }
+     ],
+     "qs": [
+      "Q8",
+      "Q9",
+      "Q10",
+      "Q12"
+     ]
+    }
+   ]
+  },
+  "1": {
+   "t": "Bat Cavern review: understanding the problem and the client",
+   "chapters": [
+    {
+     "t": "Investigate before you design",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Know the problem",
+       "items": [
+        {
+         "i": "🎯",
+         "t": "Problem statement",
+         "s": "specific: who is affected, what happens, and why"
+        },
+        {
+         "i": "👤",
+         "t": "Client",
+         "s": "the person or group the solution is made for"
+        },
+        {
+         "i": "🗣️",
+         "t": "Primary research",
+         "s": "collected first-hand, e.g. interviewing staff"
+        },
+        {
+         "i": "❓",
+         "t": "Data shows WHAT",
+         "s": "find out WHY before you recommend a change"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Bat Cavern. A good problem statement is specific: who is affected, what happens, and why.",
+         "vi": "Chào mừng đến Bat Cavern. Mô tả vấn đề tốt phải cụ thể: ai bị ảnh hưởng, chuyện gì xảy ra, và vì sao."
+        },
+        {
+         "en": "The client is the person or group the solution is made for, usually the person who asked for it.",
+         "vi": "Khách hàng là người hoặc nhóm mà giải pháp được làm cho, thường là người đặt ra yêu cầu."
+        },
+        {
+         "en": "Primary research is collected first-hand by the team, for example by interviewing the people involved.",
+         "vi": "Nghiên cứu sơ cấp do nhóm tự thu thập, ví dụ phỏng vấn những người liên quan."
+        },
+        {
+         "en": "Data shows what happens. Find out why it happens before you recommend a change.",
+         "vi": "Dữ liệu cho biết chuyện gì xảy ra. Hãy tìm hiểu vì sao trước khi đề xuất thay đổi."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+     ]
+    },
+    {
+     "t": "Specify and choose",
+     "slides": [
+      {
+       "k": "points",
+       "h": "From ideas to a justified choice",
+       "items": [
+        {
+         "i": "🔍",
+         "t": "Existing products",
+         "s": "features to adapt, weaknesses to avoid"
+        },
+        {
+         "i": "📏",
+         "t": "Measurable criterion",
+         "s": "a test and a target, e.g. correct total for 10 of 10 test orders"
+        },
+        {
+         "i": "⚖️",
+         "t": "Two or more ideas",
+         "s": "compare them with the specification and the test evidence"
+        },
+        {
+         "i": "📋",
+         "t": "Drop-down list",
+         "s": "fixed choices keep the data consistent"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Analysing an existing product helps you find features to adapt and weaknesses to avoid.",
+         "vi": "Phân tích sản phẩm có sẵn giúp tìm đặc điểm để vận dụng và điểm yếu cần tránh."
+        },
+        {
+         "en": "A measurable success criterion names a test and a target, like the correct total for ten out of ten test orders.",
+         "vi": "Tiêu chí thành công đo được nêu rõ bài kiểm tra và mục tiêu, như tính đúng tổng cho mười trên mười đơn thử."
+        },
+        {
+         "en": "Present at least two ideas, and choose using the specification and test evidence, such as fewer typing mistakes with a numbered menu.",
+         "vi": "Đưa ra ít nhất hai ý tưởng, và chọn dựa trên đặc tả cùng bằng chứng kiểm thử, như menu đánh số giúp ít gõ sai hơn."
+        },
+        {
+         "en": "And a drop-down list keeps data consistent, because users can only choose fixed values.",
+         "vi": "Và danh sách thả xuống giữ dữ liệu thống nhất, vì người dùng chỉ được chọn các giá trị cố định."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q1",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q9"
+     ]
+    },
+    {
+     "t": "Plan the logic",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Flowchart symbols",
+       "items": [
+        {
+         "i": "⬭",
+         "t": "Terminator",
+         "s": "START and END"
+        },
+        {
+         "i": "▱",
+         "t": "Parallelogram",
+         "s": "INPUT or OUTPUT"
+        },
+        {
+         "i": "▭",
+         "t": "Rectangle",
+         "s": "a process, e.g. total = price × qty"
+        },
+        {
+         "i": "◇",
+         "t": "Diamond",
+         "s": "a decision with Yes and No branches"
+        }
+       ],
+       "lines": [
+        {
+         "en": "A flowchart shows the steps and decisions of a program before it is coded.",
+         "vi": "Lưu đồ thể hiện các bước và các quyết định của chương trình trước khi lập trình.",
+         "r": 1
+        },
+        {
+         "en": "Rounded shapes start and end it, parallelograms show input and output, and rectangles show a process.",
+         "vi": "Hình bo tròn là bắt đầu và kết thúc, hình bình hành là nhập và xuất, hình chữ nhật là xử lý.",
+         "r": 3
+        },
+        {
+         "en": "And a diamond is a decision, with a yes branch and a no branch. Good luck in the cavern!",
+         "vi": "Còn hình thoi là quyết định, có nhánh Yes và nhánh No. Chúc may mắn trong hang dơi!",
+         "r": 4
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q10"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "t": "Skeleton Crypt review: logic and a short program",
+   "chapters": [
+    {
+     "t": "Logic gates",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: the library alarm",
+       "q": "The door is CLOSED, it is 8 pm, the button is NOT pressed. Does the alarm ring?",
+       "opts": [
+        "Yes",
+        "No"
+       ],
+       "ans": 1,
+       "lines": [
+        {
+         "en": "Welcome to the Skeleton Crypt. An AND gate gives one only when both inputs are one. An OR gate gives one when at least one input is one.",
+         "vi": "Chào mừng đến Skeleton Crypt. Cổng AND cho ra một chỉ khi cả hai đầu vào là một. Cổng OR cho ra một khi có ít nhất một đầu vào là một."
+        },
+        {
+         "en": "Try this alarm. The door is closed, it is eight p m, and the button is not pressed.",
+         "vi": "Thử với chiếc chuông báo này. Cửa đóng, lúc tám giờ tối, và nút không được bấm."
+        },
+        {
+         "en": "Work out the bracket first: door open AND late is zero, because the door is closed. Zero OR zero is zero. No alarm.",
+         "vi": "Tính trong ngoặc trước: cửa mở VÀ muộn bằng không, vì cửa đóng. Không HOẶC không bằng không. Chuông không kêu.",
+         "reveal": true
+        }
+       ],
+       "code": "alarm = (door open AND after 6 pm) OR button pressed"
+      }
+     ],
+     "qs": [
+      "Q13 a)",
+      "Q13 b)",
+      "Q13 c)",
+      "Q13 d)"
+     ]
+    },
+    {
+     "t": "Reading a program",
+     "slides": [
+      {
+       "k": "code",
+       "h": "Sequence, variables, int",
+       "code": "price = 20000\nqty = int(input(\"How many? \"))\ntotal = price * qty\nprint(\"Total:\", total)",
+       "lines": [
+        {
+         "en": "Price, qty and total are variables, and the lines run one after another, from top to bottom. That is sequence.",
+         "vi": "Price, qty và total là các biến, và các dòng chạy lần lượt từ trên xuống. Đó là cấu trúc tuần tự.",
+         "hl": [
+          0,
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "en": "If the user types four, the total is twenty thousand times four: eighty thousand.",
+         "vi": "Nếu người dùng gõ bốn, tổng là hai mươi nghìn nhân bốn: tám mươi nghìn.",
+         "hl": [
+          2,
+          3
+         ]
+        },
+        {
+         "en": "Without int, the input stays as text, so the program cannot calculate the correct total. Good luck in the crypt!",
+         "vi": "Thiếu int, dữ liệu nhập vẫn là chữ, nên chương trình không tính được tổng đúng. Chúc may mắn trong hầm mộ!",
+         "hl": [
+          1
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q14 a)",
+      "Q14 b)",
+      "Q14 c)",
+      "Q14 d)"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "t": "Goblin Forge review: plan, test and evaluate",
+   "chapters": [
+    {
+     "t": "Plan and work as a team",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Run the project",
+       "items": [
+        {
+         "i": "🗓️",
+         "t": "Development plan",
+         "s": "tasks · who does them · how long · resources"
+        },
+        {
+         "i": "🧪",
+         "t": "Tester",
+         "s": "prepares test cases and records the results"
+        },
+        {
+         "i": "📒",
+         "t": "Development log",
+         "s": "record and justify every change"
+        },
+        {
+         "i": "✅",
+         "t": "Running out of time?",
+         "s": "keep the working version, record the problem, fix it if time remains"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Goblin Forge. A development plan lists the tasks, who does them, how long they take, and the resources needed.",
+         "vi": "Chào mừng đến Goblin Forge. Kế hoạch phát triển liệt kê công việc, người làm, thời gian cần và nguồn lực."
+        },
+        {
+         "en": "In a team, the tester prepares test cases and records the results.",
+         "vi": "Trong nhóm, người kiểm thử chuẩn bị các trường hợp kiểm thử và ghi lại kết quả."
+        },
+        {
+         "en": "Keep a development log to record and justify every change you make.",
+         "vi": "Ghi nhật ký phát triển để lưu lại và giải thích mọi thay đổi."
+        },
+        {
+         "en": "If one feature is not ready in time, keep the working version, record the problem, and fix it only if time remains.",
+         "vi": "Nếu một tính năng chưa xong kịp, giữ phiên bản đang chạy tốt, ghi lại vấn đề, và chỉ sửa nếu còn thời gian."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14"
+     ]
+    },
+    {
+     "t": "Testing",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Find the problems",
+       "items": [
+        {
+         "i": "👀",
+         "t": "User testing",
+         "s": "watch real users, time them, note where they get stuck"
+        },
+        {
+         "i": "📋",
+         "t": "Test plan",
+         "s": "a problem = actual result does not match the expected result"
+        }
+       ],
+       "lines": [
+        {
+         "en": "The best data about ease of use comes from watching real users, timing them, and noting where they get stuck.",
+         "vi": "Dữ liệu tốt nhất về độ dễ dùng đến từ việc quan sát người dùng thật, bấm giờ và ghi lại chỗ họ bị vướng."
+        },
+        {
+         "en": "In a test plan, a test shows a problem when the actual result does not match the expected result.",
+         "vi": "Trong kế hoạch kiểm thử, một bài kiểm cho thấy lỗi khi kết quả thực tế không khớp kết quả mong đợi."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q15",
+      "Q16"
+     ]
+    },
+    {
+     "t": "Evaluate and improve",
+     "slides": [
+      {
+       "k": "compare",
+       "h": "Description or evaluation?",
+       "left": {
+        "t": "📝 Description",
+        "s": "\"The program has a menu and prints a receipt.\""
+       },
+       "right": {
+        "t": "⚖️ Evaluation",
+        "s": "\"It met 4 of 5 criteria; it failed the speed criterion because…\""
+       },
+       "lines": [
+        {
+         "en": "A description only says what the program has. An evaluation judges it against the criteria, with evidence and reasons.",
+         "vi": "Mô tả chỉ nói chương trình có gì. Đánh giá thì xét nó theo các tiêu chí, kèm bằng chứng và lý do."
+        },
+        {
+         "en": "Improvements should answer user feedback directly, and impact is a real change for the users, like a shorter waiting time.",
+         "vi": "Cải tiến nên đáp ứng trực tiếp góp ý của người dùng, và tác động là thay đổi thật với người dùng, như thời gian chờ ngắn hơn."
+        },
+        {
+         "en": "And protect privacy: store only the data you need, protect the file, and delete old records. Good luck at the forge!",
+         "vi": "Và bảo vệ quyền riêng tư: chỉ lưu dữ liệu cần thiết, bảo vệ tệp và xoá dữ liệu cũ. Chúc may mắn ở lò rèn!"
+        }
+       ],
+       "note": "🔒 Privacy: minimum data · protected · deleted when no longer needed"
+      }
+     ],
+     "qs": [
+      "Q17",
+      "Q18",
+      "Q19",
+      "Q20"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "t": "Golem Hall review: flowcharts and test data",
+   "chapters": [
+    {
+     "t": "Reading a flowchart",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Follow the arrows",
+       "items": [
+        {
+         "i": "▱",
+         "t": "Parallelogram",
+         "s": "input or output"
+        },
+        {
+         "i": "◇",
+         "t": "Diamond",
+         "s": "one decision → exactly one path, Yes or No"
+        },
+        {
+         "i": "➕",
+         "t": "Need another rule?",
+         "s": "add another decision, or join conditions with OR"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to Golem Hall. In a flowchart, parallelograms show input or output.",
+         "vi": "Chào mừng đến Golem Hall. Trong lưu đồ, hình bình hành thể hiện nhập hoặc xuất."
+        },
+        {
+         "en": "At each diamond, follow only one branch, yes or no. So one input can never give both outputs.",
+         "vi": "Ở mỗi hình thoi chỉ đi theo một nhánh, Yes hoặc No. Vì vậy một đầu vào không bao giờ cho ra cả hai kết quả."
+        },
+        {
+         "en": "To handle a new case, such as a temperature that is too low, add another decision, or join conditions with or.",
+         "vi": "Để xử lý trường hợp mới, như nhiệt độ quá thấp, thêm một quyết định nữa, hoặc nối các điều kiện bằng OR."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q15 a)",
+      "Q15 b)",
+      "Q15 c)",
+      "Q15 d)"
+     ]
+    },
+    {
+     "t": "Choosing test data",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Valid answers: 1 to 10",
+       "items": [
+        {
+         "i": "🟢",
+         "t": "Normal",
+         "s": "a typical valid value, e.g. 5"
+        },
+        {
+         "i": "🟡",
+         "t": "Boundary",
+         "s": "at the edge of the valid range, e.g. 1 or 10"
+        },
+        {
+         "i": "🔴",
+         "t": "Invalid",
+         "s": "outside the range, e.g. 15 or -2"
+        },
+        {
+         "i": "⚠️",
+         "t": "No error ≠ success",
+         "s": "it must still meet every success criterion"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Imagine a program that accepts numbers from one to ten. Five is normal data.",
+         "vi": "Hãy tưởng tượng chương trình nhận số từ một đến mười. Năm là dữ liệu bình thường."
+        },
+        {
+         "en": "One and ten are boundary data, right at the edges of the valid range.",
+         "vi": "Một và mười là dữ liệu biên, nằm đúng ở mép của khoảng hợp lệ."
+        },
+        {
+         "en": "Fifteen is invalid data. It checks how the program handles wrong input.",
+         "vi": "Mười lăm là dữ liệu không hợp lệ. Nó kiểm tra cách chương trình xử lý dữ liệu sai."
+        },
+        {
+         "en": "And running without an error message does not mean a program meets its success criteria. Good luck in the hall!",
+         "vi": "Và chạy không báo lỗi không có nghĩa là chương trình đạt các tiêu chí thành công. Chúc may mắn trong đại sảnh!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q16 a)",
+      "Q16 b)",
+      "Q16 c)",
+      "Q16 d)"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "t": "Dragon's Lair review: written algorithms and Python",
+   "chapters": [
+    {
+     "t": "Algorithms and flowcharts",
+     "slides": [
+      {
+       "k": "code",
+       "h": "A complete algorithm",
+       "code": "START\nINPUT height\nIF height >= 140 THEN\n    OUTPUT \"You can ride\"\nELSE\n    OUTPUT \"Too short\"\nEND",
+       "lines": [
+        {
+         "en": "Welcome to the Dragon's Lair, the written questions. A full algorithm has a start and an end, an input, a decision, and an output on each branch.",
+         "vi": "Chào mừng đến hang rồng, phần tự luận. Một thuật toán đầy đủ có bắt đầu và kết thúc, nhập dữ liệu, một quyết định, và kết quả trên mỗi nhánh.",
+         "hl": [
+          0,
+          1,
+          6
+         ]
+        },
+        {
+         "en": "Each part earns marks, so check the condition and the output on both the yes and the no branch.",
+         "vi": "Mỗi phần đều có điểm, nên kiểm tra điều kiện và kết quả trên cả nhánh Yes lẫn nhánh No.",
+         "hl": [
+          2,
+          3,
+          4,
+          5
+         ]
+        },
+        {
+         "en": "In a flowchart, that decision is a diamond with two exits, yes and no.",
+         "vi": "Trong lưu đồ, quyết định đó là hình thoi có hai lối ra, Yes và No.",
+         "hl": [
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q17"
+     ]
+    },
+    {
+     "t": "Writing Python",
+     "slides": [
+      {
+       "k": "code",
+       "h": "Four marks, four parts",
+       "code": "points = int(input(\"Points: \"))\nif points >= 100:\n    print(\"Free gift!\")\nelse:\n    print(100 - points, \"more points needed\")",
+       "lines": [
+        {
+         "en": "Convert the input with int, so you can compare and calculate.",
+         "vi": "Chuyển dữ liệu nhập bằng int, để so sánh và tính toán được.",
+         "hl": [
+          0
+         ]
+        },
+        {
+         "en": "Use greater than or equal when the question says at least.",
+         "vi": "Dùng lớn hơn hoặc bằng khi đề nói \"ít nhất\".",
+         "hl": [
+          1
+         ]
+        },
+        {
+         "en": "Add an else branch, and calculate what is still needed. Check the colons and the indentation.",
+         "vi": "Thêm nhánh else, và tính phần còn thiếu. Kiểm tra dấu hai chấm và thụt lề.",
+         "hl": [
+          3,
+          4
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q18"
+     ]
+    },
+    {
+     "t": "Tracing a loop",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: trace the total",
+       "q": "What does the program print?",
+       "opts": [
+        "6",
+        "8",
+        "12",
+        "20"
+       ],
+       "ans": 2,
+       "lines": [
+        {
+         "en": "To trace a loop, make a table with a row for every check of the condition.",
+         "vi": "Để dò vòng lặp, lập bảng có một dòng cho mỗi lần kiểm tra điều kiện."
+        },
+        {
+         "en": "N is two, four, six, then eight. Total becomes two, then six, then twelve. When n is eight the condition is false, so it prints twelve.",
+         "vi": "N lần lượt là hai, bốn, sáu, rồi tám. Total thành hai, rồi sáu, rồi mười hai. Khi n bằng tám điều kiện sai, nên in ra mười hai.",
+         "reveal": true
+        },
+        {
+         "en": "To change how far a loop counts, change only the condition, for example n less than or equal to ten. Good luck, dragon slayer!",
+         "vi": "Để đổi phạm vi đếm của vòng lặp, chỉ cần đổi điều kiện, ví dụ n nhỏ hơn hoặc bằng mười. Chúc may mắn, người diệt rồng!",
+         "reveal": true
+        }
+       ],
+       "code": "total = 0\nn = 2\nwhile n <= 6:\n    total = total + n\n    n = n + 2\nprint(total)"
+      }
+     ],
+     "qs": [
+      "Q19a",
+      "Q19b",
+      "Q19c"
+     ]
+    }
+   ]
+  },
+  "6": {
+   "t": "Lich Throne review: written design questions",
+   "chapters": [
+    {
+     "t": "Client, purpose and criteria",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Inquire with purpose",
+       "items": [
+        {
+         "i": "👤",
+         "t": "Client + purpose",
+         "s": "who it is for, and the decision it helps them make"
+        },
+        {
+         "i": "📊",
+         "t": "What to show",
+         "s": "each item must help that decision, with a reason"
+        },
+        {
+         "i": "⏱️",
+         "t": "Measurable criterion",
+         "s": "target + test, e.g. finds the answer within 30 s — time them"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Lich Throne, the written design questions. Name the client and the purpose: the decision the product helps them make.",
+         "vi": "Chào mừng đến Ngai vàng của Lich, phần tự luận thiết kế. Nêu khách hàng và mục đích: quyết định mà sản phẩm giúp họ đưa ra."
+        },
+        {
+         "en": "Everything you choose to show must help that decision, and you must say how.",
+         "vi": "Mọi thứ bạn chọn hiển thị đều phải giúp cho quyết định đó, và phải giải thích giúp như thế nào."
+        },
+        {
+         "en": "A measurable criterion has a target and a test, for example finding the answer within thirty seconds, tested by timing the user.",
+         "vi": "Tiêu chí đo được có mục tiêu và cách kiểm tra, ví dụ tìm ra câu trả lời trong ba mươi giây, kiểm tra bằng cách bấm giờ người dùng."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q21a",
+      "Q21b",
+      "Q21c"
+     ]
+    },
+    {
+     "t": "Plan and manage risk",
+     "slides": [
+      {
+       "k": "points",
+       "h": "A sensible plan",
+       "items": [
+        {
+         "i": "1️⃣",
+         "t": "Research and design",
+         "s": "specification · flowchart"
+        },
+        {
+         "i": "2️⃣",
+         "t": "Build",
+         "s": "the main program first"
+        },
+        {
+         "i": "3️⃣",
+         "t": "Test and debug",
+         "s": "loops, validation, test plan"
+        },
+        {
+         "i": "4️⃣",
+         "t": "Improve and evaluate",
+         "s": "then present"
+        },
+        {
+         "i": "🛟",
+         "t": "Risk → reduce it",
+         "s": "e.g. lost code → save versions to a shared folder every day"
+        }
+       ],
+       "lines": [
+        {
+         "en": "A sensible plan goes from research and design, to building, to testing and debugging, then improving and evaluating.",
+         "vi": "Kế hoạch hợp lý đi từ nghiên cứu và thiết kế, đến xây dựng, kiểm thử và gỡ lỗi, rồi cải tiến và đánh giá.",
+         "r": 4
+        },
+        {
+         "en": "For every realistic risk, give a matching way to reduce it, like saving versions to a shared folder every day.",
+         "vi": "Với mỗi rủi ro thực tế, đưa ra cách giảm tương ứng, như lưu phiên bản vào thư mục chung mỗi ngày.",
+         "r": 5
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q22a",
+      "Q22b"
+     ]
+    },
+    {
+     "t": "Evaluate with evidence",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Use the test table",
+       "items": [
+        {
+         "i": "✔️",
+         "t": "Met or not met",
+         "s": "compare each result with its target, e.g. 50 s is more than 30 s → not met"
+        },
+        {
+         "i": "🔧",
+         "t": "Improvements",
+         "s": "each one justified by a failed criterion or a user comment"
+        },
+        {
+         "i": "🌱",
+         "t": "Impact",
+         "s": "a positive or negative effect on the users, with a reason"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Compare every result with its target. If the target was thirty seconds and users took fifty, that criterion was not met.",
+         "vi": "So từng kết quả với mục tiêu. Nếu mục tiêu là ba mươi giây mà người dùng mất năm mươi giây, tiêu chí đó chưa đạt."
+        },
+        {
+         "en": "Justify each improvement with evidence: a failed criterion or a user's comment.",
+         "vi": "Giải thích mỗi cải tiến bằng bằng chứng: một tiêu chí chưa đạt hoặc góp ý của người dùng."
+        },
+        {
+         "en": "And describe one impact on the users, positive or negative, with a reason. Good luck at the throne!",
+         "vi": "Và nêu một tác động lên người dùng, tích cực hay tiêu cực, kèm lý do. Chúc may mắn ở ngai vàng!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q23a",
+      "Q23b",
+      "Q23c"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -250,14 +250,6 @@
     [
      "p",
      "An icon must stay perfectly sharp on every screen size of a web page. Which export format is the most suitable?"
-    ],
-    [
-     "p",
-     "2. True/False (4.0 points)"
-    ],
-    [
-     "p",
-     "Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each question has 4 statements; each correct choice: 0.25 points."
     ]
    ],
    "opts": [
@@ -531,10 +523,6 @@
     [
      "p",
      "Three students build a clickable prototype of a school app in Figma."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "A frame in Figma can represent one screen of a mobile app.",
@@ -556,10 +544,6 @@
     [
      "p",
      "Three students build a clickable prototype of a school app in Figma."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "Prototype connections between frames let testers click through the app without any code.",
@@ -581,10 +565,6 @@
     [
      "p",
      "Three students build a clickable prototype of a school app in Figma."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "A shared library of styles and components helps the three students keep colours and buttons the same on every screen.",
@@ -606,10 +586,6 @@
     [
      "p",
      "Three students build a clickable prototype of a school app in Figma."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "Exporting a frame as a PNG image keeps its prototype interactions working when the PNG is opened.",
@@ -642,7 +618,16 @@
    ],
    "ans": 1,
    "exp": "1200 × 800 = 960,000 pixels; 24 bits = 3 bytes per pixel (0.25); 960,000 × 3 = 2,880,000 bytes = 2.88 MB (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "type",
+    "prompt": "Type the uncompressed size of the 1200 × 800 photo with 24-bit colour, in BYTES.",
+    "ph": "bytes",
+    "accept": [
+     "^2[.,]?880[.,]?000(bytes|byte|b)?$"
+    ],
+    "show": "2,880,000 bytes = 2.88 MB (960,000 pixels × 3 bytes)"
+   }
   },
   {
    "id": "ICT10-W17b-1",
@@ -665,7 +650,16 @@
    ],
    "ans": 0,
    "exp": "2.88 ÷ 0.48 = 6 (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "type",
+    "prompt": "2.88 MB is compressed to 0.48 MB. By what factor is it smaller?",
+    "ph": "factor",
+    "accept": [
+     "^6(x|times|:1|lan|lần)?$"
+    ],
+    "show": "6 (2.88 ÷ 0.48 = 6)"
+   }
   },
   {
    "id": "ICT10-W17c-2",
@@ -711,7 +705,16 @@
    ],
    "ans": 2,
    "exp": "30 seconds × 30 frames per second = 900 frames (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "type",
+    "prompt": "How many frames are in a 30-second video at 30 frames per second?",
+    "ph": "frames",
+    "accept": [
+     "^900(frames)?$"
+    ],
+    "show": "900 frames"
+   }
   },
   {
    "id": "ICT10-W18b-4",
@@ -734,7 +737,17 @@
    ],
    "ans": 1,
    "exp": "900 × 6,220,800 = 5,598,720,000 bytes ≈ 5.6 GB (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "type",
+    "prompt": "900 frames × 6,220,800 bytes. About how many GB is that? (1 GB = 1,000,000,000 bytes)",
+    "ph": "GB",
+    "accept": [
+     "^(about|~|≈)?5[.,]6\\d*(gb)?$",
+     "^(about|~|≈)?5[.,]59\\d*(gb)?$"
+    ],
+    "show": "≈ 5.6 GB (5,598,720,000 bytes)"
+   }
   },
   {
    "id": "ICT10-W18c-5",
@@ -780,7 +793,18 @@
    ],
    "ans": 3,
    "exp": "<a href=\"signup.html\">…</a> with the text Sign up (0.25) + class=\"btn\" inside the opening tag (0.25).",
-   "code": true
+   "code": true,
+   "task": {
+    "type": "type",
+    "prompt": "Type ONE line of HTML: a link with the text Sign up that opens signup.html and has the class btn.",
+    "ph": "<a ...",
+    "code": true,
+    "accept": [
+     "^<ahref=\"signup\\.html\"class=\"btn\">signup</a>$",
+     "^<aclass=\"btn\"href=\"signup\\.html\">signup</a>$"
+    ],
+    "show": "<a href=\"signup.html\" class=\"btn\">Sign up</a>"
+   }
   },
   {
    "id": "ICT10-W19b-7",
@@ -803,7 +827,18 @@
    ],
    "ans": 2,
    "exp": "Class selector .btn with braces (0.25) + background-color: blue; color: white; (0.25). \"#\" selects an id; \"color\" sets the TEXT colour.",
-   "code": true
+   "code": true,
+   "task": {
+    "type": "type",
+    "prompt": "Type a CSS rule for the class btn: blue background and white text.",
+    "ph": ".btn { ... }",
+    "code": true,
+    "accept": [
+     "^\\.btn\\{background(-color)?:(blue|#00f|#0000ff|rgb\\(0,0,255\\));color:(white|#fff|#ffffff|rgb\\(255,255,255\\));?\\}$",
+     "^\\.btn\\{color:(white|#fff|#ffffff|rgb\\(255,255,255\\));background(-color)?:(blue|#00f|#0000ff|rgb\\(0,0,255\\));?\\}$"
+    ],
+    "show": ".btn { background-color: blue; color: white; }"
+   }
   },
   {
    "id": "TECH10-Q1",
@@ -1046,14 +1081,6 @@
     [
      "p",
      "During testing, 4 out of 5 users could not find the \"Book room\" button. What is the best conclusion?"
-    ],
-    [
-     "p",
-     "PART II. TRUE/FALSE (4 questions, 4.0 points)"
-    ],
-    [
-     "p",
-     "Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each correct choice: 0.25 points."
     ]
    ],
    "opts": [
@@ -1327,10 +1354,6 @@
     [
      "p",
      "Three students test their high-fidelity Lost and Found app prototype with five users."
-    ],
-    [
-     "p",
-     "PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"
     ]
    ],
    "prompt": "Testing with real target users, such as students and parents, gives more useful feedback than testing only with the designers.",
@@ -1352,10 +1375,6 @@
     [
      "p",
      "Three students test their high-fidelity Lost and Found app prototype with five users."
-    ],
-    [
-     "p",
-     "PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"
     ]
    ],
    "prompt": "Asking users \"Do you like it?\" is the best way to find out whether they can complete a task.",
@@ -1377,10 +1396,6 @@
     [
      "p",
      "Three students test their high-fidelity Lost and Found app prototype with five users."
-    ],
-    [
-     "p",
-     "PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"
     ]
    ],
    "prompt": "Recording how long each user takes to complete a task gives data that can be compared after improvements are made.",
@@ -1402,10 +1417,6 @@
     [
      "p",
      "Three students test their high-fidelity Lost and Found app prototype with five users."
-    ],
-    [
-     "p",
-     "PART III. WRITTEN QUESTIONS (2 questions, 3.0 points)"
     ]
    ],
    "prompt": "After one round of user testing, the design is finished and no more changes are needed.",
@@ -1438,7 +1449,50 @@
    ],
    "ans": 1,
    "exp": "Four elements drawn and labelled, with a clear and usable layout (0.25 each).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "sort",
+    "prompt": "Lost and Found home screen: which elements belong on it?",
+    "bins": [
+     "Put on the home screen",
+     "Leave out"
+    ],
+    "items": [
+     [
+      "Title",
+      0
+     ],
+     [
+      "Search bar",
+      0
+     ],
+     [
+      "\"Report a lost item\" button",
+      0
+     ],
+     [
+      "List of recently found items",
+      0
+     ],
+     [
+      "Background music",
+      1
+     ],
+     [
+      "Animated intro",
+      1
+     ],
+     [
+      "Advertisement banner",
+      1
+     ],
+     [
+      "Postal address",
+      1
+     ]
+    ],
+    "show": "Home screen: title, search bar, \"Report a lost item\" button, recently found list"
+   }
   },
   {
    "id": "TECH10-W17b-1",
@@ -1542,7 +1596,42 @@
    ],
    "ans": 2,
    "exp": "Economic: A is cheaper to build and maintain (0.25). Technical: A needs no extra devices; B needs GPS on every bus (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "sort",
+    "prompt": "Which concept does each point describe?",
+    "bins": [
+     "Concept A: Club Sign-up",
+     "Concept B: Bus Tracker"
+    ],
+    "items": [
+     [
+      "Cheaper to build and to run each year",
+      0
+     ],
+     [
+      "Works on any phone, no extra devices",
+      0
+     ],
+     [
+      "Needs a GPS device on every bus",
+      1
+     ],
+     [
+      "Helps about 600 students join clubs",
+      0
+     ],
+     [
+      "Helps parents with student safety",
+      1
+     ],
+     [
+      "Raises privacy concerns about live location",
+      1
+     ]
+    ],
+    "show": "A: cheaper, any phone, 600 students · B: GPS on buses, safety for parents, privacy concerns"
+   }
   },
   {
    "id": "TECH10-W18-4",

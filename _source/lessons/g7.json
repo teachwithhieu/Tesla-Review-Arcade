@@ -1,0 +1,1329 @@
+{
+ "overview": {
+  "t": "Grade 7 review: the big picture",
+  "chapters": [
+   {
+    "t": "Welcome",
+    "slides": [
+     {
+      "k": "title",
+      "icon": "🚀",
+      "h": "Grade 7 Review",
+      "sub": "ICT + Technology · Semester 1",
+      "lines": [
+       {
+        "en": "Welcome aboard, space cadets! This is your Semester 1 review for ICT and Technology.",
+        "vi": "Chào mừng các phi hành gia nhí! Đây là phần ôn tập Học kỳ 1 môn ICT và Technology."
+       },
+       {
+        "en": "In about four minutes, you will see the whole mission map of your exam.",
+        "vi": "Trong khoảng bốn phút, các bạn sẽ thấy toàn bộ bản đồ nhiệm vụ của đề thi."
+       }
+      ]
+     },
+     {
+      "k": "points",
+      "h": "What is in the exam?",
+      "items": [
+       {
+        "i": "💻",
+        "t": "ICT paper",
+        "s": "12 multiple choice · 16 true/false · 3 written questions"
+       },
+       {
+        "i": "🛠️",
+        "t": "Technology paper",
+        "s": "20 multiple choice · 3 written questions"
+       },
+       {
+        "i": "👾",
+        "t": "Boss planets",
+        "s": "the written questions, turned into challenges"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Your ICT paper has twelve multiple-choice questions, sixteen true or false statements, and three written questions.",
+        "vi": "Đề ICT có mười hai câu trắc nghiệm, mười sáu nhận định Đúng/Sai và ba câu tự luận."
+       },
+       {
+        "en": "Your Technology paper has twenty multiple-choice questions and three written questions.",
+        "vi": "Đề Technology có hai mươi câu trắc nghiệm và ba câu tự luận."
+       },
+       {
+        "en": "In this game, the written questions become the Boss planets, so you practise them too.",
+        "vi": "Trong game, các câu tự luận trở thành hành tinh Boss, nên các bạn cũng được luyện phần này."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "ICT big ideas",
+    "slides": [
+     {
+      "k": "points",
+      "h": "ICT: four big ideas",
+      "items": [
+       {
+        "i": "🧠",
+        "t": "Inside the computer",
+        "s": "RAM vs storage · binary · ASCII · logic gates"
+       },
+       {
+        "i": "🌐",
+        "t": "Web pages",
+        "s": "HTML gives structure · CSS gives style"
+       },
+       {
+        "i": "🔎",
+        "t": "Search engines",
+        "s": "crawler · index · ranking · ads"
+       },
+       {
+        "i": "🎨",
+        "t": "Graphics",
+        "s": "vector shapes vs bitmap pixels"
+       }
+      ],
+      "lines": [
+       {
+        "en": "ICT has four big ideas. First, inside the computer: memory and storage, binary numbers, ASCII codes and logic gates.",
+        "vi": "ICT có bốn ý lớn. Thứ nhất, bên trong máy tính: bộ nhớ và lưu trữ, số nhị phân, mã ASCII và cổng logic."
+       },
+       {
+        "en": "Second, web pages: HTML gives a page its structure, and CSS decides how it looks.",
+        "vi": "Thứ hai, trang web: HTML tạo cấu trúc trang, còn CSS quyết định giao diện."
+       },
+       {
+        "en": "Third, search engines: a crawler collects pages into an index, and a ranking decides the order of results.",
+        "vi": "Thứ ba, công cụ tìm kiếm: trình thu thập (crawler) đưa trang vào chỉ mục, và thuật toán xếp hạng quyết định thứ tự kết quả."
+       },
+       {
+        "en": "Fourth, graphics: vector images store shapes, while bitmap images store pixels.",
+        "vi": "Thứ tư, đồ hoạ: ảnh vector lưu hình khối, còn ảnh bitmap lưu từng điểm ảnh."
+       }
+      ]
+     },
+     {
+      "k": "code",
+      "h": "The parts of a web page",
+      "code": "<head>\n  <title>Space Club</title>\n</head>\n<body>\n  <h1>Space Club</h1>\n  <p>We meet on Friday.</p>\n  <a href=\"join.html\">Join us</a>\n  <img src=\"images/rocket.png\" alt=\"A red rocket\">\n</body>",
+      "lines": [
+       {
+        "en": "Here is a small web page. The head holds information like the title, which is not shown in the page area.",
+        "vi": "Đây là một trang web nhỏ. Phần head chứa thông tin như tiêu đề, không hiện trong vùng nội dung.",
+        "hl": [
+         0,
+         1,
+         2
+        ]
+       },
+       {
+        "en": "Everything visible goes inside the body: a main heading, then a paragraph.",
+        "vi": "Mọi thứ hiển thị nằm trong body: một tiêu đề chính, rồi một đoạn văn.",
+        "hl": [
+         3,
+         4,
+         5
+        ]
+       },
+       {
+        "en": "A link uses href. An image uses src for the file, and alt for a short description.",
+        "vi": "Đường link dùng href. Hình ảnh dùng src để chỉ tệp, và alt để mô tả ngắn.",
+        "hl": [
+         6,
+         7
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Technology big ideas",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Technology: from idea to tested product",
+      "items": [
+       {
+        "i": "🤖",
+        "t": "Systems",
+        "s": "sensor (input) → controller (process) → pump or fan (output)"
+       },
+       {
+        "i": "📝",
+        "t": "Design brief + research",
+        "s": "the problem, the audience, what it must do"
+       },
+       {
+        "i": "🗺️",
+        "t": "Plan the website",
+        "s": "site map = pages and links · wireframe = layout of one page"
+       },
+       {
+        "i": "👀",
+        "t": "Visual design",
+        "s": "contrast · hierarchy · simple icons · alignment"
+       },
+       {
+        "i": "✅",
+        "t": "Test and evaluate",
+        "s": "specific feedback · rubric · evidence of impact"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Technology starts with systems. A sensor gives the input, a controller decides, and an output device acts.",
+        "vi": "Technology bắt đầu với hệ thống. Cảm biến là đầu vào, bộ điều khiển ra quyết định, và thiết bị đầu ra thực hiện."
+       },
+       {
+        "en": "A design brief states the problem, the audience, and what the solution must do.",
+        "vi": "Bản mô tả thiết kế (design brief) nêu vấn đề, đối tượng sử dụng và những gì giải pháp phải làm."
+       },
+       {
+        "en": "A site map shows the pages and their links. A wireframe sketches the layout of one page.",
+        "vi": "Sơ đồ trang (site map) cho thấy các trang và liên kết. Wireframe phác bố cục của một trang."
+       },
+       {
+        "en": "Good visual design uses strong contrast, a clear heading hierarchy, simple icons and neat alignment.",
+        "vi": "Thiết kế tốt dùng độ tương phản cao, thứ bậc tiêu đề rõ ràng, biểu tượng đơn giản và căn lề gọn gàng."
+       },
+       {
+        "en": "Then you test with real users and judge the result against your criteria.",
+        "vi": "Sau đó kiểm thử với người dùng thật và đánh giá kết quả theo tiêu chí đã đặt ra."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Exam traps",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Watch out for these traps",
+      "items": [
+       {
+        "i": "🔢",
+        "t": "Binary",
+        "s": "place values 8 · 4 · 2 · 1 from the right · 8 bits = 1 byte"
+       },
+       {
+        "i": "🔗",
+        "t": "href vs src",
+        "s": "links use href · images use src · file names must match exactly"
+       },
+       {
+        "i": "🏆",
+        "t": "Search results",
+        "s": "first is not always best · \"Ad\" means someone paid"
+       },
+       {
+        "i": "✍️",
+        "t": "Written answers",
+        "s": "give a feature AND a reason · show each step of a calculation"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Now, the traps. In binary, the place values are eight, four, two and one, counted from the right. And eight bits make one byte.",
+        "vi": "Giờ đến các bẫy. Trong hệ nhị phân, giá trị các vị trí là tám, bốn, hai, một, tính từ phải sang. Và tám bit là một byte."
+       },
+       {
+        "en": "In HTML, links use href and images use src. One wrong letter in a file name breaks the link.",
+        "vi": "Trong HTML, link dùng href còn ảnh dùng src. Sai một chữ trong tên tệp là link hỏng."
+       },
+       {
+        "en": "The first search result is not always the most reliable, and results marked Ad were paid for.",
+        "vi": "Kết quả tìm kiếm đầu tiên không phải lúc nào cũng đáng tin nhất, và kết quả gắn nhãn Ad là có trả tiền."
+       },
+       {
+        "en": "In written answers, give a feature and a reason, and show every step of a calculation.",
+        "vi": "Ở câu tự luận, nêu đặc điểm kèm lý do, và trình bày từng bước tính toán."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Your mission plan",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Your plan",
+      "items": [
+       {
+        "i": "🪐",
+        "t": "Visit the planets in order",
+        "s": "each planet gives up to 3 stars"
+       },
+       {
+        "i": "🎬",
+        "t": "Short review first",
+        "s": "skip it, or watch again with the film button"
+       },
+       {
+        "i": "📖",
+        "t": "Read WHY",
+        "s": "after every answer"
+       },
+       {
+        "i": "🔁",
+        "t": "Fix Mistakes",
+        "s": "replays the questions you missed"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Here is your mission plan. Visit the planets in order. Each one gives up to three stars.",
+        "vi": "Kế hoạch nhiệm vụ: ghé thăm các hành tinh theo thứ tự. Mỗi hành tinh cho tối đa ba sao."
+       },
+       {
+        "en": "Every planet starts with a short review. Skip it, or watch it again with the film button.",
+        "vi": "Mỗi hành tinh mở đầu bằng một bài ôn ngắn. Có thể bỏ qua, hoặc xem lại bằng nút 🎬."
+       },
+       {
+        "en": "Read the explanation after every answer, and use Fix Mistakes to practise what you missed. Good luck, cadets!",
+        "vi": "Đọc phần giải thích sau mỗi câu, và dùng Fix Mistakes để luyện lại câu sai. Chúc may mắn, các phi hành gia!"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "stages": {
+  "0": {
+   "t": "Moon Base review: computers, web pages, search, graphics",
+   "chapters": [
+    {
+     "t": "Memory and storage",
+     "slides": [
+      {
+       "k": "compare",
+       "h": "RAM or storage?",
+       "left": {
+        "t": "⚡ RAM (memory)",
+        "s": "fast working space · loses everything when the power is off"
+       },
+       "right": {
+        "t": "💾 Storage (SSD, hard disk)",
+        "s": "keeps your files when the power is off"
+       },
+       "lines": [
+        {
+         "en": "Welcome to Moon Base. RAM is the computer's fast working space, but it loses everything when the power goes off.",
+         "vi": "Chào mừng đến Moon Base. RAM là vùng làm việc tốc độ cao của máy, nhưng mất hết dữ liệu khi tắt nguồn."
+        },
+        {
+         "en": "Storage, like a solid-state drive, keeps your saved files even when the computer is off.",
+         "vi": "Bộ lưu trữ, như ổ SSD, vẫn giữ tệp đã lưu kể cả khi máy tắt."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q1"
+     ]
+    },
+    {
+     "t": "Binary, ASCII and logic",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: binary to denary",
+       "q": "What is the binary number 1101 in denary?",
+       "opts": [
+        "11",
+        "13",
+        "14",
+        "1101"
+       ],
+       "ans": 1,
+       "lines": [
+        {
+         "en": "Binary uses place values eight, four, two and one. Try this: what is one, one, zero, one in denary?",
+         "vi": "Nhị phân dùng giá trị vị trí tám, bốn, hai, một. Thử nhé: một, một, không, một bằng bao nhiêu trong hệ thập phân?"
+        },
+        {
+         "en": "Add the place values where there is a one: eight plus four plus one makes thirteen.",
+         "vi": "Cộng các giá trị ở vị trí có chữ số một: tám cộng bốn cộng một bằng mười ba.",
+         "reveal": true
+        }
+       ]
+      },
+      {
+       "k": "points",
+       "h": "Codes and logic gates",
+       "items": [
+        {
+         "i": "🔤",
+         "t": "ASCII",
+         "s": "every character is a number · capitals are in order: A 65, B 66, C 67…"
+        },
+        {
+         "i": "🔌",
+         "t": "AND",
+         "s": "output 1 only when BOTH inputs are 1"
+        },
+        {
+         "i": "🔀",
+         "t": "OR",
+         "s": "output 1 when EITHER input is 1"
+        },
+        {
+         "i": "🔄",
+         "t": "NOT",
+         "s": "flips the input"
+        }
+       ],
+       "lines": [
+        {
+         "en": "In ASCII, every character is stored as a number, and capital letters come in order.",
+         "vi": "Trong ASCII, mỗi ký tự được lưu bằng một số, và chữ in hoa xếp theo thứ tự liên tiếp."
+        },
+        {
+         "en": "An AND gate gives one only when both inputs are one.",
+         "vi": "Cổng AND cho ra một chỉ khi cả hai đầu vào đều là một."
+        },
+        {
+         "en": "An OR gate gives one when either input is one, so a lamp that turns on when it is dark or a button is pressed is an OR rule.",
+         "vi": "Cổng OR cho ra một khi có ít nhất một đầu vào là một, nên đèn bật khi trời tối hoặc khi bấm nút là quy tắc OR."
+        },
+        {
+         "en": "And a NOT gate simply flips the input.",
+         "vi": "Còn cổng NOT chỉ đảo ngược đầu vào."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q2",
+      "Q3",
+      "Q4"
+     ]
+    },
+    {
+     "t": "HTML and CSS",
+     "slides": [
+      {
+       "k": "code",
+       "h": "HTML builds it, CSS styles it",
+       "code": "<head> page info, e.g. <title> </head>\n<body> everything you see </body>\n<img src=\"logo.png\" alt=\"Club logo\">\nh1 { color: navy; }   ← CSS",
+       "lines": [
+        {
+         "en": "The head holds page information such as the title. Everything you see goes in the body.",
+         "vi": "Phần head chứa thông tin trang như tiêu đề. Mọi thứ hiển thị nằm trong body.",
+         "hl": [
+          0,
+          1
+         ]
+        },
+        {
+         "en": "To show an image, use the img tag with src for the file name and alt for a description.",
+         "vi": "Để hiện ảnh, dùng thẻ img với src là tên tệp và alt là phần mô tả.",
+         "hl": [
+          2
+         ]
+        },
+        {
+         "en": "CSS is the language that sets how pages look: colours, fonts and layout.",
+         "vi": "CSS là ngôn ngữ quy định giao diện trang: màu sắc, phông chữ và bố cục.",
+         "hl": [
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q5",
+      "Q6",
+      "Q7"
+     ]
+    },
+    {
+     "t": "Search engines and graphics",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Search and pictures",
+       "items": [
+        {
+         "i": "🕷️",
+         "t": "Crawler",
+         "s": "visits pages and follows links to build the index"
+        },
+        {
+         "i": "🏅",
+         "t": "Ranking",
+         "s": "links from trusted, relevant sites push a page higher"
+        },
+        {
+         "i": "📐",
+         "t": "Vector",
+         "s": "shapes and paths · e.g. .svg"
+        },
+        {
+         "i": "🧩",
+         "t": "Bitmap",
+         "s": "pixels · e.g. .jpg, .png"
+        },
+        {
+         "i": "🗂️",
+         "t": "Stacking order",
+         "s": "\"bring to front\" shows a hidden object"
+        }
+       ],
+       "lines": [
+        {
+         "en": "A search engine's crawler visits pages and follows their links to build an index.",
+         "vi": "Trình thu thập của công cụ tìm kiếm ghé các trang và đi theo liên kết để xây dựng chỉ mục."
+        },
+        {
+         "en": "Pages that many trusted, relevant websites link to usually rank higher.",
+         "vi": "Trang được nhiều trang web uy tín, liên quan trỏ tới thường được xếp hạng cao hơn."
+        },
+        {
+         "en": "A vector image stores shapes and paths. A bitmap, such as a JPEG photo, stores pixels.",
+         "vi": "Ảnh vector lưu hình khối và đường nét. Ảnh bitmap, như ảnh JPEG, lưu các điểm ảnh.",
+         "r": 4
+        },
+        {
+         "en": "And if one object hides another, change the stacking order: bring the hidden one to the front. Good luck on Moon Base!",
+         "vi": "Và nếu một đối tượng che đối tượng khác, hãy đổi thứ tự xếp lớp: đưa đối tượng bị che lên trên. Chúc may mắn ở Moon Base!",
+         "r": 5
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q8",
+      "Q9",
+      "Q10",
+      "Q11",
+      "Q12"
+     ]
+    }
+   ]
+  },
+  "1": {
+   "t": "Mars Outpost review: systems and planning a design",
+   "chapters": [
+    {
+     "t": "Systems and embedded devices",
+     "slides": [
+      {
+       "k": "flow",
+       "h": "A purpose-built system",
+       "items": [
+        {
+         "i": "🌡️",
+         "t": "INPUT",
+         "s": "a sensor measures · e.g. temperature"
+        },
+        {
+         "i": "🧠",
+         "t": "PROCESS",
+         "s": "the controller compares the reading and decides"
+        },
+        {
+         "i": "🌀",
+         "t": "OUTPUT",
+         "s": "an actuator acts · e.g. a fan turns on"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to Mars Outpost. An embedded device is built to do one job, unlike a laptop that runs many programs.",
+         "vi": "Chào mừng đến Mars Outpost. Thiết bị nhúng được làm ra để làm một việc, khác với laptop chạy được nhiều chương trình.",
+         "r": 0
+        },
+        {
+         "en": "A sensor measures, for example the temperature in a classroom.",
+         "vi": "Cảm biến đo đạc, ví dụ nhiệt độ trong lớp học.",
+         "r": 1
+        },
+        {
+         "en": "The controller compares the reading with a set value and makes the decision.",
+         "vi": "Bộ điều khiển so sánh số đo với một giá trị đặt trước và ra quyết định.",
+         "r": 2
+        },
+        {
+         "en": "Then an output device, such as a fan, carries out the action.",
+         "vi": "Rồi thiết bị đầu ra, như quạt, thực hiện hành động.",
+         "r": 3
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q1",
+      "Q2"
+     ]
+    },
+    {
+     "t": "Brief and research",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Start the design",
+       "items": [
+        {
+         "i": "📝",
+         "t": "Design brief",
+         "s": "the problem · the target audience · what the solution must do"
+        },
+        {
+         "i": "🔍",
+         "t": "Study existing products",
+         "s": "find what works and ideas to adapt — never copy"
+        }
+       ],
+       "lines": [
+        {
+         "en": "A design brief describes the problem, the target audience, and what the solution needs to do.",
+         "vi": "Design brief mô tả vấn đề, đối tượng hướng tới và những gì giải pháp cần làm."
+        },
+        {
+         "en": "Designers study existing products to find good features and ideas to adapt, without copying them.",
+         "vi": "Nhà thiết kế nghiên cứu sản phẩm có sẵn để tìm đặc điểm hay và ý tưởng để vận dụng, không sao chép."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q3",
+      "Q4"
+     ]
+    },
+    {
+     "t": "Visual design",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Make it easy to read",
+       "items": [
+        {
+         "i": "🌗",
+         "t": "Contrast",
+         "s": "dark text on a light background"
+        },
+        {
+         "i": "🔠",
+         "t": "Hierarchy",
+         "s": "one clear, bold, large main heading"
+        },
+        {
+         "i": "📱",
+         "t": "Small icons",
+         "s": "simple shapes, few details, strong contrast"
+        }
+       ],
+       "lines": [
+        {
+         "en": "For easy reading, use strong contrast, like dark text on a light background.",
+         "vi": "Để dễ đọc, dùng độ tương phản cao, như chữ tối trên nền sáng."
+        },
+        {
+         "en": "A main heading should be one clear, bold font at a large size.",
+         "vi": "Tiêu đề chính nên dùng một phông chữ rõ ràng, đậm và cỡ lớn."
+        },
+        {
+         "en": "A tiny icon needs a simple shape with few details, because small details disappear.",
+         "vi": "Biểu tượng nhỏ cần hình đơn giản, ít chi tiết, vì chi tiết nhỏ sẽ không nhìn thấy."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q5",
+      "Q6",
+      "Q7"
+     ]
+    },
+    {
+     "t": "Planning a website",
+     "slides": [
+      {
+       "k": "compare",
+       "h": "Site map or wireframe?",
+       "left": {
+        "t": "🗺️ Site map",
+        "s": "all the pages of the website and how they link"
+       },
+       "right": {
+        "t": "📐 Wireframe",
+        "s": "a simple sketch of where content and navigation go on ONE page"
+       },
+       "lines": [
+        {
+         "en": "A site map shows all the pages of a website and how they link to each other.",
+         "vi": "Sơ đồ trang cho thấy tất cả các trang của website và cách chúng liên kết."
+        },
+        {
+         "en": "A wireframe is a simple sketch of where the content and navigation go on one page.",
+         "vi": "Wireframe là bản phác đơn giản vị trí nội dung và thanh điều hướng trên một trang."
+        },
+        {
+         "en": "And keep the navigation menu in the same place on every page, so users always know where it is. Good luck on Mars!",
+         "vi": "Và đặt thanh menu ở cùng một vị trí trên mọi trang, để người dùng luôn biết nó ở đâu. Chúc may mắn trên sao Hoả!"
+        }
+       ],
+       "note": "🧭 Same menu, same place, on every page"
+      }
+     ],
+     "qs": [
+      "Q8",
+      "Q9",
+      "Q10"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "t": "Asteroid Belt review: true or false about computers and websites",
+   "chapters": [
+    {
+     "t": "How a computer works",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Check every detail",
+       "items": [
+        {
+         "i": "🖥️",
+         "t": "Operating system",
+         "s": "manages the hardware and lets programs use it"
+        },
+        {
+         "i": "⚡",
+         "t": "RAM",
+         "s": "loses its data when the power is off"
+        },
+        {
+         "i": "📏",
+         "t": "Units",
+         "s": "8 bits = 1 byte · 1 kilobyte ≈ 1,000 bytes"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Asteroid Belt. Remember: one wrong detail makes a whole statement false.",
+         "vi": "Chào mừng đến Vành đai tiểu hành tinh. Nhớ nhé: chỉ một chi tiết sai là cả nhận định sai.",
+         "r": 0
+        },
+        {
+         "en": "The operating system manages the hardware and lets programs use it.",
+         "vi": "Hệ điều hành quản lý phần cứng và cho các chương trình sử dụng phần cứng.",
+         "r": 1
+        },
+        {
+         "en": "RAM loses its data when the computer is switched off.",
+         "vi": "RAM mất dữ liệu khi máy tắt.",
+         "r": 2
+        },
+        {
+         "en": "And eight bits make one byte. A kilobyte is about a thousand bytes, not eight bits.",
+         "vi": "Và tám bit là một byte. Một kilobyte là khoảng một nghìn byte, không phải tám bit.",
+         "r": 3
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q13 a)",
+      "Q13 b)",
+      "Q13 c)"
+     ]
+    },
+    {
+     "t": "Machine learning and fairness",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Training data matters",
+       "items": [
+        {
+         "i": "📸",
+         "t": "A model learns from examples",
+         "s": "it copies the patterns in its training data"
+        },
+        {
+         "i": "⚖️",
+         "t": "Biased data → biased results",
+         "s": "trained on one group only → less accurate for others"
+        }
+       ],
+       "lines": [
+        {
+         "en": "A machine-learning model learns patterns from its training examples.",
+         "vi": "Mô hình học máy học các mẫu từ dữ liệu huấn luyện."
+        },
+        {
+         "en": "If it is trained on photos of only one group of people, it may work less accurately for other people.",
+         "vi": "Nếu chỉ huấn luyện bằng ảnh của một nhóm người, mô hình có thể kém chính xác với những người khác."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q13 d)"
+     ]
+    },
+    {
+     "t": "Websites are files",
+     "slides": [
+      {
+       "k": "code",
+       "h": "A website is a folder of files",
+       "code": "club/\n  index.html     ← home page\n  events.html\n  style.css\n  images/logo.png\n<a href=\"events.html\">Events</a>\n<img src=\"images/logo.png\" alt=\"Logo\">",
+       "lines": [
+        {
+         "en": "A browser reads each HTML file and displays the page its tags describe. Index dot html is usually the home page.",
+         "vi": "Trình duyệt đọc từng tệp HTML và hiển thị trang theo các thẻ. Tệp index.html thường là trang chủ.",
+         "hl": [
+          0,
+          1
+         ]
+        },
+        {
+         "en": "A link must match the file name exactly. Event without an s will not open events dot html.",
+         "vi": "Đường link phải khớp chính xác tên tệp. Thiếu chữ s thì sẽ không mở được events.html.",
+         "hl": [
+          2,
+          5
+         ]
+        },
+        {
+         "en": "And if you move an image to another folder without changing the src path, the image disappears. Good luck in the Asteroid Belt!",
+         "vi": "Và nếu chuyển ảnh sang thư mục khác mà không sửa đường dẫn src, ảnh sẽ biến mất. Chúc may mắn ở Vành đai tiểu hành tinh!",
+         "hl": [
+          4,
+          6
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q14 a)",
+      "Q14 b)",
+      "Q14 c)",
+      "Q14 d)"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "t": "Jupiter Storm review: test, improve and design for people",
+   "chapters": [
+    {
+     "t": "Test, improve, prove it",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Evaluate like a designer",
+       "items": [
+        {
+         "i": "🗣️",
+         "t": "Useful feedback",
+         "s": "names a specific problem and its cause"
+        },
+        {
+         "i": "🔁",
+         "t": "Fail a criterion?",
+         "s": "change it, then test again on the same criterion"
+        },
+        {
+         "i": "📈",
+         "t": "Evidence of success",
+         "s": "real data from the target audience, e.g. more sign-ups"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to Jupiter Storm. The most useful feedback names a specific problem and its cause.",
+         "vi": "Chào mừng đến Jupiter Storm. Góp ý hữu ích nhất là góp ý chỉ ra vấn đề cụ thể và nguyên nhân."
+        },
+        {
+         "en": "If your product fails a criterion, change it, then test again against the same criterion.",
+         "vi": "Nếu sản phẩm chưa đạt một tiêu chí, hãy sửa, rồi kiểm thử lại theo đúng tiêu chí đó."
+        },
+        {
+         "en": "And the best proof of success is real data from your audience, like more students signing up.",
+         "vi": "Và bằng chứng tốt nhất là dữ liệu thật từ người dùng, như số học sinh đăng ký tăng lên."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q11",
+      "Q12",
+      "Q20"
+     ]
+    },
+    {
+     "t": "Design for your audience",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Fit the people who use it",
+       "items": [
+        {
+         "i": "🧒",
+         "t": "Younger audience",
+         "s": "more pictures, fewer and simpler words"
+        },
+        {
+         "i": "🎯",
+         "t": "Emphasis",
+         "s": "make the main message and the main button stand out"
+        },
+        {
+         "i": "📏",
+         "t": "Alignment",
+         "s": "line things up on the same edges, with even spacing"
+        },
+        {
+         "i": "♿",
+         "t": "Accessibility",
+         "s": "image descriptions and bigger buttons help many users"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Match the design to the audience. For young children, use more pictures and fewer, simpler words.",
+         "vi": "Thiết kế phải hợp với người xem. Với trẻ nhỏ, dùng nhiều hình hơn và ít chữ, chữ đơn giản hơn."
+        },
+        {
+         "en": "Make the most important things stand out, like the main message and the join button.",
+         "vi": "Làm nổi bật điều quan trọng nhất, như thông điệp chính và nút đăng ký."
+        },
+        {
+         "en": "Line things up along the same edges with even spacing, so the page looks organised.",
+         "vi": "Căn các thành phần thẳng theo cùng mép và giãn cách đều, để trang trông gọn gàng."
+        },
+        {
+         "en": "Image descriptions and larger buttons help people with poor eyesight and people on touch screens.",
+         "vi": "Mô tả ảnh và nút to hơn giúp người nhìn kém và người dùng màn hình cảm ứng."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q13",
+      "Q14",
+      "Q18",
+      "Q19"
+     ]
+    },
+    {
+     "t": "Smart and responsible",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Plan well, use media fairly",
+       "items": [
+        {
+         "i": "©️",
+         "t": "Other people’s photos",
+         "s": "only if the licence allows it, and credit the owner — or take your own"
+        },
+        {
+         "i": "⏱️",
+         "t": "Short on time?",
+         "s": "build and test the most important pages first"
+        },
+        {
+         "i": "🏷️",
+         "t": "Clear titles and headings",
+         "s": "help visitors and search engines"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Use a photo from another website only if its licence allows it, and credit the owner. Or take your own photo.",
+         "vi": "Chỉ dùng ảnh từ website khác nếu giấy phép cho phép, và ghi tên tác giả. Hoặc tự chụp ảnh."
+        },
+        {
+         "en": "When time is short, build and test the most important pages first.",
+         "vi": "Khi thiếu thời gian, hãy làm và kiểm thử những trang quan trọng nhất trước."
+        },
+        {
+         "en": "And clear titles and headings help both visitors and search engines. Good luck in the storm!",
+         "vi": "Và tiêu đề rõ ràng giúp cả người xem lẫn công cụ tìm kiếm. Chúc may mắn trong cơn bão!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q15",
+      "Q16",
+      "Q17"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "t": "Saturn Rings review: search results and image types",
+   "chapters": [
+    {
+     "t": "How search really works",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Read results with care",
+       "items": [
+        {
+         "i": "📚",
+         "t": "The index",
+         "s": "the search engine looks in its own index, not the whole live web"
+        },
+        {
+         "i": "🥇",
+         "t": "First result",
+         "s": "not always the most accurate or reliable"
+        },
+        {
+         "i": "💰",
+         "t": "Sponsored / Ad",
+         "s": "shown because someone paid"
+        },
+        {
+         "i": "🎯",
+         "t": "Keywords",
+         "s": "unrelated extra words make results worse, not better"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to Saturn Rings. When you press Enter, a search engine looks in its own index. It does not read the whole live web.",
+         "vi": "Chào mừng đến Vành đai Sao Thổ. Khi bạn nhấn Enter, công cụ tìm kiếm tra trong chỉ mục của nó, không đọc toàn bộ web lúc đó."
+        },
+        {
+         "en": "The first result is not always the most accurate or reliable source.",
+         "vi": "Kết quả đầu tiên không phải lúc nào cũng là nguồn chính xác hay đáng tin nhất."
+        },
+        {
+         "en": "Results labelled Sponsored or Ad are there because someone paid.",
+         "vi": "Kết quả gắn nhãn Sponsored hoặc Ad xuất hiện vì có người trả tiền."
+        },
+        {
+         "en": "And adding unrelated words does not make results more relevant.",
+         "vi": "Và thêm từ không liên quan không làm kết quả sát hơn."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q15 a)",
+      "Q15 b)",
+      "Q15 c)",
+      "Q15 d)"
+     ]
+    },
+    {
+     "t": "Vector or bitmap?",
+     "slides": [
+      {
+       "k": "compare",
+       "h": "Which type, and why?",
+       "left": {
+        "t": "📐 Vector (e.g. a logo)",
+        "s": "shapes and paths · stays sharp at any size · great for logos and icons"
+       },
+       "right": {
+        "t": "🧩 Bitmap (e.g. a photo)",
+        "s": "pixels · looks blocky when enlarged a lot · best for photos like a sunset"
+       },
+       "lines": [
+        {
+         "en": "A vector logo stores shapes, so it stays sharp even when you enlarge it ten times.",
+         "vi": "Logo vector lưu hình khối, nên vẫn sắc nét kể cả khi phóng to mười lần."
+        },
+        {
+         "en": "A photo is a bitmap of pixels, so enlarging it a lot makes it blocky. Photos like a sunset are best stored as bitmaps.",
+         "vi": "Ảnh chụp là bitmap gồm các điểm ảnh, nên phóng to nhiều sẽ bị vỡ hạt. Ảnh như cảnh hoàng hôn nên lưu dạng bitmap."
+        },
+        {
+         "en": "And grouping shapes lets you move and resize them together as one object. Good luck at Saturn!",
+         "vi": "Và nhóm các hình lại cho phép di chuyển, đổi cỡ chúng cùng lúc như một đối tượng. Chúc may mắn ở Sao Thổ!"
+        }
+       ],
+       "note": "🧷 Group = move and resize several shapes as one"
+      }
+     ],
+     "qs": [
+      "Q16 a)",
+      "Q16 b)",
+      "Q16 c)",
+      "Q16 d)"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "t": "Neptune Deep review: written HTML, CSS and file size",
+   "chapters": [
+    {
+     "t": "Writing HTML",
+     "slides": [
+      {
+       "k": "code",
+       "h": "Every tag opens and closes",
+       "code": "<h1>Science Fair</h1>\n<p>Bring your best project.</p>\n<a href=\"map.html\">See the map</a>\n<img src=\"fair.png\" alt=\"Students at the science fair\">",
+       "lines": [
+        {
+         "en": "Welcome to Neptune Deep, the written questions. In HTML, every element has an opening tag and a matching closing tag with a slash.",
+         "vi": "Chào mừng đến Neptune Deep, phần tự luận. Trong HTML, mỗi phần tử có thẻ mở và thẻ đóng tương ứng có dấu gạch chéo.",
+         "hl": [
+          0,
+          1
+         ]
+        },
+        {
+         "en": "A link needs a, href with the file name in quotes, the link text, then the closing a.",
+         "vi": "Một đường link cần thẻ a, href với tên tệp trong ngoặc kép, chữ hiển thị, rồi thẻ đóng a.",
+         "hl": [
+          2
+         ]
+        },
+        {
+         "en": "Alt text describes an image. Screen readers read it aloud, it appears if the image fails to load, and it helps search engines.",
+         "vi": "Alt text mô tả hình ảnh. Trình đọc màn hình đọc to nó, nó hiện ra khi ảnh không tải được, và giúp công cụ tìm kiếm.",
+         "hl": [
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q17a",
+      "Q17b"
+     ]
+    },
+    {
+     "t": "Writing CSS",
+     "slides": [
+      {
+       "k": "code",
+       "h": "Selector, braces, declarations",
+       "code": "p {\n  color: navy;\n  font-size: 18px;\n}",
+       "lines": [
+        {
+         "en": "A CSS rule has a selector, then curly braces. Inside are declarations: a property, a colon, a value and a semicolon.",
+         "vi": "Một quy tắc CSS gồm bộ chọn, rồi dấu ngoặc nhọn. Bên trong là các khai báo: thuộc tính, dấu hai chấm, giá trị và dấu chấm phẩy.",
+         "hl": [
+          0,
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "en": "Keep all styles in one CSS file. Change a style once, and every linked page updates, so the pages stay consistent and you save time.",
+         "vi": "Đặt mọi kiểu trong một tệp CSS. Sửa một lần là mọi trang liên kết cùng cập nhật, nên các trang thống nhất và tiết kiệm thời gian.",
+         "hl": []
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q18a",
+      "Q18b"
+     ]
+    },
+    {
+     "t": "File size calculations",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: bitmap file size",
+       "q": "A black-and-white bitmap is 160 × 50 pixels, 1 bit per pixel. What is its size in bytes?",
+       "opts": [
+        "8,000 bytes",
+        "1,000 bytes",
+        "210 bytes",
+        "64,000 bytes"
+       ],
+       "ans": 1,
+       "lines": [
+        {
+         "en": "Try this. A black and white bitmap is one hundred sixty by fifty pixels, with one bit per pixel.",
+         "vi": "Thử nhé. Một ảnh bitmap đen trắng kích thước một trăm sáu mươi nhân năm mươi điểm ảnh, mỗi điểm một bit."
+        },
+        {
+         "en": "First multiply: eight thousand pixels, so eight thousand bits. Then divide by eight: one thousand bytes. Write both steps.",
+         "vi": "Nhân trước: tám nghìn điểm ảnh, tức tám nghìn bit. Rồi chia cho tám: một nghìn byte. Viết cả hai bước.",
+         "reveal": true
+        },
+        {
+         "en": "A vector file is small because it stores only shapes and paths, which are redrawn sharply at any size. Good luck in the deep!",
+         "vi": "Tệp vector nhỏ vì chỉ lưu hình khối và đường nét, được vẽ lại sắc nét ở mọi kích thước. Chúc may mắn dưới đáy sâu!",
+         "reveal": true
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q19a",
+      "Q19b"
+     ]
+    }
+   ]
+  },
+  "6": {
+   "t": "Black Hole review: written design questions",
+   "chapters": [
+    {
+     "t": "Design for young readers",
+     "slides": [
+      {
+       "k": "points",
+       "h": "An infographic for Grade 3",
+       "items": [
+        {
+         "i": "🖼️",
+         "t": "Big pictures or icons",
+         "s": "young readers understand pictures quickly"
+        },
+        {
+         "i": "✂️",
+         "t": "Few words",
+         "s": "short sentences they can read"
+        },
+        {
+         "i": "➡️",
+         "t": "Step-by-step arrows",
+         "s": "show the order: INPUT → PROCESSING → OUTPUT"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Black Hole, the written design questions. Every feature you name needs a reason linked to the audience.",
+         "vi": "Chào mừng đến Hố đen, phần tự luận thiết kế. Mỗi đặc điểm bạn nêu đều cần lý do gắn với người xem.",
+         "r": 0
+        },
+        {
+         "en": "For young children, use big pictures or icons, because they understand pictures quickly.",
+         "vi": "Với trẻ nhỏ, dùng hình hoặc biểu tượng lớn, vì các em hiểu hình rất nhanh.",
+         "r": 1
+        },
+        {
+         "en": "Use few words, and arrows that show the steps in a logical order, such as input, processing, then output.",
+         "vi": "Dùng ít chữ, và mũi tên chỉ các bước theo thứ tự hợp lý, như đầu vào, xử lý, rồi đầu ra.",
+         "r": 3
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q21a",
+      "Q21b"
+     ]
+    },
+    {
+     "t": "Test and justify",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Prove it works",
+       "items": [
+        {
+         "i": "❓",
+         "t": "Test method",
+         "s": "ask 3 questions after reading, or ask them to explain it back"
+        },
+        {
+         "i": "📊",
+         "t": "Success data",
+         "s": "record how many answer correctly"
+        },
+        {
+         "i": "📐",
+         "t": "Wireframe parts",
+         "s": "logo/title · menu · main message · \"Join us\" button"
+        },
+        {
+         "i": "💬",
+         "t": "Justify",
+         "s": "decision + reason based on the users, e.g. big button near the top"
+        }
+       ],
+       "lines": [
+        {
+         "en": "To test understanding, ask a few questions after reading, and record how many children answer correctly.",
+         "vi": "Để kiểm tra mức hiểu, hỏi vài câu sau khi đọc, và ghi lại số em trả lời đúng.",
+         "r": 2
+        },
+        {
+         "en": "A home-page wireframe labels the logo or title, the menu, the main message, and a clear join button.",
+         "vi": "Wireframe trang chủ ghi chú logo hoặc tiêu đề, menu, thông điệp chính và nút đăng ký rõ ràng.",
+         "r": 3
+        },
+        {
+         "en": "Justify each layout choice with the users' needs, for example a big, bright button near the top so younger students find it quickly.",
+         "vi": "Giải thích mỗi lựa chọn bố cục bằng nhu cầu người dùng, ví dụ nút to, màu sáng ở gần đầu trang để học sinh nhỏ tìm nhanh.",
+         "r": 4
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q21c",
+      "Q22a",
+      "Q22b"
+     ]
+    },
+    {
+     "t": "Evaluate and recommend",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Three marks in a recommendation",
+       "items": [
+        {
+         "i": "📋",
+         "t": "Evaluate",
+         "s": "check every design against every criterion: yes or no"
+        },
+        {
+         "i": "🏆",
+         "t": "Recommend",
+         "s": "choose the design that meets more criteria"
+        },
+        {
+         "i": "🔧",
+         "t": "Improve",
+         "s": "suggest one change and say which criterion it helps"
+        }
+       ],
+       "lines": [
+        {
+         "en": "To evaluate, check each design against each criterion, one by one, and write yes or no.",
+         "vi": "Để đánh giá, đối chiếu từng thiết kế với từng tiêu chí, lần lượt, và ghi có hoặc không."
+        },
+        {
+         "en": "Then recommend the design that meets more criteria, and justify it with your evaluation.",
+         "vi": "Rồi đề xuất thiết kế đạt nhiều tiêu chí hơn, và giải thích bằng kết quả đánh giá."
+        },
+        {
+         "en": "Finally, suggest one improvement and explain which criterion it helps. Good luck in the Black Hole!",
+         "vi": "Cuối cùng, đề xuất một cải tiến và giải thích nó giúp đạt tiêu chí nào. Chúc may mắn ở Hố đen!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q23a",
+      "Q23b"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -242,14 +242,6 @@
     [
      "p",
      "Which of these files stores a bitmap (raster) image?"
-    ],
-    [
-     "p",
-     "2. True/False (4.0 points)"
-    ],
-    [
-     "p",
-     "Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each question has 4 statements; each correct choice: 0.25 points."
     ]
    ],
    "opts": [
@@ -523,10 +515,6 @@
     [
      "p",
      "Nam designs a club logo in a vector program (Inkscape) and also takes a photo of the club garden with a phone camera."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "Enlarging the vector logo ten times keeps its edges sharp.",
@@ -548,10 +536,6 @@
     [
      "p",
      "Nam designs a club logo in a vector program (Inkscape) and also takes a photo of the club garden with a phone camera."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "Enlarging the photo ten times can make it look blocky (pixelated).",
@@ -573,10 +557,6 @@
     [
      "p",
      "Nam designs a club logo in a vector program (Inkscape) and also takes a photo of the club garden with a phone camera."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "Grouping two shapes lets them be moved and resized together as one object.",
@@ -598,10 +578,6 @@
     [
      "p",
      "Nam designs a club logo in a vector program (Inkscape) and also takes a photo of the club garden with a phone camera."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "A photo of a sunset is usually stored more suitably as a vector image than as a bitmap.",
@@ -634,7 +610,23 @@
    ],
    "ans": 1,
    "exp": "Heading <h1>…</h1> (0.25), paragraph <p>…</p> (0.25), hyperlink <a href=\"rules.html\">Read the rules</a> with matching opening/closing tags (0.25). Links use href (not src); closing tags need a slash.",
-   "code": true
+   "code": true,
+   "task": {
+    "type": "order",
+    "prompt": "Build the body of the page: tap the CORRECT lines in order — heading, paragraph, link. (Some pieces are wrong!)",
+    "code": true,
+    "lines": [
+     "<h1>Book Swap</h1>",
+     "<p>Bring one book, take one book.</p>",
+     "<a href=\"rules.html\">Read the rules</a>"
+    ],
+    "distract": [
+     "<head>Book Swap</head>",
+     "<a src=\"rules.html\">Read the rules</a>",
+     "<p>Bring one book, take one book.<p>"
+    ],
+    "show": "<h1>Book Swap</h1>\n<p>Bring one book, take one book.</p>\n<a href=\"rules.html\">Read the rules</a>"
+   }
   },
   {
    "id": "ICT7-W17b-1",
@@ -680,7 +672,32 @@
    ],
    "ans": 3,
    "exp": "Selector h1 with braces { } (0.25) + both declarations color: darkgreen; text-align: center; (0.25). Any valid green value (e.g. #006400) is accepted. \".h1\" would select a CLASS, and background-color colours the background, not the text.",
-   "code": true
+   "code": true,
+   "task": {
+    "type": "order",
+    "prompt": "Build the CSS rule that makes all <h1> headings dark green and centred. (Some pieces are wrong!)",
+    "code": true,
+    "lines": [
+     "h1 {",
+     "  color: darkgreen;",
+     "  text-align: center;",
+     "}"
+    ],
+    "alts": [
+     [
+      "h1 {",
+      "  text-align: center;",
+      "  color: darkgreen;",
+      "}"
+     ]
+    ],
+    "distract": [
+     ".h1 {",
+     "  colour: darkgreen;",
+     "  align: center;"
+    ],
+    "show": "h1 {\n  color: darkgreen;\n  text-align: center;\n}"
+   }
   },
   {
    "id": "ICT7-W18b-3",
@@ -726,7 +743,16 @@
    ],
    "ans": 1,
    "exp": "200 × 100 = 20,000 pixels × 1 bit = 20,000 bits (0.25); 20,000 ÷ 8 = 2,500 bytes (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "type",
+    "prompt": "Type the file size of the 200 × 100 pixel bitmap (1 bit per pixel) in BYTES.",
+    "ph": "bytes",
+    "accept": [
+     "^2[.,]?500(bytes|byte|b)?$"
+    ],
+    "show": "2,500 bytes (200 × 100 = 20,000 bits ÷ 8)"
+   }
   },
   {
    "id": "ICT7-W19b-5",
@@ -1160,10 +1186,6 @@
     [
      "p",
      "Which evidence best shows that the website has achieved its goal of attracting new club members?"
-    ],
-    [
-     "p",
-     "PART B. WRITTEN QUESTIONS (5.0 points)"
     ]
    ],
    "opts": [
@@ -1219,7 +1241,17 @@
    ],
    "ans": 2,
    "exp": "A clear layout sketch (0.25) with input, process and output correctly labelled in a logical order (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "order",
+    "prompt": "Put the three panels of the infographic in a logical order.",
+    "lines": [
+     "INPUT (keyboard, mouse, microphone)",
+     "PROCESSING (the CPU follows instructions)",
+     "OUTPUT (screen, speaker, printer)"
+    ],
+    "show": "INPUT → PROCESSING → OUTPUT"
+   }
   },
   {
    "id": "TECH7-W21c-2",
@@ -1265,7 +1297,46 @@
    ],
    "ans": 0,
    "exp": "Logo/title area (0.25), navigation menu (0.25), main message (0.25), \"Join us\" button labelled and clearly visible (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "sort",
+    "prompt": "Which parts MUST be labelled on the home-page wireframe?",
+    "bins": [
+     "Must be on the wireframe",
+     "Not required"
+    ],
+    "items": [
+     [
+      "Logo / title area",
+      0
+     ],
+     [
+      "Navigation menu",
+      0
+     ],
+     [
+      "Main message",
+      0
+     ],
+     [
+      "\"Join us\" button",
+      0
+     ],
+     [
+      "Footer with copyright",
+      1
+     ],
+     [
+      "Background music",
+      1
+     ],
+     [
+      "Login form",
+      1
+     ]
+    ],
+    "show": "Must: logo/title area, navigation menu, main message, \"Join us\" button"
+   }
   },
   {
    "id": "TECH7-W22b-4",
@@ -1315,7 +1386,50 @@
    ],
    "ans": 2,
    "exp": "(1) A: No, B: Yes · (2) A: No (too many colours), B: Yes · (3) A: No (tiny text), B: Yes · (4) A: Yes, B: Yes. (0.25 per criterion)",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "sort",
+    "prompt": "Evaluate both logo designs: does each design meet each criterion?",
+    "bins": [
+     "Yes",
+     "No"
+    ],
+    "items": [
+     [
+      "Design A · (1) recognisable at 2 cm",
+      1
+     ],
+     [
+      "Design A · (2) no more than 3 colours",
+      1
+     ],
+     [
+      "Design A · (3) club name clear",
+      1
+     ],
+     [
+      "Design A · (4) links to the environment",
+      0
+     ],
+     [
+      "Design B · (1) recognisable at 2 cm",
+      0
+     ],
+     [
+      "Design B · (2) no more than 3 colours",
+      0
+     ],
+     [
+      "Design B · (3) club name clear",
+      0
+     ],
+     [
+      "Design B · (4) links to the environment",
+      0
+     ]
+    ],
+    "show": "Design A: No, No, No, Yes · Design B: Yes, Yes, Yes, Yes"
+   }
   },
   {
    "id": "TECH7-W23b-6",

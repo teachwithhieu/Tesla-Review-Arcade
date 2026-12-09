@@ -1,0 +1,1287 @@
+{
+ "overview": {
+  "t": "Grade 10 review: the big picture",
+  "chapters": [
+   {
+    "t": "Welcome",
+    "slides": [
+     {
+      "k": "title",
+      "icon": "💡",
+      "h": "Grade 10 Review",
+      "sub": "ICT + Technology · Semester 1",
+      "lines": [
+       {
+        "en": "Hello, founder! This is your Semester 1 review for ICT and Technology.",
+        "vi": "Chào nhà sáng lập! Đây là phần ôn tập Học kỳ 1 môn ICT và Technology."
+       },
+       {
+        "en": "In about four minutes, you will see the whole business plan of your exam.",
+        "vi": "Trong khoảng bốn phút, bạn sẽ thấy toàn bộ \"kế hoạch kinh doanh\" của đề thi."
+       }
+      ]
+     },
+     {
+      "k": "points",
+      "h": "What is in the exam?",
+      "items": [
+       {
+        "i": "💻",
+        "t": "ICT paper",
+        "s": "12 multiple choice · 16 true/false · 3 written questions"
+       },
+       {
+        "i": "🛠️",
+        "t": "Technology paper",
+        "s": "12 multiple choice · 16 true/false · 2 written questions"
+       },
+       {
+        "i": "📈",
+        "t": "Boss levels",
+        "s": "the written questions, turned into challenges"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Your ICT paper has twelve multiple-choice questions, sixteen true or false statements, and three written questions.",
+        "vi": "Đề ICT có mười hai câu trắc nghiệm, mười sáu nhận định Đúng/Sai và ba câu tự luận."
+       },
+       {
+        "en": "Your Technology paper also has true or false statements: twelve multiple-choice questions, sixteen true or false, and two written questions.",
+        "vi": "Đề Technology cũng có phần Đúng/Sai: mười hai câu trắc nghiệm, mười sáu nhận định Đúng/Sai và hai câu tự luận."
+       },
+       {
+        "en": "In this game, the written questions become the Boss levels, so you practise them too.",
+        "vi": "Trong game, các câu tự luận trở thành màn Boss, nên bạn cũng được luyện phần này."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "ICT big ideas",
+    "slides": [
+     {
+      "k": "points",
+      "h": "ICT: three big ideas",
+      "items": [
+       {
+        "i": "🗂️",
+        "t": "Data structures and algorithms",
+        "s": "dictionaries · 2D lists · classes · bubble and insertion sort · CSV files"
+       },
+       {
+        "i": "🖼️",
+        "t": "Digital media",
+        "s": "layers · transparency · colour depth · compression · frames · vector vs raster"
+       },
+       {
+        "i": "🌐",
+        "t": "Web and prototypes",
+        "s": "HTML classes · CSS · responsive pages · Figma components"
+       }
+      ],
+      "lines": [
+       {
+        "en": "ICT has three big ideas. First, data structures and algorithms: dictionaries, 2D lists, classes, sorting, and saving to CSV files.",
+        "vi": "ICT có ba ý lớn. Thứ nhất, cấu trúc dữ liệu và thuật toán: từ điển, danh sách hai chiều, lớp, sắp xếp và lưu tệp CSV."
+       },
+       {
+        "en": "Second, digital media: layers and transparency, colour depth, compression, video frames, and vector versus raster.",
+        "vi": "Thứ hai, đa phương tiện số: lớp và độ trong suốt, độ sâu màu, nén, khung hình video, và vector so với raster."
+       },
+       {
+        "en": "Third, the web and prototypes: HTML with classes, CSS, pages that work on phones, and Figma components.",
+        "vi": "Thứ ba, web và bản mẫu: HTML có class, CSS, trang hiển thị tốt trên điện thoại, và component trong Figma."
+       }
+      ]
+     },
+     {
+      "k": "code",
+      "h": "Media numbers you must calculate",
+      "code": "colours  = 2 ** bits_per_pixel      8 bits → 256\nbytes    = width × height × (bits ÷ 8)\nframes   = seconds × frames_per_second\nfactor   = original size ÷ new size",
+      "lines": [
+       {
+        "en": "Colour depth: the number of colours is two to the power of the bits per pixel. Eight bits give two hundred fifty-six.",
+        "vi": "Độ sâu màu: số màu bằng hai mũ số bit mỗi điểm ảnh. Tám bit cho hai trăm năm mươi sáu màu.",
+        "hl": [
+         0
+        ]
+       },
+       {
+        "en": "Image size in bytes is width times height times the bytes per pixel. Twenty-four bits is three bytes.",
+        "vi": "Kích thước ảnh tính bằng byte là rộng nhân cao nhân số byte mỗi điểm ảnh. Hai mươi bốn bit là ba byte.",
+        "hl": [
+         1
+        ]
+       },
+       {
+        "en": "Frames are seconds times frames per second, and a compression factor is the original size divided by the new size.",
+        "vi": "Số khung hình bằng số giây nhân số khung mỗi giây, còn hệ số nén bằng kích thước gốc chia kích thước mới.",
+        "hl": [
+         2,
+         3
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Technology big ideas",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Technology: design, test and evaluate an app",
+      "items": [
+       {
+        "i": "📝",
+        "t": "Specify",
+        "s": "design brief · requirements · measurable criteria · adapt existing solutions"
+       },
+       {
+        "i": "🎨",
+        "t": "Design",
+        "s": "low-fidelity wireframes · hierarchy · contrast · colour · storyboards"
+       },
+       {
+        "i": "🧪",
+        "t": "Test with users",
+        "s": "real tasks · time · success rate · iterate"
+       },
+       {
+        "i": "⚖️",
+        "t": "Evaluate concepts",
+        "s": "economic · technical · social · environmental"
+       }
+      ],
+      "lines": [
+       {
+        "en": "In Technology, you specify an app with a design brief, clear requirements and measurable criteria.",
+        "vi": "Trong Technology, bạn đặc tả ứng dụng bằng design brief, yêu cầu rõ ràng và tiêu chí đo được."
+       },
+       {
+        "en": "You design it with quick wireframes, a clear visual hierarchy, good contrast, and a small colour palette.",
+        "vi": "Bạn thiết kế bằng wireframe nhanh, thứ bậc thị giác rõ ràng, độ tương phản tốt và bảng màu ít màu."
+       },
+       {
+        "en": "You test it with real users doing real tasks, and you improve it again and again.",
+        "vi": "Bạn kiểm thử với người dùng thật làm nhiệm vụ thật, và cải tiến nhiều vòng."
+       },
+       {
+        "en": "And you compare concepts with economic, technical, social and environmental criteria.",
+        "vi": "Và bạn so sánh các phương án theo tiêu chí kinh tế, kỹ thuật, xã hội và môi trường."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Exam traps",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Watch out for these traps",
+      "items": [
+       {
+        "i": "📝",
+        "t": "File mode",
+        "s": "\"w\" wipes the file · \"a\" appends"
+       },
+       {
+        "i": "🔢",
+        "t": "Indexes start at 0",
+        "s": "seats[1][0] = second row, first item"
+       },
+       {
+        "i": "🎨",
+        "t": "Colour alone is not enough",
+        "s": "add text or icons for colour-blind users"
+       },
+       {
+        "i": "✅",
+        "t": "One test is not enough",
+        "s": "test with real users, on several devices, again after changes"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Now, the traps. Opening a file in w mode wipes it. Use a, for append, to keep the old data.",
+        "vi": "Giờ đến các bẫy. Mở tệp ở chế độ \"w\" sẽ xoá sạch tệp. Dùng \"a\" để ghi thêm mà giữ dữ liệu cũ."
+       },
+       {
+        "en": "List indexes start at zero, so index one is the second item.",
+        "vi": "Chỉ số danh sách bắt đầu từ không, nên chỉ số một là phần tử thứ hai."
+       },
+       {
+        "en": "Never show a message with colour alone. Add text or an icon for users who are colour blind.",
+        "vi": "Đừng bao giờ chỉ dùng màu để báo hiệu. Thêm chữ hoặc biểu tượng cho người mù màu."
+       },
+       {
+        "en": "And one test on one device is never full testing.",
+        "vi": "Và kiểm thử một lần trên một thiết bị không bao giờ là kiểm thử đầy đủ."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Your startup plan",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Your plan",
+      "items": [
+       {
+        "i": "🚀",
+        "t": "Grow level by level",
+        "s": "each level gives up to 3 stars"
+       },
+       {
+        "i": "🎬",
+        "t": "Short review first",
+        "s": "skip it, or watch again with the film button"
+       },
+       {
+        "i": "📖",
+        "t": "Read WHY",
+        "s": "after every answer"
+       },
+       {
+        "i": "🔁",
+        "t": "Fix Mistakes",
+        "s": "replays the questions you missed"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Here is your startup plan. Grow level by level. Each one gives up to three stars.",
+        "vi": "Kế hoạch khởi nghiệp: phát triển qua từng màn. Mỗi màn cho tối đa ba sao."
+       },
+       {
+        "en": "Every level starts with a short review. Skip it, or watch it again with the film button.",
+        "vi": "Mỗi màn mở đầu bằng một bài ôn ngắn. Có thể bỏ qua, hoặc xem lại bằng nút 🎬."
+       },
+       {
+        "en": "Read the explanation after every answer, and use Fix Mistakes to practise what you missed. Good luck, founder!",
+        "vi": "Đọc phần giải thích sau mỗi câu, và dùng Fix Mistakes để luyện lại câu sai. Chúc may mắn, nhà sáng lập!"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "stages": {
+  "0": {
+   "t": "Garage Idea review: data structures and digital media",
+   "chapters": [
+    {
+     "t": "Sorting and data structures",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: one bubble sort pass",
+       "q": "What is the list after the FIRST pass (ascending)?",
+       "opts": [
+        "[2, 3, 1, 6]",
+        "[1, 2, 3, 6]",
+        "[3, 2, 1, 6]",
+        "[2, 1, 3, 6]"
+       ],
+       "ans": 0,
+       "lines": [
+        {
+         "en": "Welcome to the Garage. In one pass of bubble sort, compare each pair of neighbours and swap them if they are in the wrong order.",
+         "vi": "Chào mừng đến Garage. Trong một lượt sắp xếp nổi bọt, so từng cặp phần tử cạnh nhau và đổi chỗ nếu sai thứ tự."
+        },
+        {
+         "en": "Six and two swap, six and three swap, six and one swap. The largest value moves to the end.",
+         "vi": "Sáu và hai đổi chỗ, sáu và ba đổi chỗ, sáu và một đổi chỗ. Giá trị lớn nhất dịch về cuối.",
+         "reveal": true
+        }
+       ],
+       "code": "[6, 2, 3, 1]"
+      },
+      {
+       "k": "code",
+       "h": "Dictionaries, 2D lists and classes",
+       "code": "prices = {\"tea\": 10, \"cake\": 15}\nprices[\"cake\"] = prices[\"cake\"] + 5   → 20\ngrid = [[\"X\", \"O\"], [\"O\", \"X\"]]\nprint(grid[1][0])                     → O\nclass Player:   ← a template for objects",
+       "lines": [
+        {
+         "en": "A dictionary stores values under keys. You can read and change a value by its key.",
+         "vi": "Từ điển lưu giá trị theo khoá. Có thể đọc và sửa giá trị qua khoá của nó.",
+         "hl": [
+          0,
+          1
+         ]
+        },
+        {
+         "en": "A 2D list is a list of rows. The first index picks the row, the second picks the item, and both start at zero.",
+         "vi": "Danh sách hai chiều là danh sách các hàng. Chỉ số thứ nhất chọn hàng, chỉ số thứ hai chọn phần tử, và đều bắt đầu từ không.",
+         "hl": [
+          2,
+          3
+         ]
+        },
+        {
+         "en": "A class is a template that defines the attributes and methods its objects will have.",
+         "vi": "Lớp (class) là khuôn mẫu định nghĩa thuộc tính và phương thức mà các đối tượng của nó sẽ có.",
+         "hl": [
+          4
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ]
+    },
+    {
+     "t": "Images",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Edit and export images",
+       "items": [
+        {
+         "i": "🧅",
+         "t": "Layers",
+         "s": "edit, move or hide one part without changing the others"
+        },
+        {
+         "i": "🫥",
+         "t": "Alpha channel",
+         "s": "transparent pixels · PNG yes, JPEG no"
+        },
+        {
+         "i": "🎨",
+         "t": "Colour depth",
+         "s": "2 to the power of the bits · 8 bits = 256 colours"
+        },
+        {
+         "i": "🔍",
+         "t": "Enlarging a raster",
+         "s": "new pixels are invented → blurry or blocky"
+        },
+        {
+         "i": "📐",
+         "t": "SVG",
+         "s": "vector · sharp at every size"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Layers let you edit, move or hide one part of an image without changing the others.",
+         "vi": "Lớp cho phép sửa, di chuyển hoặc ẩn một phần ảnh mà không ảnh hưởng phần khác."
+        },
+        {
+         "en": "A logo without a white box needs transparent pixels in an alpha channel, like a PNG. JPEG has no transparency.",
+         "vi": "Logo không có khung trắng cần điểm ảnh trong suốt ở kênh alpha, như PNG. JPEG không có độ trong suốt."
+        },
+        {
+         "en": "Colour depth decides the number of colours: eight bits give two hundred fifty-six.",
+         "vi": "Độ sâu màu quyết định số màu: tám bit cho hai trăm năm mươi sáu màu."
+        },
+        {
+         "en": "Enlarging a raster image makes the editor invent pixels, so it looks blurry or blocky.",
+         "vi": "Phóng to ảnh raster khiến phần mềm phải tự tạo thêm điểm ảnh, nên ảnh bị mờ hoặc vỡ hạt."
+        },
+        {
+         "en": "And for an icon that must stay sharp at every size, export SVG.",
+         "vi": "Còn biểu tượng phải sắc nét ở mọi kích thước thì xuất SVG."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q12"
+     ]
+    },
+    {
+     "t": "Video and components",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Video and Figma",
+       "items": [
+        {
+         "i": "🎞️",
+         "t": "Frames",
+         "s": "seconds × frames per second · e.g. 8 s × 30 = 240"
+        },
+        {
+         "i": "📼",
+         "t": "Video format",
+         "s": "MP4 · not PNG, CSV or HTML"
+        },
+        {
+         "i": "🧩",
+         "t": "Main component",
+         "s": "change it → every instance updates (unless overridden)"
+        }
+       ],
+       "lines": [
+        {
+         "en": "A video's frames are its seconds times its frames per second. Eight seconds at thirty frames per second is two hundred forty frames.",
+         "vi": "Số khung hình của video bằng số giây nhân số khung mỗi giây. Tám giây với ba mươi khung mỗi giây là hai trăm bốn mươi khung."
+        },
+        {
+         "en": "MP4 is a common video format.",
+         "vi": "MP4 là một định dạng video phổ biến."
+        },
+        {
+         "en": "In Figma, change a main component and every instance updates, unless that property was overridden. Good luck in the garage!",
+         "vi": "Trong Figma, sửa component chính thì mọi bản sao cập nhật theo, trừ khi thuộc tính đó đã bị ghi đè. Chúc may mắn trong garage!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q9",
+      "Q10",
+      "Q11"
+     ]
+    }
+   ]
+  },
+  "1": {
+   "t": "First Prototype review: brief, UX and evaluating concepts",
+   "chapters": [
+    {
+     "t": "Brief and adaptable code",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Plan a solution that lasts",
+       "items": [
+        {
+         "i": "🧠",
+         "t": "Adapt, do not memorise",
+         "s": "choose and justify a technique for THIS problem"
+        },
+        {
+         "i": "📝",
+         "t": "Design brief",
+         "s": "the need · the users · the limits, such as time and budget"
+        },
+        {
+         "i": "🧱",
+         "t": "Easy to extend",
+         "s": "clear, well-named functions or classes with comments"
+        },
+        {
+         "i": "💾",
+         "t": "Save to CSV",
+         "s": "data stays after the program closes · other software can open it"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the First Prototype. Adapting means choosing and justifying a technique that fits this problem, like insertion sort for a small, almost sorted list.",
+         "vi": "Chào mừng đến First Prototype. Vận dụng nghĩa là chọn và giải thích kỹ thuật phù hợp với vấn đề này, như insertion sort cho danh sách nhỏ gần như đã sắp xếp."
+        },
+        {
+         "en": "A design brief states the need, the users, and the main limits, such as time and budget.",
+         "vi": "Design brief nêu nhu cầu, người dùng, và các giới hạn chính như thời gian và ngân sách."
+        },
+        {
+         "en": "Clear, well-named functions or classes with comments make code easier for others to extend.",
+         "vi": "Hàm hoặc lớp rõ ràng, đặt tên tốt, có chú thích giúp người khác dễ mở rộng mã."
+        },
+        {
+         "en": "Saving to a CSV file keeps the data after the program closes, and other software can open it.",
+         "vi": "Lưu vào tệp CSV giữ dữ liệu sau khi đóng chương trình, và phần mềm khác mở được."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ]
+    },
+    {
+     "t": "UX and visual design",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Design for real users",
+       "items": [
+        {
+         "i": "😊",
+         "t": "UX",
+         "s": "how easy, useful and satisfying a product is to use"
+        },
+        {
+         "i": "🗣️",
+         "t": "Find the real problem",
+         "s": "interview and survey the real users"
+        },
+        {
+         "i": "✏️",
+         "t": "Low-fidelity wireframe",
+         "s": "quick and cheap to change"
+        },
+        {
+         "i": "🔠",
+         "t": "Hierarchy and colour",
+         "s": "different sizes and weights · small palette + one accent"
+        },
+        {
+         "i": "🎬",
+         "t": "Storyboard",
+         "s": "plan the shots, their order and timing before filming"
+        }
+       ],
+       "lines": [
+        {
+         "en": "UX design is about how easy, useful and satisfying a product is to use.",
+         "vi": "Thiết kế UX là về việc sản phẩm dễ dùng, hữu ích và mang lại hài lòng đến đâu."
+        },
+        {
+         "en": "To find the real problem, interview and survey the people who use the current process.",
+         "vi": "Để tìm ra vấn đề thật, hãy phỏng vấn và khảo sát những người đang dùng quy trình hiện tại."
+        },
+        {
+         "en": "Low-fidelity wireframes are quick and cheap to change, so you can try many layouts.",
+         "vi": "Wireframe đơn giản nhanh và rẻ để sửa, nên có thể thử nhiều bố cục."
+        },
+        {
+         "en": "Create hierarchy with different sizes and weights, and use a small palette with one strong accent colour.",
+         "vi": "Tạo thứ bậc bằng cỡ chữ và độ đậm khác nhau, và dùng bảng màu ít màu với một màu nhấn mạnh."
+        },
+        {
+         "en": "Before filming, a storyboard plans the shots, their order and their timing.",
+         "vi": "Trước khi quay, storyboard lên kế hoạch các cảnh quay, thứ tự và thời lượng."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q9",
+      "Q10"
+     ]
+    },
+    {
+     "t": "Criteria and conclusions",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Compare concepts",
+       "items": [
+        {
+         "i": "💰",
+         "t": "Economic",
+         "s": "cost to develop and maintain"
+        },
+        {
+         "i": "⚙️",
+         "t": "Technical",
+         "s": "how well it works · devices it needs"
+        },
+        {
+         "i": "👥",
+         "t": "Social",
+         "s": "effects on people: safety, privacy, access"
+        },
+        {
+         "i": "🔁",
+         "t": "Most users fail a task?",
+         "s": "redesign that part, then test again"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Economic criteria are about cost, like developing and maintaining the app. Technical, social and environmental criteria cover the rest.",
+         "vi": "Tiêu chí kinh tế là về chi phí, như phát triển và duy trì ứng dụng. Tiêu chí kỹ thuật, xã hội và môi trường lo phần còn lại."
+        },
+        {
+         "en": "If most testers cannot find a button, the button's position or label needs a redesign, and then a new test. Good luck with the prototype!",
+         "vi": "Nếu đa số người thử không tìm thấy một nút, cần thiết kế lại vị trí hoặc nhãn của nút, rồi kiểm thử lại. Chúc may mắn với bản mẫu!",
+         "r": 4
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q11",
+      "Q12"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "t": "Seed Round review: files, sorting and colour",
+   "chapters": [
+    {
+     "t": "Files and sorting",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Check every detail",
+       "items": [
+        {
+         "i": "📄",
+         "t": "CSV",
+         "s": "one record per line · fields separated by commas"
+        },
+        {
+         "i": "🧨",
+         "t": "\"w\" mode",
+         "s": "wipes the file · use \"a\" to append"
+        },
+        {
+         "i": "🃏",
+         "t": "Insertion sort",
+         "s": "builds a sorted part, inserting each new item in its place"
+        },
+        {
+         "i": "🫧",
+         "t": "Improved bubble sort",
+         "s": "stops after a pass with no swaps · sorted list = 1 pass"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Seed Round. A CSV file stores one record per line, with the fields separated by commas.",
+         "vi": "Chào mừng đến Seed Round. Tệp CSV lưu mỗi bản ghi trên một dòng, các trường cách nhau bằng dấu phẩy."
+        },
+        {
+         "en": "Opening a file in w mode wipes it. To add new records and keep the old ones, use a for append.",
+         "vi": "Mở tệp ở chế độ \"w\" sẽ xoá sạch. Muốn thêm bản ghi mới mà giữ bản ghi cũ, dùng \"a\" để ghi thêm."
+        },
+        {
+         "en": "Insertion sort builds a sorted part one item at a time, inserting each new item into its correct place.",
+         "vi": "Insertion sort xây dựng phần đã sắp xếp từng phần tử một, chèn mỗi phần tử mới vào đúng vị trí."
+        },
+        {
+         "en": "An improved bubble sort stops when a pass makes no swaps, so an already sorted list needs only one pass.",
+         "vi": "Bubble sort cải tiến dừng khi một lượt không có hoán đổi nào, nên danh sách đã sắp xếp chỉ cần một lượt."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q13 a)",
+      "Q13 b)",
+      "Q13 c)",
+      "Q13 d)"
+     ]
+    },
+    {
+     "t": "Colour and compression",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Photos and logos",
+       "items": [
+        {
+         "i": "🔴🟢🔵",
+         "t": "RGB",
+         "s": "each pixel mixes red, green and blue light"
+        },
+        {
+         "i": "🎨",
+         "t": "24-bit vs 8-bit",
+         "s": "more bits → more possible colours"
+        },
+        {
+         "i": "📉",
+         "t": "JPEG is lossy",
+         "s": "saving again and again slowly reduces quality"
+        },
+        {
+         "i": "⚠️",
+         "t": "Raster → vector",
+         "s": "tracing does NOT keep every detail of a photo"
+        }
+       ],
+       "lines": [
+        {
+         "en": "In RGB, each pixel's colour is made by mixing red, green and blue light.",
+         "vi": "Trong RGB, màu mỗi điểm ảnh được tạo bằng cách trộn ánh sáng đỏ, xanh lá và xanh dương."
+        },
+        {
+         "en": "More bits per pixel means more possible colours, so a twenty-four bit image shows more than an eight bit image.",
+         "vi": "Càng nhiều bit mỗi điểm ảnh càng nhiều màu, nên ảnh hai mươi bốn bit hiện nhiều màu hơn ảnh tám bit."
+        },
+        {
+         "en": "JPEG uses lossy compression, so saving again and again can slowly reduce the quality.",
+         "vi": "JPEG dùng nén có mất dữ liệu, nên lưu đi lưu lại có thể làm chất lượng giảm dần."
+        },
+        {
+         "en": "And converting a photo into a vector does not keep every detail. Watch for the word always! Good luck with the seed round!",
+         "vi": "Và chuyển ảnh chụp sang vector không giữ được mọi chi tiết. Cẩn thận với từ \"always\"! Chúc may mắn ở vòng gọi vốn!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q14 a)",
+      "Q14 b)",
+      "Q14 c)",
+      "Q14 d)"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "t": "Beta Launch review: specifications and visual design",
+   "chapters": [
+    {
+     "t": "Writing a specification",
+     "slides": [
+      {
+       "k": "compare",
+       "h": "Requirement or wish?",
+       "left": {
+        "t": "❌ Vague",
+        "s": "\"The system should be good.\""
+       },
+       "right": {
+        "t": "✅ Specific and measurable",
+        "s": "\"Sort orders by the time they were placed.\" · \"Show the queue number within 2 seconds.\""
+       },
+       "lines": [
+        {
+         "en": "Welcome to the Beta Launch. A requirement says exactly what the system must do, like sorting orders by time.",
+         "vi": "Chào mừng đến Beta Launch. Một yêu cầu nói chính xác hệ thống phải làm gì, như sắp xếp đơn theo thời gian.",
+         "r": 2
+        },
+        {
+         "en": "The system should be good is not measurable. A criterion needs something you can check.",
+         "vi": "\"Hệ thống nên tốt\" không đo được. Tiêu chí phải có thứ để kiểm tra.",
+         "r": 2
+        },
+        {
+         "en": "Analysing an existing program can show ideas to adapt, but the most complicated algorithm is not always the best. It depends on the data and the client.",
+         "vi": "Phân tích chương trình có sẵn có thể cho ý tưởng để vận dụng, nhưng thuật toán phức tạp nhất không phải lúc nào cũng tốt nhất. Còn tuỳ dữ liệu và khách hàng.",
+         "r": 3
+        }
+       ],
+       "note": "🧠 Best algorithm = the one that fits the data and the client, not the most complicated one"
+      }
+     ],
+     "qs": [
+      "Q13 a)",
+      "Q13 b)",
+      "Q13 c)",
+      "Q13 d)"
+     ]
+    },
+    {
+     "t": "Visual design rules",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Make it readable on a phone",
+       "items": [
+        {
+         "i": "🌗",
+         "t": "Contrast",
+         "s": "light grey on white is hard to read, especially outdoors"
+        },
+        {
+         "i": "🔤",
+         "t": "Fonts",
+         "s": "one or two fonts · many fonts look messy"
+        },
+        {
+         "i": "🧲",
+         "t": "Proximity",
+         "s": "related items close together"
+        },
+        {
+         "i": "👆",
+         "t": "Touch targets",
+         "s": "buttons big enough for a finger"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Light grey text on white is hard to read, especially outdoors. Use strong contrast.",
+         "vi": "Chữ xám nhạt trên nền trắng khó đọc, nhất là ngoài trời. Hãy dùng độ tương phản cao."
+        },
+        {
+         "en": "Many different fonts make an app look messy, not professional.",
+         "vi": "Dùng nhiều phông chữ khác nhau làm ứng dụng trông lộn xộn, không chuyên nghiệp."
+        },
+        {
+         "en": "Place related items close together, so users see they belong together.",
+         "vi": "Đặt các mục liên quan gần nhau, để người dùng thấy chúng thuộc cùng nhóm."
+        },
+        {
+         "en": "And on a phone, make buttons big enough to tap with a finger. Good luck with the launch!",
+         "vi": "Và trên điện thoại, làm nút đủ to để chạm bằng ngón tay. Chúc may mắn với bản beta!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q14 a)",
+      "Q14 b)",
+      "Q14 c)",
+      "Q14 d)"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "t": "Series A review: responsive pages and Figma prototypes",
+   "chapters": [
+    {
+     "t": "Web pages for every screen",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Phones and laptops",
+       "items": [
+        {
+         "i": "📐",
+         "t": "Relative sizes",
+         "s": "percentages help the layout adapt to any width"
+        },
+        {
+         "i": "🐢",
+         "t": "Huge images",
+         "s": "load slowly on mobile data · compress them"
+        },
+        {
+         "i": "♿",
+         "t": "Not colour alone",
+         "s": "add text or an icon to error messages"
+        },
+        {
+         "i": "🧪",
+         "t": "Test widely",
+         "s": "several browsers and devices, not just one laptop"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to Series A. Relative sizes, such as percentages, help a layout adapt to different screen widths.",
+         "vi": "Chào mừng đến Series A. Kích thước tương đối, như phần trăm, giúp bố cục thích ứng với nhiều độ rộng màn hình."
+        },
+        {
+         "en": "Very large uncompressed images make pages load slowly on mobile data.",
+         "vi": "Ảnh rất lớn, không nén làm trang tải chậm khi dùng dữ liệu di động."
+        },
+        {
+         "en": "Red text alone is not enough for an error message. Users with colour blindness need text or an icon too.",
+         "vi": "Chỉ dùng chữ đỏ là chưa đủ cho thông báo lỗi. Người mù màu cần thêm chữ hoặc biểu tượng."
+        },
+        {
+         "en": "And one browser on one laptop is not full testing.",
+         "vi": "Và một trình duyệt trên một laptop không phải kiểm thử đầy đủ."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q15 a)",
+      "Q15 b)",
+      "Q15 c)",
+      "Q15 d)"
+     ]
+    },
+    {
+     "t": "Figma prototypes",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Click through without code",
+       "items": [
+        {
+         "i": "🖼️",
+         "t": "Frame",
+         "s": "one screen of the app"
+        },
+        {
+         "i": "🔗",
+         "t": "Prototype connections",
+         "s": "testers click between frames, no code needed"
+        },
+        {
+         "i": "📚",
+         "t": "Shared library",
+         "s": "the same colours and buttons on every screen"
+        },
+        {
+         "i": "⚠️",
+         "t": "Export as PNG",
+         "s": "a flat picture · the interactions do not work"
+        }
+       ],
+       "lines": [
+        {
+         "en": "In Figma, a frame can represent one screen of a mobile app.",
+         "vi": "Trong Figma, một frame có thể đại diện cho một màn hình của ứng dụng di động."
+        },
+        {
+         "en": "Prototype connections let testers click from frame to frame without any code.",
+         "vi": "Các liên kết prototype cho phép người thử bấm chuyển giữa các frame mà không cần lập trình."
+        },
+        {
+         "en": "A shared library of styles and components keeps colours and buttons the same on every screen.",
+         "vi": "Thư viện dùng chung về style và component giữ màu sắc, nút bấm giống nhau trên mọi màn hình."
+        },
+        {
+         "en": "But a frame exported as a PNG is just a picture, so its interactions do not work. Good luck with Series A!",
+         "vi": "Nhưng frame xuất ra PNG chỉ là một bức ảnh, nên các tương tác không hoạt động. Chúc may mắn ở Series A!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q16 a)",
+      "Q16 b)",
+      "Q16 c)",
+      "Q16 d)"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "t": "Global Expansion review: evaluating technology and user testing",
+   "chapters": [
+    {
+     "t": "Evaluating a concept",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Look at the whole picture",
+       "items": [
+        {
+         "i": "⚖️",
+         "t": "Evaluate",
+         "s": "cost · how well it works · effects on people and the environment"
+        },
+        {
+         "i": "📱",
+         "t": "One phone is not enough",
+         "s": "test on many devices and with real users"
+        },
+        {
+         "i": "🔒",
+         "t": "Privacy",
+         "s": "public live locations of students count against a concept"
+        },
+        {
+         "i": "💸",
+         "t": "Cheapest?",
+         "s": "only if it still solves the users’ problem"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to Global Expansion. Evaluating a technology includes its cost, how well it works, and its effects on people and the environment.",
+         "vi": "Chào mừng đến Global Expansion. Đánh giá một công nghệ gồm chi phí, mức độ hoạt động hiệu quả, và tác động đến con người, môi trường."
+        },
+        {
+         "en": "Working on the designer's own phone is not a full evaluation.",
+         "vi": "Chạy được trên điện thoại của chính người thiết kế không phải là đánh giá đầy đủ."
+        },
+        {
+         "en": "Showing students' live locations to the public is a privacy concern that counts against a concept.",
+         "vi": "Công khai vị trí trực tiếp của học sinh là vấn đề quyền riêng tư, bị tính là điểm trừ của phương án."
+        },
+        {
+         "en": "And the cheapest concept is not the best if it does not solve the users' problem.",
+         "vi": "Và phương án rẻ nhất không phải tốt nhất nếu nó không giải quyết được vấn đề của người dùng."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q15 a)",
+      "Q15 b)",
+      "Q15 c)",
+      "Q15 d)"
+     ]
+    },
+    {
+     "t": "User testing",
+     "slides": [
+      {
+       "k": "compare",
+       "h": "Which test gives useful data?",
+       "left": {
+        "t": "❌ Weak",
+        "s": "\"Do you like it?\" · testing only with the designers · one round, then stop"
+       },
+       "right": {
+        "t": "✅ Strong",
+        "s": "real target users do a real task · record time and success · improve and test again"
+       },
+       "lines": [
+        {
+         "en": "Test with real target users, such as students and parents, not only with the designers.",
+         "vi": "Kiểm thử với đúng người dùng mục tiêu, như học sinh và phụ huynh, không chỉ với người thiết kế."
+        },
+        {
+         "en": "Do you like it does not show whether users can complete a task. Give them a task, and record how long it takes.",
+         "vi": "\"Bạn có thích không\" không cho biết người dùng có hoàn thành được nhiệm vụ hay không. Hãy giao nhiệm vụ, và ghi lại thời gian thực hiện."
+        },
+        {
+         "en": "Timings can be compared after improvements, and design never stops after one round. Good luck going global!",
+         "vi": "Số liệu thời gian có thể so sánh sau khi cải tiến, và thiết kế không dừng lại sau một vòng thử. Chúc may mắn khi vươn ra toàn cầu!",
+         "r": 2
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q16 a)",
+      "Q16 b)",
+      "Q16 c)",
+      "Q16 d)"
+     ]
+    }
+   ]
+  },
+  "6": {
+   "t": "Investor Pitch review: written media calculations and web code",
+   "chapters": [
+    {
+     "t": "Image size and compression",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: uncompressed size",
+       "q": "A 1000 × 600 photo uses 24-bit colour. What is its uncompressed size?",
+       "opts": [
+        "600,000 bytes",
+        "1,800,000 bytes",
+        "14,400,000 bytes",
+        "1,600 bytes"
+       ],
+       "ans": 1,
+       "lines": [
+        {
+         "en": "Welcome to the Investor Pitch, the written questions. Try this: a one thousand by six hundred photo with twenty-four bit colour.",
+         "vi": "Chào mừng đến Investor Pitch, phần tự luận. Thử nhé: ảnh một nghìn nhân sáu trăm điểm ảnh, màu hai mươi bốn bit."
+        },
+        {
+         "en": "Pixels first: six hundred thousand. Twenty-four bits is three bytes, so multiply by three: one million eight hundred thousand bytes, or one point eight megabytes.",
+         "vi": "Tính số điểm ảnh trước: sáu trăm nghìn. Hai mươi bốn bit là ba byte, nên nhân ba: một triệu tám trăm nghìn byte, tức 1,8 MB.",
+         "reveal": true
+        },
+        {
+         "en": "A compression factor is original size divided by new size. Lossy compression suits photos, but it blurs sharp text and edges in a logo.",
+         "vi": "Hệ số nén bằng kích thước gốc chia kích thước mới. Nén mất dữ liệu hợp với ảnh chụp, nhưng làm nhoè chữ và nét sắc trong logo.",
+         "reveal": true
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q17a",
+      "Q17b",
+      "Q17c"
+     ]
+    },
+    {
+     "t": "Video size",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Frames, size and export settings",
+       "items": [
+        {
+         "i": "🎞️",
+         "t": "Frames",
+         "s": "seconds × frames per second"
+        },
+        {
+         "i": "💽",
+         "t": "Uncompressed size",
+         "s": "frames × bytes per frame · then convert to GB"
+        },
+        {
+         "i": "📉",
+         "t": "Make it smaller",
+         "s": "compressed MP4 (H.264) · lower resolution · lower bit rate · lower frame rate"
+        }
+       ],
+       "lines": [
+        {
+         "en": "For video, frames are seconds times frames per second.",
+         "vi": "Với video, số khung hình bằng số giây nhân số khung mỗi giây."
+        },
+        {
+         "en": "Uncompressed size is frames times the bytes per frame. A billion bytes is about one gigabyte.",
+         "vi": "Kích thước chưa nén bằng số khung nhân số byte mỗi khung. Một tỷ byte xấp xỉ một gigabyte."
+        },
+        {
+         "en": "To meet a size limit, export a compressed MP4, and lower the resolution, the bit rate or the frame rate.",
+         "vi": "Để đạt giới hạn dung lượng, xuất MP4 có nén, và giảm độ phân giải, bit rate hoặc số khung hình."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q18a",
+      "Q18b",
+      "Q18c"
+     ]
+    },
+    {
+     "t": "HTML class and CSS",
+     "slides": [
+      {
+       "k": "code",
+       "h": "Class in HTML, dot in CSS",
+       "code": "<a href=\"menu.html\" class=\"cta\">See the menu</a>\n.cta {\n  background-color: orange;\n  color: black;\n}",
+       "lines": [
+        {
+         "en": "Put the class inside the opening tag, together with href. The link text goes between the tags.",
+         "vi": "Đặt class bên trong thẻ mở, cùng với href. Chữ của link nằm giữa hai thẻ.",
+         "hl": [
+          0
+         ]
+        },
+        {
+         "en": "In CSS, a class selector starts with a dot. A hash sign selects an id instead.",
+         "vi": "Trong CSS, bộ chọn class bắt đầu bằng dấu chấm. Dấu thăng thì chọn id.",
+         "hl": [
+          1,
+          4
+         ]
+        },
+        {
+         "en": "Background-color sets the background, and color sets the text colour. Good luck with your pitch!",
+         "vi": "Background-color đặt màu nền, còn color đặt màu chữ. Chúc may mắn với bài thuyết trình gọi vốn!",
+         "hl": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q19a",
+      "Q19b"
+     ]
+    }
+   ]
+  },
+  "7": {
+   "t": "IPO Day review: written app design and concept comparison",
+   "chapters": [
+    {
+     "t": "Wireframe, decisions and testing",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Design the home screen",
+       "items": [
+        {
+         "i": "📐",
+         "t": "Four labelled elements",
+         "s": "e.g. title · search bar · main action button · recent items list"
+        },
+        {
+         "i": "💬",
+         "t": "Justify each decision",
+         "s": "a design principle AND the audience"
+        },
+        {
+         "i": "⏱️",
+         "t": "Usability test",
+         "s": "a realistic task · record time, success rate, errors, comments"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to IPO Day, the final written questions. A wireframe needs clearly labelled elements in a usable layout.",
+         "vi": "Chào mừng đến IPO Day, phần tự luận cuối cùng. Wireframe cần các thành phần ghi chú rõ ràng trong một bố cục dễ dùng."
+        },
+        {
+         "en": "Justify each design decision with a principle and the audience, for example big, high-contrast buttons near the top because students use phones on the move.",
+         "vi": "Giải thích mỗi quyết định thiết kế bằng một nguyên tắc và đối tượng sử dụng, ví dụ nút to, tương phản cao ở gần đầu vì học sinh dùng điện thoại khi đang di chuyển."
+        },
+        {
+         "en": "A usability test gives users a realistic task, and records the time, the success rate, the errors and their comments.",
+         "vi": "Kiểm thử khả năng sử dụng giao cho người dùng một nhiệm vụ thực tế, và ghi lại thời gian, tỉ lệ thành công, lỗi và nhận xét."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q17a",
+      "Q17b",
+      "Q17c"
+     ]
+    },
+    {
+     "t": "Compare and recommend",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Three lenses, one recommendation",
+       "items": [
+        {
+         "i": "💰",
+         "t": "Economic",
+         "s": "which is cheaper to build and to run each year?"
+        },
+        {
+         "i": "⚙️",
+         "t": "Technical",
+         "s": "does it need extra devices? does it work on any phone?"
+        },
+        {
+         "i": "👥",
+         "t": "Social",
+         "s": "safety · privacy · how many people it helps"
+        },
+        {
+         "i": "🏁",
+         "t": "Recommend",
+         "s": "choose one and justify it with all three comparisons"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Compare the concepts with three lenses. Economic: which is cheaper to build and to run?",
+         "vi": "So sánh các phương án qua ba lăng kính. Kinh tế: phương án nào rẻ hơn khi xây dựng và vận hành?"
+        },
+        {
+         "en": "Technical: does it need extra devices, or does it work on any phone?",
+         "vi": "Kỹ thuật: có cần thêm thiết bị không, hay chạy được trên mọi điện thoại?"
+        },
+        {
+         "en": "Social: safety, privacy, and how many people it helps.",
+         "vi": "Xã hội: an toàn, quyền riêng tư, và giúp được bao nhiêu người."
+        },
+        {
+         "en": "Then recommend one concept and justify it with all three comparisons. Either concept can earn the mark if your reasons are strong. Good luck on IPO Day!",
+         "vi": "Rồi đề xuất một phương án và giải thích bằng cả ba so sánh. Phương án nào cũng có thể được điểm nếu lý do thuyết phục. Chúc may mắn ở ngày IPO!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q18"
+     ]
+    }
+   ]
+  }
+ }
+}

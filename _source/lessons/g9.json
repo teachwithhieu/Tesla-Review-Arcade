@@ -1,0 +1,1226 @@
+{
+ "overview": {
+  "t": "Grade 9 review: the big picture",
+  "chapters": [
+   {
+    "t": "Welcome",
+    "slides": [
+     {
+      "k": "title",
+      "icon": "🛡️",
+      "h": "Grade 9 Review",
+      "sub": "ICT + Technology · Semester 1",
+      "lines": [
+       {
+        "en": "System online, defender! This is your Semester 1 review for ICT and Technology.",
+        "vi": "Hệ thống đã sẵn sàng, chiến binh bảo vệ! Đây là phần ôn tập Học kỳ 1 môn ICT và Technology."
+       },
+       {
+        "en": "In about four minutes, you will see the whole network map of your exam.",
+        "vi": "Trong khoảng bốn phút, bạn sẽ thấy toàn bộ sơ đồ mạng của đề thi."
+       }
+      ]
+     },
+     {
+      "k": "points",
+      "h": "What is in the exam?",
+      "items": [
+       {
+        "i": "💻",
+        "t": "ICT paper",
+        "s": "12 multiple choice · 16 true/false · 3 written questions"
+       },
+       {
+        "i": "🛠️",
+        "t": "Technology paper",
+        "s": "20 multiple choice · 3 written questions"
+       },
+       {
+        "i": "🦠",
+        "t": "Boss nodes",
+        "s": "the written questions, turned into challenges"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Your ICT paper has twelve multiple-choice questions, sixteen true or false statements, and three written questions.",
+        "vi": "Đề ICT có mười hai câu trắc nghiệm, mười sáu nhận định Đúng/Sai và ba câu tự luận."
+       },
+       {
+        "en": "Your Technology paper has twenty multiple-choice questions and three written questions.",
+        "vi": "Đề Technology có hai mươi câu trắc nghiệm và ba câu tự luận."
+       },
+       {
+        "en": "In this game, the written questions become the Boss nodes, so you practise them too.",
+        "vi": "Trong game, các câu tự luận trở thành nút Boss, nên bạn cũng được luyện phần này."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "ICT big ideas",
+    "slides": [
+     {
+      "k": "points",
+      "h": "ICT: three big ideas",
+      "items": [
+       {
+        "i": "⚙️",
+        "t": "Inside the CPU",
+        "s": "ALU · control unit · fetch-decode-execute · cache · cores · LMC"
+       },
+       {
+        "i": "🔁",
+        "t": "Loops and logic",
+        "s": "for vs while · range() · nested if · and / or / not"
+       },
+       {
+        "i": "🧪",
+        "t": "Robust programs",
+        "s": "validation checks · test data · trace tables"
+       }
+      ],
+      "lines": [
+       {
+        "en": "ICT has three big ideas. First, inside the CPU: the ALU, the control unit, the fetch-decode-execute cycle, cache, cores, and the Little Man Computer.",
+        "vi": "ICT có ba ý lớn. Thứ nhất, bên trong CPU: ALU, bộ điều khiển, chu trình nạp - giải mã - thực thi, bộ nhớ đệm, số lõi, và Little Man Computer."
+       },
+       {
+        "en": "Second, loops and logic: for loops and while loops, range, nested decisions, and the operators and, or, not.",
+        "vi": "Thứ hai, vòng lặp và logic: vòng for và vòng while, hàm range, rẽ nhánh lồng nhau, và các toán tử and, or, not."
+       },
+       {
+        "en": "Third, robust programs: validation checks, complete test data, and trace tables.",
+        "vi": "Thứ ba, chương trình vững chắc: kiểm tra hợp lệ, bộ dữ liệu kiểm thử đầy đủ, và bảng dò."
+       }
+      ]
+     },
+     {
+      "k": "code",
+      "h": "range() decides how a for loop counts",
+      "code": "range(4)         → 0, 1, 2, 3\nrange(1, 6)      → 1, 2, 3, 4, 5\nrange(10, 0, -2) → 10, 8, 6, 4, 2",
+      "lines": [
+       {
+        "en": "Range with one number starts at zero and stops before that number.",
+        "vi": "Range với một số bắt đầu từ không và dừng trước số đó.",
+        "hl": [
+         0
+        ]
+       },
+       {
+        "en": "With two numbers, it starts at the first and stops before the second. The stop value is never included.",
+        "vi": "Với hai số, bắt đầu từ số thứ nhất và dừng trước số thứ hai. Giá trị dừng không bao giờ được tính.",
+        "hl": [
+         1
+        ]
+       },
+       {
+        "en": "A third number is the step. A negative step counts down.",
+        "vi": "Số thứ ba là bước nhảy. Bước âm thì đếm lùi.",
+        "hl": [
+         2
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Technology big ideas",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Technology: build it as a team",
+      "items": [
+       {
+        "i": "🖥️",
+        "t": "Choose the hardware",
+        "s": "match each part to the use case and the budget"
+       },
+       {
+        "i": "👥",
+        "t": "Roles and careers",
+        "s": "manager · programmer · UI/UX designer · tester"
+       },
+       {
+        "i": "🗓️",
+        "t": "Manage the project",
+        "s": "prototype early · checkpoints · shared folder · scope"
+       },
+       {
+        "i": "✅",
+        "t": "Test and evaluate",
+        "s": "helpful messages · test plan · specification · impact"
+       }
+      ],
+      "lines": [
+       {
+        "en": "In Technology, you choose hardware that matches the use case and the budget, and you justify every choice.",
+        "vi": "Trong Technology, bạn chọn phần cứng phù hợp với mục đích sử dụng và ngân sách, và giải thích mọi lựa chọn."
+       },
+       {
+        "en": "You work in a team with roles: project manager, programmer, UI and UX designer, and tester.",
+        "vi": "Bạn làm việc theo nhóm với các vai trò: quản lý dự án, lập trình viên, nhà thiết kế UI/UX, và người kiểm thử."
+       },
+       {
+        "en": "You manage the project with an early prototype, checkpoints, and shared files, and you keep the scope realistic.",
+        "vi": "Bạn quản lý dự án bằng bản mẫu sớm, các mốc kiểm tra, tệp dùng chung, và giữ phạm vi thực tế."
+       },
+       {
+        "en": "Then you test with real users and evaluate against the specification, including possible negative impacts.",
+        "vi": "Rồi kiểm thử với người dùng thật và đánh giá theo đặc tả, kể cả những tác động tiêu cực có thể xảy ra."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Exam traps",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Watch out for these traps",
+      "items": [
+       {
+        "i": "🛑",
+        "t": "range stops early",
+        "s": "range(1, 6) does NOT include 6"
+       },
+       {
+        "i": "♾️",
+        "t": "Infinite loops",
+        "s": "the condition must be able to become false"
+       },
+       {
+        "i": "✔️",
+        "t": "Validation ≠ correct",
+        "s": "it checks the data is sensible, not that it is true"
+       },
+       {
+        "i": "🧮",
+        "t": "Budget questions",
+        "s": "add EVERY part, including the fixed ones"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Now, the traps. Range never includes its stop value.",
+        "vi": "Giờ đến các bẫy. Range không bao giờ tính giá trị dừng."
+       },
+       {
+        "en": "A while loop runs forever if its condition can never become false.",
+        "vi": "Vòng while chạy mãi nếu điều kiện của nó không bao giờ có thể sai."
+       },
+       {
+        "en": "Validation only checks that data is sensible. It cannot prove that the data is correct.",
+        "vi": "Kiểm tra hợp lệ chỉ đảm bảo dữ liệu hợp lý, không chứng minh được dữ liệu là đúng."
+       },
+       {
+        "en": "And in budget questions, add every part, including the fixed costs.",
+        "vi": "Và trong câu hỏi ngân sách, cộng đủ mọi thành phần, kể cả chi phí cố định."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Your defence plan",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Your plan",
+      "items": [
+       {
+        "i": "🔐",
+        "t": "Secure the nodes in order",
+        "s": "each node gives up to 3 stars"
+       },
+       {
+        "i": "🎬",
+        "t": "Short review first",
+        "s": "skip it, or watch again with the film button"
+       },
+       {
+        "i": "📖",
+        "t": "Read WHY",
+        "s": "after every answer"
+       },
+       {
+        "i": "🔁",
+        "t": "Fix Mistakes",
+        "s": "replays the questions you missed"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Here is your defence plan. Secure the nodes in order. Each one gives up to three stars.",
+        "vi": "Kế hoạch phòng thủ: lần lượt bảo vệ các nút theo thứ tự. Mỗi nút cho tối đa ba sao."
+       },
+       {
+        "en": "Every node starts with a short review. Skip it, or watch it again with the film button.",
+        "vi": "Mỗi nút mở đầu bằng một bài ôn ngắn. Có thể bỏ qua, hoặc xem lại bằng nút 🎬."
+       },
+       {
+        "en": "Read the explanation after every answer, and use Fix Mistakes to practise what you missed. Stay sharp, defender!",
+        "vi": "Đọc phần giải thích sau mỗi câu, và dùng Fix Mistakes để luyện lại câu sai. Luôn tỉnh táo nhé, chiến binh!"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "stages": {
+  "0": {
+   "t": "Login Gate review: the CPU, loops and validation",
+   "chapters": [
+    {
+     "t": "Inside the CPU",
+     "slides": [
+      {
+       "k": "points",
+       "h": "How the CPU works",
+       "items": [
+        {
+         "i": "➕",
+         "t": "ALU",
+         "s": "does arithmetic and logical comparisons"
+        },
+        {
+         "i": "🎛️",
+         "t": "Control unit",
+         "s": "coordinates everything"
+        },
+        {
+         "i": "🔄",
+         "t": "Fetch → decode → execute",
+         "s": "fetch copies the next instruction from RAM into the CPU"
+        },
+        {
+         "i": "🧩",
+         "t": "Operating system",
+         "s": "system software that manages the hardware"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Login Gate. The arithmetic logic unit, the ALU, does the calculations and the logical comparisons.",
+         "vi": "Chào mừng đến Login Gate. Bộ số học và logic, ALU, thực hiện tính toán và so sánh logic."
+        },
+        {
+         "en": "The control unit coordinates the other parts.",
+         "vi": "Bộ điều khiển điều phối các bộ phận khác."
+        },
+        {
+         "en": "In the fetch stage, the next instruction is copied from main memory into the CPU. Then it is decoded and executed.",
+         "vi": "Ở bước nạp, lệnh tiếp theo được sao từ bộ nhớ chính vào CPU. Sau đó lệnh được giải mã và thực thi."
+        },
+        {
+         "en": "And the operating system is system software: it manages the hardware for the application programs.",
+         "vi": "Và hệ điều hành là phần mềm hệ thống: nó quản lý phần cứng cho các chương trình ứng dụng."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q1",
+      "Q2",
+      "Q3"
+     ]
+    },
+    {
+     "t": "Little Man Computer",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: LMC",
+       "q": "The user inputs 4, then 9. What is output?",
+       "opts": [
+        "5",
+        "13",
+        "-5",
+        "49"
+       ],
+       "ans": 0,
+       "lines": [
+        {
+         "en": "Little Man Computer uses short instructions. I N P takes an input, S T A stores it in a box, and O U T outputs the value.",
+         "vi": "Little Man Computer dùng các lệnh ngắn. INP nhận dữ liệu vào, STA lưu vào một hộp nhớ, OUT xuất giá trị ra."
+        },
+        {
+         "en": "Try it. Four is stored in box eighty. Then nine is input, and SUB eighty subtracts what is in box eighty.",
+         "vi": "Thử nhé. Số bốn được lưu vào hộp tám mươi. Rồi nhập chín, và SUB 80 trừ đi giá trị trong hộp tám mươi."
+        },
+        {
+         "en": "Nine minus four is five. Careful: the value in the box is subtracted from the number you are holding.",
+         "vi": "Chín trừ bốn bằng năm. Cẩn thận: giá trị trong hộp được trừ khỏi số đang giữ.",
+         "reveal": true
+        }
+       ],
+       "code": "INP\nSTA 80\nINP\nSUB 80\nOUT\nHLT"
+      }
+     ],
+     "qs": [
+      "Q4"
+     ]
+    },
+    {
+     "t": "Loops and logic",
+     "slides": [
+      {
+       "k": "code",
+       "h": "for, while and not",
+       "code": "for i in range(3):       ← known number of repeats\n    print(\"Hi\")\nfor i in range(3, 0, -1): → 3, 2, 1\nn = 5\nwhile n > 0:\n    n = n + 1            ← never stops!\nnot (2 > 5 or 1 > 3)     → True",
+       "lines": [
+        {
+         "en": "Use a for loop when you know the number of repeats. Range three runs three times.",
+         "vi": "Dùng vòng for khi biết trước số lần lặp. Range ba chạy ba lần.",
+         "hl": [
+          0,
+          1
+         ]
+        },
+        {
+         "en": "A negative step counts down: range three, zero, minus one gives three, two, one.",
+         "vi": "Bước âm thì đếm lùi: range(3, 0, -1) cho ba, hai, một.",
+         "hl": [
+          2
+         ]
+        },
+        {
+         "en": "This while loop never stops, because n keeps getting bigger, so n greater than zero is always true.",
+         "vi": "Vòng while này không bao giờ dừng, vì n cứ tăng lên, nên n lớn hơn không luôn đúng.",
+         "hl": [
+          3,
+          4,
+          5
+         ]
+        },
+        {
+         "en": "For logic, work inside the brackets first. False or false is false, and not false is true. Nested ifs work the same way: outer test first.",
+         "vi": "Với logic, tính trong ngoặc trước. Sai hoặc sai là sai, và not sai là đúng. If lồng nhau cũng vậy: xét điều kiện ngoài trước.",
+         "hl": [
+          6
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q11",
+      "Q12"
+     ]
+    },
+    {
+     "t": "Validation and test data",
+     "slides": [
+      {
+       "k": "points",
+       "h": "A mark from 0 to 10",
+       "items": [
+        {
+         "i": "📏",
+         "t": "Range check",
+         "s": "between a lower and an upper limit"
+        },
+        {
+         "i": "🟢",
+         "t": "Normal",
+         "s": "5"
+        },
+        {
+         "i": "🟡",
+         "t": "Boundary",
+         "s": "0 and 10"
+        },
+        {
+         "i": "🔴",
+         "t": "Invalid / erroneous",
+         "s": "-1, 11, \"abc\""
+        }
+       ],
+       "lines": [
+        {
+         "en": "A range check makes sure a value is between a lower and an upper limit.",
+         "vi": "Kiểm tra khoảng đảm bảo giá trị nằm giữa giới hạn dưới và giới hạn trên."
+        },
+        {
+         "en": "Complete test data has normal data, boundary data at both edges, and invalid or erroneous data like a word instead of a number. Good luck at the gate!",
+         "vi": "Dữ liệu kiểm thử đầy đủ gồm dữ liệu bình thường, dữ liệu biên ở cả hai đầu, và dữ liệu không hợp lệ hay sai kiểu, như chữ thay cho số. Chúc may mắn ở cổng!",
+         "r": 4
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q9",
+      "Q10"
+     ]
+    }
+   ]
+  },
+  "1": {
+   "t": "Proxy Node review: hardware, roles and managing a project",
+   "chapters": [
+    {
+     "t": "Choosing hardware",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Match the device to the job",
+       "items": [
+        {
+         "i": "📟",
+         "t": "Embedded system",
+         "s": "one simple job · low cost · low power, e.g. a weather station"
+        },
+        {
+         "i": "💾",
+         "t": "Solid-state drive",
+         "s": "no moving parts · resists knocks · good for laptops"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Proxy Node. A low-cost, low-power embedded system suits one simple job, such as recording the temperature every few minutes.",
+         "vi": "Chào mừng đến Proxy Node. Hệ thống nhúng giá rẻ, ít tốn điện phù hợp với một việc đơn giản, như ghi nhiệt độ vài phút một lần."
+        },
+        {
+         "en": "A laptop that is carried around needs a solid-state drive, because it has no moving parts and resists knocks.",
+         "vi": "Laptop hay mang đi lại cần ổ SSD, vì không có bộ phận chuyển động và chịu va đập tốt."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q1",
+      "Q2"
+     ]
+    },
+    {
+     "t": "Roles in a software team",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Who does what?",
+       "items": [
+        {
+         "i": "👩‍💻",
+         "t": "Programmer",
+         "s": "writes, tests and fixes code"
+        },
+        {
+         "i": "🔍",
+         "t": "Tester",
+         "s": "attention to detail · reports problems clearly"
+        },
+        {
+         "i": "🎨",
+         "t": "UI/UX designer",
+         "s": "how screens look and how easy they are to use"
+        }
+       ],
+       "lines": [
+        {
+         "en": "A programmer, or software developer, writes, tests and fixes code.",
+         "vi": "Lập trình viên viết, kiểm tra và sửa mã."
+        },
+        {
+         "en": "A tester needs attention to detail, and must communicate problems clearly.",
+         "vi": "Người kiểm thử cần tỉ mỉ, và phải báo lỗi rõ ràng."
+        },
+        {
+         "en": "A UI and UX designer plans how the screens look and how easy they are to use.",
+         "vi": "Nhà thiết kế UI/UX lên kế hoạch giao diện màn hình và độ dễ dùng."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q3",
+      "Q4",
+      "Q5"
+     ]
+    },
+    {
+     "t": "Managing the project",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Stay on track",
+       "items": [
+        {
+         "i": "🧪",
+         "t": "Early prototype",
+         "s": "get feedback while there is still time to change"
+        },
+        {
+         "i": "🚩",
+         "t": "Checkpoints",
+         "s": "check progress and solve problems before the deadline"
+        },
+        {
+         "i": "📁",
+         "t": "Shared folder",
+         "s": "if someone is absent, others can continue"
+        },
+        {
+         "i": "📚",
+         "t": "Code from a tutorial",
+         "s": "acknowledge the source and be able to explain it"
+        },
+        {
+         "i": "⏳",
+         "t": "Big idea, little time?",
+         "s": "build what can be finished and tested · the rest is a future improvement"
+        }
+       ],
+       "lines": [
+        {
+         "en": "An early working prototype gets feedback while there is still time to change things.",
+         "vi": "Bản mẫu chạy được từ sớm giúp nhận góp ý khi vẫn còn thời gian để thay đổi."
+        },
+        {
+         "en": "Checkpoints let the teacher check progress and help solve problems before the deadline.",
+         "vi": "Các mốc kiểm tra giúp giáo viên theo dõi tiến độ và hỗ trợ giải quyết vấn đề trước hạn chót."
+        },
+        {
+         "en": "Keep code and documents in a shared folder, so others can continue if someone is ill.",
+         "vi": "Lưu mã và tài liệu trong thư mục chung, để người khác làm tiếp nếu có bạn bị ốm."
+        },
+        {
+         "en": "If you use code from a tutorial, acknowledge the source and make sure you can explain how it works.",
+         "vi": "Nếu dùng mã từ bài hướng dẫn, hãy ghi nguồn và đảm bảo bạn giải thích được cách nó hoạt động."
+        },
+        {
+         "en": "And choose an idea you can finish and test on time. A bigger idea can be a future improvement. Good luck at the node!",
+         "vi": "Và chọn ý tưởng làm xong và kiểm thử kịp thời hạn. Ý tưởng lớn hơn có thể để cải tiến sau. Chúc may mắn ở nút mạng!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q9",
+      "Q10"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "t": "Data Vault review: hardware facts and a for loop",
+   "chapters": [
+    {
+     "t": "Hardware facts",
+     "slides": [
+      {
+       "k": "points",
+       "h": "True or false? Check each word",
+       "items": [
+        {
+         "i": "📟",
+         "t": "Embedded system",
+         "s": "one dedicated function inside a larger device"
+        },
+        {
+         "i": "⚡",
+         "t": "RAM is volatile",
+         "s": "contents are lost when the power goes off"
+        },
+        {
+         "i": "🚀",
+         "t": "Bigger cache",
+         "s": "the CPU waits less often for data from RAM"
+        },
+        {
+         "i": "🧵",
+         "t": "More cores",
+         "s": "help only when a task can be split into parts"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Data Vault. An embedded system carries out one dedicated function inside a larger device.",
+         "vi": "Chào mừng đến Data Vault. Hệ thống nhúng thực hiện một chức năng chuyên biệt bên trong một thiết bị lớn hơn."
+        },
+        {
+         "en": "RAM is volatile: its contents are lost when the power is switched off.",
+         "vi": "RAM là bộ nhớ khả biến: dữ liệu mất khi tắt nguồn."
+        },
+        {
+         "en": "A larger cache can improve performance, because the CPU waits less often for data from RAM.",
+         "vi": "Bộ nhớ đệm lớn hơn có thể tăng hiệu năng, vì CPU ít phải chờ dữ liệu từ RAM hơn."
+        },
+        {
+         "en": "But more cores only help when a task can be split into parts. Watch for words like always.",
+         "vi": "Nhưng nhiều lõi chỉ giúp khi công việc chia nhỏ được. Hãy để ý những từ như \"always\"."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q13 a)",
+      "Q13 b)",
+      "Q13 c)",
+      "Q13 d)"
+     ]
+    },
+    {
+     "t": "Tracing a for loop",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: add the multiples of 3",
+       "q": "What is printed?",
+       "opts": [
+        "3",
+        "9",
+        "15",
+        "18"
+       ],
+       "ans": 1,
+       "lines": [
+        {
+         "en": "Range one to eight gives one up to seven, so the loop body runs seven times. Eight is not included.",
+         "vi": "Range(1, 8) cho các số từ một đến bảy, nên thân vòng lặp chạy bảy lần. Số tám không được tính."
+        },
+        {
+         "en": "K mod three equals zero is true for three and six. So the total is three plus six.",
+         "vi": "K chia ba dư không đúng với ba và sáu. Vậy tổng là ba cộng sáu.",
+         "reveal": true
+        },
+        {
+         "en": "It prints nine. Change the condition, and a different set of numbers is added. Good luck in the vault!",
+         "vi": "Kết quả là chín. Đổi điều kiện là sẽ cộng một nhóm số khác. Chúc may mắn trong kho dữ liệu!",
+         "reveal": true
+        }
+       ],
+       "code": "total = 0\nfor k in range(1, 8):\n    if k % 3 == 0:\n        total = total + k\nprint(total)"
+      }
+     ],
+     "qs": [
+      "Q14 a)",
+      "Q14 b)",
+      "Q14 c)",
+      "Q14 d)"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "t": "Kernel Core review: testing, documenting and evaluating",
+   "chapters": [
+    {
+     "t": "Messages, tests and comments",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Make it usable and maintainable",
+       "items": [
+        {
+         "i": "💬",
+         "t": "Helpful error message",
+         "s": "tells the user what to do next, e.g. \"Enter a number from 1 to 3.\""
+        },
+        {
+         "i": "👀",
+         "t": "Test with target users",
+         "s": "watch them and record the data the criterion needs"
+        },
+        {
+         "i": "📋",
+         "t": "Expected result",
+         "s": "written BEFORE the test, then compared with the actual result"
+        },
+        {
+         "i": "📝",
+         "t": "Comments",
+         "s": "explain the code for people who maintain it"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Kernel Core. A helpful error message tells the user what to do next.",
+         "vi": "Chào mừng đến Kernel Core. Thông báo lỗi hữu ích cho người dùng biết cần làm gì tiếp theo."
+        },
+        {
+         "en": "Test each criterion with the target users, and record exactly the data that the criterion needs.",
+         "vi": "Kiểm tra mỗi tiêu chí với đúng người dùng mục tiêu, và ghi lại chính xác dữ liệu mà tiêu chí cần."
+        },
+        {
+         "en": "In a test plan, the expected result is written before the test, then compared with the actual result.",
+         "vi": "Trong kế hoạch kiểm thử, kết quả mong đợi được viết trước khi kiểm, rồi so với kết quả thực tế."
+        },
+        {
+         "en": "And comments explain the code, so other people can understand and maintain it.",
+         "vi": "Còn chú thích giải thích mã, để người khác hiểu và bảo trì được."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14"
+     ]
+    },
+    {
+     "t": "Iterate and evaluate",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Judge it honestly",
+       "items": [
+        {
+         "i": "🔁",
+         "t": "Respond to testers",
+         "s": "change the design, then test again with users"
+        },
+        {
+         "i": "📐",
+         "t": "Evaluate against",
+         "s": "the design specification and its success criteria"
+        },
+        {
+         "i": "⚠️",
+         "t": "Negative impact",
+         "s": "e.g. a typing mistake → users trust a wrong total"
+        }
+       ],
+       "lines": [
+        {
+         "en": "When testers report a problem, change the design, then test again with users.",
+         "vi": "Khi người kiểm thử báo lỗi, sửa thiết kế, rồi kiểm thử lại với người dùng."
+        },
+        {
+         "en": "Evaluate the final program against the design specification and its success criteria.",
+         "vi": "Đánh giá chương trình cuối cùng theo đặc tả thiết kế và các tiêu chí thành công."
+        },
+        {
+         "en": "And consider negative impacts too, like a user trusting a wrong total after a typing mistake.",
+         "vi": "Và xem xét cả tác động tiêu cực, như người dùng tin vào một tổng sai sau khi gõ nhầm."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q15",
+      "Q16",
+      "Q17"
+     ]
+    },
+    {
+     "t": "Teamwork and clients",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Professional habits",
+       "items": [
+        {
+         "i": "🗣️",
+         "t": "Show your understanding",
+         "s": "explain the key parts of the code and the error handling"
+        },
+        {
+         "i": "🐍",
+         "t": "Why Python?",
+         "s": "easy-to-read code · many ready-made libraries"
+        },
+        {
+         "i": "🤝",
+         "t": "A late request",
+         "s": "estimate the time, agree with the client, record it"
+        }
+       ],
+       "lines": [
+        {
+         "en": "In a group project, show your own understanding by explaining the important parts of the code and how errors are handled.",
+         "vi": "Trong dự án nhóm, thể hiện sự hiểu bài của bạn bằng cách giải thích các phần quan trọng của mã và cách xử lý lỗi."
+        },
+        {
+         "en": "Python suits a first project, because its code is easy to read and it has many ready-made libraries.",
+         "vi": "Python hợp với dự án đầu tiên vì mã dễ đọc và có nhiều thư viện sẵn có."
+        },
+        {
+         "en": "And when a client asks for a new feature late, discuss the time it needs, agree, and record it as a future improvement. Good luck at the core!",
+         "vi": "Và khi khách hàng yêu cầu tính năng mới quá muộn, bàn về thời gian cần, thống nhất, và ghi lại thành cải tiến sau này. Chúc may mắn ở lõi hệ thống!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q18",
+      "Q19",
+      "Q20"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "t": "Firewall Hub review: validation and REPEAT loops",
+   "chapters": [
+    {
+     "t": "Validation checks",
+     "slides": [
+      {
+       "k": "points",
+       "h": "A library program",
+       "items": [
+        {
+         "i": "📏",
+         "t": "Length check",
+         "s": "ISBN has exactly 13 characters"
+        },
+        {
+         "i": "🔢",
+         "t": "Type check",
+         "s": "days must be a whole number"
+        },
+        {
+         "i": "🎯",
+         "t": "Range check",
+         "s": "days from 1 to 14"
+        },
+        {
+         "i": "⚠️",
+         "t": "Limits",
+         "s": "validation cannot prove the data is the RIGHT data"
+        },
+        {
+         "i": "🔁",
+         "t": "Keep asking",
+         "s": "use a condition-controlled loop, not range(3)"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Firewall Hub. Checking that an ID has exactly thirteen characters is a length check.",
+         "vi": "Chào mừng đến Firewall Hub. Kiểm tra mã có đúng mười ba ký tự là kiểm tra độ dài."
+        },
+        {
+         "en": "Checking for a whole number is a type check, and checking from one to fourteen is a range check.",
+         "vi": "Kiểm tra số nguyên là kiểm tra kiểu, còn kiểm tra từ một đến mười bốn là kiểm tra khoảng."
+        },
+        {
+         "en": "But validation cannot prove the data is correct. A sensible number can still be the wrong number.",
+         "vi": "Nhưng kiểm tra hợp lệ không chứng minh được dữ liệu đúng. Một con số hợp lý vẫn có thể là số sai."
+        },
+        {
+         "en": "To keep asking until the input is valid, use a condition-controlled loop, because you do not know how many attempts are needed.",
+         "vi": "Để hỏi lại đến khi dữ liệu hợp lệ, dùng vòng lặp theo điều kiện, vì không biết trước cần bao nhiêu lần.",
+         "r": 5
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q15 a)",
+      "Q15 b)",
+      "Q15 c)",
+      "Q15 d)"
+     ]
+    },
+    {
+     "t": "REPEAT UNTIL",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: the guessing game",
+       "q": "The user enters 2, then 8, then 5. How many times does the loop body run?",
+       "opts": [
+        "1",
+        "2",
+        "3",
+        "5"
+       ],
+       "ans": 2,
+       "lines": [
+        {
+         "en": "A REPEAT UNTIL loop checks its condition at the end, so the body always runs at least once.",
+         "vi": "Vòng REPEAT UNTIL kiểm tra điều kiện ở cuối, nên thân vòng lặp luôn chạy ít nhất một lần."
+        },
+        {
+         "en": "Trace it. Two gives too low. Eight gives too high. Five is the secret, so the loop stops.",
+         "vi": "Dò thử. Hai thì quá thấp. Tám thì quá cao. Năm là số bí mật, nên vòng lặp dừng."
+        },
+        {
+         "en": "The body ran three times, once for each guess. Count every guess, including the correct one. Good luck at the firewall!",
+         "vi": "Thân vòng lặp chạy ba lần, mỗi lần đoán một lần. Đếm mọi lần đoán, kể cả lần đúng. Chúc may mắn ở tường lửa!",
+         "reveal": true
+        }
+       ],
+       "code": "secret <- 5\nREPEAT\n    INPUT guess\n    IF guess < secret THEN OUTPUT \"Too low\"\n    IF guess > secret THEN OUTPUT \"Too high\"\nUNTIL guess = secret"
+      }
+     ],
+     "qs": [
+      "Q16 a)",
+      "Q16 b)",
+      "Q16 c)",
+      "Q16 d)"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "t": "Virus Nest review: written loops and trace tables",
+   "chapters": [
+    {
+     "t": "Input validation loop",
+     "slides": [
+      {
+       "k": "code",
+       "h": "Four marks, four parts",
+       "code": "seats = int(input(\"Seats: \"))\nwhile seats < 1 or seats > 4:\n    seats = int(input(\"Seats: \"))\nprint(\"Reserved:\", seats)",
+       "lines": [
+        {
+         "en": "Welcome to the Virus Nest, the written questions. Get a number with int and input first.",
+         "vi": "Chào mừng đến Virus Nest, phần tự luận. Trước tiên lấy số bằng int và input.",
+         "hl": [
+          0
+         ]
+        },
+        {
+         "en": "The loop runs while the value is too small or too big. Use or, because only one of them can be true at a time.",
+         "vi": "Vòng lặp chạy khi giá trị quá nhỏ hoặc quá lớn. Dùng or, vì mỗi lúc chỉ một điều kiện có thể đúng.",
+         "hl": [
+          1
+         ]
+        },
+        {
+         "en": "Ask again inside the loop, and print only after the loop ends.",
+         "vi": "Hỏi lại bên trong vòng lặp, và chỉ in ra sau khi vòng lặp kết thúc.",
+         "hl": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q17"
+     ]
+    },
+    {
+     "t": "Trace tables",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: trace y",
+       "q": "What is printed, and what does the program calculate?",
+       "opts": [
+        "9 — x squared",
+        "27 — 3 to the power of x",
+        "12 — 3 times x",
+        "81"
+       ],
+       "ans": 1,
+       "lines": [
+        {
+         "en": "Make a table with a column for each variable, and a new row each time something changes.",
+         "vi": "Lập bảng có một cột cho mỗi biến, và thêm một dòng mỗi khi có giá trị thay đổi."
+        },
+        {
+         "en": "X goes three, two, one, zero. Y goes one, three, nine, twenty-seven.",
+         "vi": "X lần lượt là ba, hai, một, không. Y lần lượt là một, ba, chín, hai mươi bảy."
+        },
+        {
+         "en": "It prints twenty-seven. Y is multiplied by three, x times, so in general it calculates three to the power of x.",
+         "vi": "Kết quả là hai mươi bảy. Y được nhân với ba, x lần, nên tổng quát chương trình tính ba mũ x.",
+         "reveal": true
+        }
+       ],
+       "code": "x = 3\ny = 1\nwhile x > 0:\n    y = y * 3\n    x = x - 1\nprint(y)"
+      }
+     ],
+     "qs": [
+      "Q18a",
+      "Q18b"
+     ]
+    },
+    {
+     "t": "Counting in a loop",
+     "slides": [
+      {
+       "k": "code",
+       "h": "Count how many pass",
+       "code": "count = 0\nfor i in range(6):\n    mark = float(input(\"Mark: \"))\n    if mark >= 5:\n        count = count + 1\nprint(count)",
+       "lines": [
+        {
+         "en": "To count, set the counter to zero before the loop.",
+         "vi": "Để đếm, đặt biến đếm bằng không trước vòng lặp.",
+         "hl": [
+          0
+         ]
+        },
+        {
+         "en": "Put the input inside the loop, so it runs for every value.",
+         "vi": "Đặt lệnh nhập bên trong vòng lặp, để chạy cho từng giá trị.",
+         "hl": [
+          1,
+          2
+         ]
+        },
+        {
+         "en": "Add one only when the condition is true, and print after the loop. Good luck in the nest!",
+         "vi": "Chỉ cộng một khi điều kiện đúng, và in ra sau vòng lặp. Chúc may mắn trong ổ virus!",
+         "hl": [
+          3,
+          4,
+          5
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q19"
+     ]
+    }
+   ]
+  },
+  "6": {
+   "t": "Mainframe Core review: written design questions",
+   "chapters": [
+    {
+     "t": "Hardware on a budget",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Choose and justify",
+       "items": [
+        {
+         "i": "🧮",
+         "t": "Add everything",
+         "s": "processor + RAM + storage + the other fixed parts"
+        },
+        {
+         "i": "🎯",
+         "t": "Fit the use case",
+         "s": "e.g. coursework and light coding"
+        },
+        {
+         "i": "💬",
+         "t": "Justify each part",
+         "s": "name it, then link it to the use case or the budget"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to the Mainframe Core, the written design questions. In budget questions, add every part, including the fixed costs.",
+         "vi": "Chào mừng đến Mainframe Core, phần tự luận thiết kế. Với câu ngân sách, cộng đủ mọi thành phần, kể cả chi phí cố định."
+        },
+        {
+         "en": "Then justify each choice with the use case. A cheaper processor can be enough for coursework, and leave money for more RAM.",
+         "vi": "Rồi giải thích mỗi lựa chọn theo mục đích sử dụng. Bộ xử lý rẻ hơn có thể đủ cho bài tập, và để dành tiền cho RAM nhiều hơn."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q21a",
+      "Q21b"
+     ]
+    },
+    {
+     "t": "Roles, skills and careers",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Know the roles",
+       "items": [
+        {
+         "i": "🗓️",
+         "t": "Project manager",
+         "s": "deadlines and meetings"
+        },
+        {
+         "i": "👩‍💻",
+         "t": "Programmer",
+         "s": "logical problem-solving · patience when debugging"
+        },
+        {
+         "i": "🔍",
+         "t": "Tester / researcher",
+         "s": "plans test data · records results · researches user needs"
+        },
+        {
+         "i": "🚀",
+         "t": "Career link",
+         "s": "e.g. QA engineer: plans tests, finds and reports bugs"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Know who does what. The project manager handles deadlines and meetings. The tester plans test data and records results.",
+         "vi": "Biết ai làm gì. Quản lý dự án lo hạn chót và cuộc họp. Người kiểm thử lên dữ liệu kiểm thử và ghi kết quả."
+        },
+        {
+         "en": "For each skill you name, give a realistic way to develop it, like short coding challenges every week.",
+         "vi": "Với mỗi kỹ năng bạn nêu, đưa ra cách rèn luyện thực tế, như giải bài lập trình ngắn mỗi tuần."
+        },
+        {
+         "en": "And link a role to a real career, explaining which skills they share.",
+         "vi": "Và gắn một vai trò với một nghề thật, giải thích chúng có chung những kỹ năng nào."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q22a",
+      "Q22b",
+      "Q22c"
+     ]
+    },
+    {
+     "t": "Criteria, logic and testing",
+     "slides": [
+      {
+       "k": "code",
+       "h": "The main game loop",
+       "code": "score ← 0\nREPEAT 5 TIMES\n    ask question, INPUT answer\n    IF answer = correct THEN score ← score + 1\nOUTPUT \"Score:\", score",
+       "lines": [
+        {
+         "en": "Measurable criteria use a number, a time, or a count of users, for example twenty out of twenty answers checked correctly.",
+         "vi": "Tiêu chí đo được dùng con số, thời gian hoặc số người dùng, ví dụ chấm đúng hai mươi trên hai mươi câu.",
+         "hl": []
+        },
+        {
+         "en": "Game logic needs a loop, a decision that adds one for a correct answer, and the score output after the loop.",
+         "vi": "Logic trò chơi cần một vòng lặp, một quyết định cộng một điểm khi trả lời đúng, và xuất điểm sau vòng lặp.",
+         "hl": [
+          1,
+          2,
+          3,
+          4
+         ]
+        },
+        {
+         "en": "To test a criterion, plan the inputs, predict the expected result, then compare it with what the program shows. Good luck at the mainframe!",
+         "vi": "Để kiểm tra một tiêu chí, lên trước dữ liệu nhập, dự đoán kết quả mong đợi, rồi so với kết quả chương trình hiển thị. Chúc may mắn ở máy chủ!",
+         "hl": [
+          0,
+          4
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q23a",
+      "Q23b",
+      "Q23c"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -262,14 +262,6 @@
     [
      "code",
      "n = 10\nwhile n > 0:\n    print(n)\n    n = n + 1"
-    ],
-    [
-     "p",
-     "2. True/False (4.0 points)"
-    ],
-    [
-     "p",
-     "Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each question has 4 statements; each correct choice: 0.25 points."
     ]
    ],
    "opts": [
@@ -563,10 +555,6 @@
     [
      "code",
      "secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "The loop body runs 3 times.",
@@ -592,10 +580,6 @@
     [
      "code",
      "secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "The second output is \"Too low\".",
@@ -621,10 +605,6 @@
     [
      "code",
      "secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "The final output is \"Correct in 2 guesses\".",
@@ -650,10 +630,6 @@
     [
      "code",
      "secret <- 7\nguesses <- 0\nREPEAT\n    INPUT guess\n    guesses <- guesses + 1\n    IF guess > secret THEN\n        OUTPUT \"Too high\"\n    ELSE IF guess < secret THEN\n        OUTPUT \"Too low\"\n    ENDIF\nUNTIL guess = secret\nOUTPUT \"Correct in \", guesses, \" guesses\""
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "The loop body always runs at least once, because the condition is checked at the end of the loop.",
@@ -686,7 +662,24 @@
    ],
    "ans": 1,
    "exp": "int(input()) (0.25); while tickets < 1 or tickets > 6 (0.25); ask again INSIDE the loop (0.25); print after the loop (0.25). \"and\" can never be true here; \"if\" asks only once. Also accepted: while not (1 <= tickets <= 6), or while True with break.",
-   "code": true
+   "code": true,
+   "task": {
+    "type": "order",
+    "prompt": "Build the ticket program: keep asking until a number from 1 to 6 is entered. (Some pieces are wrong!)",
+    "code": true,
+    "lines": [
+     "tickets = int(input(\"Tickets: \"))",
+     "while tickets < 1 or tickets > 6:",
+     "    tickets = int(input(\"Tickets: \"))",
+     "print(\"Booked:\", tickets)"
+    ],
+    "distract": [
+     "while tickets < 1 and tickets > 6:",
+     "if tickets < 1 or tickets > 6:",
+     "    print(\"Booked:\", tickets)"
+    ],
+    "show": "tickets = int(input(\"Tickets: \"))\nwhile tickets < 1 or tickets > 6:\n    tickets = int(input(\"Tickets: \"))\nprint(\"Booked:\", tickets)"
+   }
   },
   {
    "id": "ICT9-W18a-1",
@@ -713,7 +706,16 @@
    ],
    "ans": 0,
    "exp": "x: 3, 2, 1, 0 (0.25); y doubles each time: 1, 2, 4, 8 (0.25); output 8 (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "type",
+    "prompt": "Trace the program: type every value that y takes, starting with 1 (separate with commas).",
+    "ph": "1, ...",
+    "accept": [
+     "^1,2,4,8$"
+    ],
+    "show": "1, 2, 4, 8 — output 8"
+   }
   },
   {
    "id": "ICT9-W18b-2",
@@ -740,7 +742,21 @@
    ],
    "ans": 3,
    "exp": "y starts at 1 and is doubled x times, so y = 2^x (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "type",
+    "prompt": "In general, what does the program calculate from the starting value of x? Type a formula.",
+    "ph": "y = ...",
+    "code": true,
+    "accept": [
+     "^(y=)?2\\^x$",
+     "^(y=)?2\\*\\*x$",
+     "^(y=)?pow\\(2,x\\)$",
+     "^(y=)?2tothepowerof(x)?$",
+     "^(y=)?2m[u\\u0169]x$"
+    ],
+    "show": "2^x (2 to the power of x)"
+   }
   },
   {
    "id": "ICT9-W19-3",
@@ -763,7 +779,26 @@
    ],
    "ans": 2,
    "exp": "Counter = 0 BEFORE the loop (0.25); a loop that runs 5 times with the input INSIDE it (0.25); if temperature > 35 add 1 (0.25); output the counter after the loop (0.25).",
-   "code": true
+   "code": true,
+   "task": {
+    "type": "order",
+    "prompt": "Build the program that counts how many of 5 temperatures are above 35. (Some pieces are wrong!)",
+    "code": true,
+    "lines": [
+     "count = 0",
+     "for i in range(5):",
+     "    t = float(input(\"Temp: \"))",
+     "    if t > 35:",
+     "        count = count + 1",
+     "print(count)"
+    ],
+    "distract": [
+     "    count = 0",
+     "    if t >= 35:",
+     "    print(count)"
+    ],
+    "show": "count = 0\nfor i in range(5):\n    t = float(input(\"Temp: \"))\n    if t > 35:\n        count = count + 1\nprint(count)"
+   }
   },
   {
    "id": "TECH9-Q1",
@@ -1174,10 +1209,6 @@
     [
      "p",
      "In week 4 the canteen manager asks for a completely new feature. What is the best response from the team?"
-    ],
-    [
-     "p",
-     "PART B. WRITTEN QUESTIONS (5.0 points)"
     ]
    ],
    "opts": [
@@ -1250,7 +1281,17 @@
    ],
    "ans": 1,
    "exp": "Remember to add the other parts (5,600,000). A + 16 GB + SSD = 3.5 + 1.7 + 1.2 + 5.6 = 12.0 million. Also within budget: A + 8 GB + SSD (11.2 m) or A + 8 GB + HDD (11.3 m). Any choice with Processor B is over budget.",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "type",
+    "prompt": "Processor A (3,500,000) + 16 GB RAM (1,700,000) + 512 GB SSD (1,200,000) + the other parts (5,600,000). Type the total in VND.",
+    "ph": "VND",
+    "accept": [
+     "^12[.,]?000[.,]?000(vnd|đ|d)?$",
+     "^12(million|m|tr|triệu)(vnd|đ)?$"
+    ],
+    "show": "12,000,000 VND — exactly on budget"
+   }
   },
   {
    "id": "TECH9-W21b-1",
@@ -1336,7 +1377,40 @@
    ],
    "ans": 3,
    "exp": "Two tasks correct for the chosen role (0.25 each). Deadlines/meetings = project manager; screens/menus = designer; code = programmer.",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "sort",
+    "prompt": "Match each task to the team role that does it.",
+    "bins": [
+     "Project manager",
+     "Programmer",
+     "Designer",
+     "Tester / researcher"
+    ],
+    "items": [
+     [
+      "Sets deadlines and runs team meetings",
+      0
+     ],
+     [
+      "Writes and debugs the Python code",
+      1
+     ],
+     [
+      "Designs the screens, menus and logo",
+      2
+     ],
+     [
+      "Plans test data and records the results",
+      3
+     ],
+     [
+      "Researches what users need",
+      3
+     ]
+    ],
+    "show": "PM: deadlines/meetings · Programmer: code · Designer: screens · Tester/researcher: tests, user research"
+   }
   },
   {
    "id": "TECH9-W22b-3",
@@ -1428,7 +1502,24 @@
    ],
    "ans": 3,
    "exp": "A loop for 10 questions (0.25); a decision that checks the answer and adds 1 (0.25); output the score AFTER the loop with correct symbols (0.25).",
-   "code": true
+   "code": true,
+   "task": {
+    "type": "order",
+    "prompt": "Build the main loop of the quiz game. (Some pieces are wrong!)",
+    "code": true,
+    "lines": [
+     "score ← 0",
+     "REPEAT 10 TIMES",
+     "    ask question, INPUT answer",
+     "    IF answer = correct THEN score ← score + 1",
+     "OUTPUT score"
+    ],
+    "distract": [
+     "    score ← 0",
+     "    OUTPUT score"
+    ],
+    "show": "score ← 0\nREPEAT 10 TIMES\n    ask question, INPUT answer\n    IF answer = correct THEN score ← score + 1\nOUTPUT score"
+   }
   },
   {
    "id": "TECH9-W23c-7",

@@ -89,7 +89,7 @@ var T = {
     var crown = '<path d="M-30 -48 l8 -22 12 14 10 -20 10 20 12 -14 8 22z" fill="#ffe14d" stroke="#a87a00" stroke-width="3"/>';
     var worm = virus(1).split(MG).join('#ffb020');
     return {
-      playerY: 250, trail: 'dust', dustCol: 'rgba(25,255,140,.35)', attack: 'zap', beamCol: NEON, enemyAtk: 'swarm', enemyBeam: MG, bossAtk: 'swarm',
+      doorCol: '#123a52', doorFrame: '#0b7a45', gateCol: '#13223b', playerY: 250, trail: 'dust', dustCol: 'rgba(25,255,140,.35)', attack: 'zap', beamCol: NEON, enemyAtk: 'swarm', enemyBeam: MG, bossAtk: 'swarm',
       death: 'explode', dodge: 'phase', muzzle: [30, -64], aura: NEON, auraRGBA: 'rgba(25,255,140,', powerCol: NEON, bossRight: 150,
       boomCols: [NEON, CY, '#ffffff', MG],
       verbs: { obstacle: 'Answer right to phase through!', enemy: 'Answer right to zap the virus!', boss: 'Answer right to hack the boss!' },

@@ -242,14 +242,6 @@
     [
      "p",
      "Cells E2:E31 show \"Yes\" for every student who has paid for the class party and \"No\" for the others. Which formula counts how many students have paid?"
-    ],
-    [
-     "p",
-     "2. True/False (4.0 points)"
-    ],
-    [
-     "p",
-     "Questions 13-16: for each statement a), b), c), d), circle T (True) or F (False). Each question has 4 statements; each correct choice: 0.25 points."
     ]
    ],
    "opts": [
@@ -555,10 +547,6 @@
     [
      "p",
      "Class 6B collects how much each of its 30 students will give for the end-of-term party. The amounts are in cells B2:B31 of a spreadsheet."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "The formula =AVERAGE(B2:B31) calculates the mean amount given by one student.",
@@ -580,10 +568,6 @@
     [
      "p",
      "Class 6B collects how much each of its 30 students will give for the end-of-term party. The amounts are in cells B2:B31 of a spreadsheet."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "The formula =MIN(B2:B31) gives the address of the cell that holds the smallest amount.",
@@ -605,10 +589,6 @@
     [
      "p",
      "Class 6B collects how much each of its 30 students will give for the end-of-term party. The amounts are in cells B2:B31 of a spreadsheet."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "Sorting the table by column B from largest to smallest changes the amounts that the students gave.",
@@ -630,10 +610,6 @@
     [
      "p",
      "Class 6B collects how much each of its 30 students will give for the end-of-term party. The amounts are in cells B2:B31 of a spreadsheet."
-    ],
-    [
-     "p",
-     "PART II. WRITTEN QUESTIONS (3.0 points)"
     ]
    ],
    "prompt": "Conditional formatting can automatically colour every amount below 20,000 VND in red.",
@@ -787,7 +763,18 @@
    ],
    "ans": 3,
    "exp": "The costs are in D2:D6, so =SUM(D2:D6). Also accepted: =D2+D3+D4+D5+D6. SUM(B2:B6) only adds the prices of ONE of each item.",
-   "code": true
+   "code": true,
+   "task": {
+    "type": "type",
+    "prompt": "Type the formula for cell D7 that adds up the cost of all the items.",
+    "ph": "=",
+    "code": true,
+    "accept": [
+     "^=sum\\(d2:d6\\)$",
+     "^=d2\\+d3\\+d4\\+d5\\+d6$"
+    ],
+    "show": "=SUM(D2:D6)   (also: =D2+D3+D4+D5+D6)"
+   }
   },
   {
    "id": "ICT6-W18b-3",
@@ -885,7 +872,17 @@
    ],
    "ans": 2,
    "exp": "MAX returns the largest value in the Cost column D2:D6. MAX(B2:B6) would give the largest price of ONE unit, not the largest cost.",
-   "code": true
+   "code": true,
+   "task": {
+    "type": "type",
+    "prompt": "Type the formula for cell D8 that finds the cost of the most expensive item.",
+    "ph": "=",
+    "code": true,
+    "accept": [
+     "^=max\\(d2:d6\\)$"
+    ],
+    "show": "=MAX(D2:D6)"
+   }
   },
   {
    "id": "ICT6-W18c-4",
@@ -983,7 +980,20 @@
    ],
    "ans": 1,
    "exp": "Condition D7<=B9 (\"not more than\" includes equal) (0.25) + both text results in the right places, inside quotation marks (0.25). Also accepted: =IF(D7>B9,\"Over budget\",\"Within budget\").",
-   "code": true
+   "code": true,
+   "task": {
+    "type": "type",
+    "prompt": "Type the formula for cell D9: \"Within budget\" when the total cost (D7) is not more than the budget (B9), otherwise \"Over budget\".",
+    "ph": "=IF(",
+    "code": true,
+    "accept": [
+     "^=if\\(d7<=b9[,;]\"withinbudget\"[,;]\"overbudget\"\\)$",
+     "^=if\\(b9>=d7[,;]\"withinbudget\"[,;]\"overbudget\"\\)$",
+     "^=if\\(d7>b9[,;]\"overbudget\"[,;]\"withinbudget\"\\)$",
+     "^=if\\(b9<d7[,;]\"overbudget\"[,;]\"withinbudget\"\\)$"
+    ],
+    "show": "=IF(D7<=B9,\"Within budget\",\"Over budget\")   (also: =IF(D7>B9,\"Over budget\",\"Within budget\"))"
+   }
   },
   {
    "id": "ICT6-W19a-5",
@@ -1440,10 +1450,6 @@
     [
      "p",
      "Juice comes in 1-litre bottles (12,000 VND, serves 4) or 2-litre bottles (20,000 VND, serves 8). Every one of the 30 students must get a drink. Which choice is the cheapest?"
-    ],
-    [
-     "p",
-     "PART B. WRITTEN QUESTIONS (5.0 points)"
     ]
    ],
    "opts": [
@@ -1522,7 +1528,35 @@
    ],
    "ans": 0,
    "exp": "Sensors collect information = inputs; the controller decides = process; the lights act = output (0.25 each).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "sort",
+    "prompt": "Sort each part of the automatic lighting system.",
+    "bins": [
+     "INPUT",
+     "PROCESS",
+     "OUTPUT"
+    ],
+    "items": [
+     [
+      "Motion sensor",
+      0
+     ],
+     [
+      "Light sensor",
+      0
+     ],
+     [
+      "Controller",
+      1
+     ],
+     [
+      "Ceiling lights",
+      2
+     ]
+    ],
+    "show": "Motion sensor, Light sensor = INPUT · Controller = PROCESS · Ceiling lights = OUTPUT"
+   }
   },
   {
    "id": "TECH6-W22b-3",
@@ -1591,7 +1625,26 @@
    ],
    "ans": 2,
    "exp": "A test passes when the actual result equals the expected result. Test 1: 20,000 = 20,000 → PASS. Test 2: expected 300,000 but got 20,000 → FAIL.",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "sort",
+    "prompt": "Mark each test PASS or FAIL.",
+    "bins": [
+     "PASS",
+     "FAIL"
+    ],
+    "items": [
+     [
+      "Test 1: 2 guests → expected 20,000, actual 20,000",
+      0
+     ],
+     [
+      "Test 2: 30 guests → expected 300,000, actual 20,000",
+      1
+     ]
+    ],
+    "show": "Test 1 = PASS · Test 2 = FAIL"
+   }
   },
   {
    "id": "TECH6-W23b-5",
@@ -1637,7 +1690,18 @@
    ],
    "ans": 1,
    "exp": "Cause: a typed value instead of a formula (0.25). Fix: =B1*B2 in B3 (0.25), then re-run both tests to confirm (0.25).",
-   "code": false
+   "code": false,
+   "task": {
+    "type": "type",
+    "prompt": "Fix the planner: type the formula that should be in B3 (B1 = number of guests, B2 = cost per guest).",
+    "ph": "=",
+    "code": true,
+    "accept": [
+     "^=b1\\*b2$",
+     "^=b2\\*b1$"
+    ],
+    "show": "=B1*B2 — then repeat both tests"
+   }
   },
   {
    "id": "TECH6-W23c-6",

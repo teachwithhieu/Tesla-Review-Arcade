@@ -90,7 +90,7 @@ var T = {
       '<rect x="-46" y="-24" width="92" height="64" rx="10" fill="#b2bec3" stroke="#2d3436" stroke-width="5"/><text x="-34" y="16" font-size="20" font-weight="900" fill="#2d3436" font-family="sans-serif">CORP</text>' +
       '<rect x="-80" y="-20" width="26" height="50" rx="10" fill="#636e72"/><rect x="54" y="-20" width="26" height="50" rx="10" fill="#636e72"/>';
     return {
-      playerY: 254, trail: 'dust', dustCol: 'rgba(120,120,120,.45)', attack: 'throw', shotCol: '#ffd34d', enemyAtk: 'lunge', bossAtk: 'lunge',
+      doorCol: '#3b4cb8', doorFrame: '#1d2b64', playerY: 254, trail: 'dust', dustCol: 'rgba(120,120,120,.45)', attack: 'throw', shotCol: '#ffd34d', enemyAtk: 'lunge', bossAtk: 'lunge',
       death: 'tumble', dodge: 'jump', muzzle: [30, -62], aura: '#ffd34d', bossRight: 160, powerCol: '#00b894',
       boomCols: ['#ffd34d', '#ff5a5f', '#2d6cdf', '#00b894', '#ffffff'],
       verbs: { obstacle: 'Answer right to ollie over it!', enemy: 'Answer right to launch an idea!', boss: 'Answer right to win the pitch!' },

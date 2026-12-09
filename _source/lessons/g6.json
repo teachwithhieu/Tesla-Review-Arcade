@@ -1,0 +1,1380 @@
+{
+ "overview": {
+  "t": "Grade 6 review: the big picture",
+  "chapters": [
+   {
+    "t": "Welcome",
+    "slides": [
+     {
+      "k": "title",
+      "icon": "🏝️",
+      "h": "Grade 6 Review",
+      "sub": "ICT + Technology · Semester 1",
+      "lines": [
+       {
+        "en": "Ahoy, Grade 6! Welcome to your Semester 1 review for ICT and Technology.",
+        "vi": "Chào các bạn lớp 6! Chào mừng đến với phần ôn tập Học kỳ 1 môn ICT và Technology."
+       },
+       {
+        "en": "In about four minutes, you will see the big picture of your exam, so every island in this game makes sense.",
+        "vi": "Trong khoảng bốn phút, các bạn sẽ thấy bức tranh tổng thể của đề thi, để hòn đảo nào trong game cũng dễ hiểu."
+       }
+      ]
+     },
+     {
+      "k": "points",
+      "h": "What is in the exam?",
+      "items": [
+       {
+        "i": "💻",
+        "t": "ICT paper",
+        "s": "12 multiple choice · 16 true/false · 3 written questions"
+       },
+       {
+        "i": "🛠️",
+        "t": "Technology paper",
+        "s": "20 multiple choice · 3 written questions"
+       },
+       {
+        "i": "👑",
+        "t": "Boss islands",
+        "s": "the written questions, turned into challenges"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Your ICT paper has twelve multiple-choice questions, sixteen true or false statements, and three written questions.",
+        "vi": "Đề ICT có mười hai câu trắc nghiệm, mười sáu nhận định Đúng/Sai và ba câu tự luận."
+       },
+       {
+        "en": "Your Technology paper has twenty multiple-choice questions and three written questions.",
+        "vi": "Đề Technology có hai mươi câu trắc nghiệm và ba câu tự luận."
+       },
+       {
+        "en": "In this game, the written questions become the Boss islands, so you practise them too.",
+        "vi": "Trong game, các câu tự luận trở thành đảo Boss, nên các bạn cũng được luyện cả phần này."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "ICT big ideas",
+    "slides": [
+     {
+      "k": "points",
+      "h": "ICT: four big ideas",
+      "items": [
+       {
+        "i": "🔐",
+        "t": "Stay safe online",
+        "s": "strong pass-phrases · spot phishing · privacy settings"
+       },
+       {
+        "i": "🔎",
+        "t": "Search and credit",
+        "s": "a few precise keywords · check you may reuse a picture"
+       },
+       {
+        "i": "🌐",
+        "t": "Networks",
+        "s": "switch · wireless access point · IP address · bandwidth"
+       },
+       {
+        "i": "📊",
+        "t": "Data",
+        "s": "data vs information · binary · spreadsheets"
+       }
+      ],
+      "lines": [
+       {
+        "en": "ICT has four big ideas. First, staying safe online: strong pass-phrases, spotting phishing, and using privacy settings.",
+        "vi": "ICT có bốn ý lớn. Thứ nhất, an toàn trên mạng: mật khẩu dạng cụm từ mạnh, nhận ra lừa đảo (phishing) và dùng cài đặt quyền riêng tư."
+       },
+       {
+        "en": "Second, searching with a few precise keywords, and checking that you may reuse a picture, then giving credit.",
+        "vi": "Thứ hai, tìm kiếm bằng vài từ khoá chính xác, kiểm tra xem có được dùng lại hình ảnh không, rồi ghi nguồn."
+       },
+       {
+        "en": "Third, networks: how a switch, a wireless access point and IP addresses move data, and why bandwidth matters.",
+        "vi": "Thứ ba, mạng máy tính: switch, điểm truy cập không dây và địa chỉ IP truyền dữ liệu thế nào, và vì sao băng thông quan trọng."
+       },
+       {
+        "en": "Fourth, data: raw data becomes information when it is processed, and computers store everything in binary.",
+        "vi": "Thứ tư, dữ liệu: dữ liệu thô trở thành thông tin khi được xử lý, và máy tính lưu mọi thứ ở dạng nhị phân."
+       }
+      ]
+     },
+     {
+      "k": "code",
+      "h": "Spreadsheet formulas to know",
+      "code": "=SUM(B2:B10)\n=MAX(B2:B10)\n=AVERAGE(B2:B10)\n=COUNTIF(C2:C10,\"Yes\")\n=IF(B11<=B12,\"OK\",\"Too much\")",
+      "lines": [
+       {
+        "en": "Spreadsheets appear in many questions, so learn these formulas.",
+        "vi": "Bảng tính xuất hiện trong nhiều câu hỏi, nên hãy nắm chắc các công thức này."
+       },
+       {
+        "en": "SUM adds the values, MAX finds the largest, and AVERAGE finds the mean.",
+        "vi": "SUM cộng các giá trị, MAX tìm giá trị lớn nhất, AVERAGE tính trung bình.",
+        "hl": [
+         0,
+         1,
+         2
+        ]
+       },
+       {
+        "en": "COUNTIF counts the cells that match a condition. The range comes first, then the condition in quotes.",
+        "vi": "COUNTIF đếm các ô thoả điều kiện. Vùng ô viết trước, điều kiện viết sau và đặt trong dấu ngoặc kép.",
+        "hl": [
+         3
+        ]
+       },
+       {
+        "en": "IF chooses between two results. And remember: every formula starts with an equals sign.",
+        "vi": "IF chọn một trong hai kết quả. Và nhớ: công thức nào cũng bắt đầu bằng dấu bằng.",
+        "hl": [
+         4
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Technology big ideas",
+    "slides": [
+     {
+      "k": "flow",
+      "h": "Every system: input → process → output",
+      "items": [
+       {
+        "i": "⌨️",
+        "t": "INPUT",
+        "s": "number of guests · motion sensor"
+       },
+       {
+        "i": "⚙️",
+        "t": "PROCESS",
+        "s": "calculate the cost · controller decides"
+       },
+       {
+        "i": "💡",
+        "t": "OUTPUT",
+        "s": "total on screen · lights turn on"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Technology is about designing solutions. A system is a set of parts that work together to do a job.",
+        "vi": "Technology là thiết kế giải pháp. Hệ thống là tập hợp các bộ phận phối hợp với nhau để làm một việc.",
+        "r": 0
+       },
+       {
+        "en": "Every system has inputs, like the number of guests, or a signal from a motion sensor.",
+        "vi": "Hệ thống nào cũng có đầu vào, như số khách mời, hay tín hiệu từ cảm biến chuyển động.",
+        "r": 1
+       },
+       {
+        "en": "It processes them, for example by calculating a cost, or by deciding when to switch on the lights.",
+        "vi": "Hệ thống xử lý đầu vào, ví dụ tính chi phí, hay quyết định khi nào bật đèn.",
+        "r": 2
+       },
+       {
+        "en": "And it produces outputs, like a total on the screen, or lights turning on.",
+        "vi": "Và tạo ra đầu ra, như tổng tiền trên màn hình, hay đèn bật sáng.",
+        "r": 3
+       }
+      ]
+     },
+     {
+      "k": "points",
+      "h": "The design cycle",
+      "items": [
+       {
+        "i": "🔍",
+        "t": "Inquire",
+        "s": "find the problem and who it is for — first!"
+       },
+       {
+        "i": "✏️",
+        "t": "Develop",
+        "s": "sketch, plan the layout, write success criteria"
+       },
+       {
+        "i": "🔨",
+        "t": "Create",
+        "s": "build it, test with small numbers you can check"
+       },
+       {
+        "i": "✅",
+        "t": "Evaluate",
+        "s": "compare with the success criteria, then improve"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Projects follow the design cycle. Always start by finding the problem and who it is for.",
+        "vi": "Dự án đi theo chu trình thiết kế. Luôn bắt đầu bằng việc xác định vấn đề và đối tượng sử dụng."
+       },
+       {
+        "en": "Then sketch your ideas, plan the layout, and write success criteria that you can measure.",
+        "vi": "Sau đó phác thảo ý tưởng, lên bố cục và viết tiêu chí thành công đo được."
+       },
+       {
+        "en": "Build it, and test it with small numbers that you can check by hand.",
+        "vi": "Tạo sản phẩm, rồi kiểm thử bằng số nhỏ mà mình tự tính lại được bằng tay."
+       },
+       {
+        "en": "Finally, evaluate: did it meet the criteria, and what will you improve?",
+        "vi": "Cuối cùng là đánh giá: sản phẩm đạt tiêu chí chưa, và sẽ cải tiến điều gì?"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Exam traps",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Watch out for these traps",
+      "items": [
+       {
+        "i": "🎯",
+        "t": "Key words",
+        "s": "FIRST · BEST · NOT · MOST likely"
+       },
+       {
+        "i": "⚖️",
+        "t": "True / false",
+        "s": "one wrong detail makes the whole statement false"
+       },
+       {
+        "i": "✍️",
+        "t": "Written answers",
+        "s": "show working · include units · give a reason (\"because…\")"
+       },
+       {
+        "i": "🔤",
+        "t": "Formula syntax",
+        "s": "= sign · commas · quotes around text"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Now, the traps. Underline key words like first, best, not, and most likely before you choose.",
+        "vi": "Giờ đến các bẫy. Gạch chân từ khoá như FIRST, BEST, NOT, MOST likely trước khi chọn."
+       },
+       {
+        "en": "In true or false questions, one wrong detail makes the whole statement false.",
+        "vi": "Với câu Đúng/Sai, chỉ cần một chi tiết sai là cả nhận định sai."
+       },
+       {
+        "en": "In written answers, show your working, include units, and give a reason with the word because.",
+        "vi": "Ở câu tự luận, trình bày cách làm, ghi đơn vị, và nêu lý do bằng từ \"because\"."
+       },
+       {
+        "en": "And in formulas, check the equals sign, the commas, and the quotes around text.",
+        "vi": "Còn với công thức, kiểm tra dấu bằng, dấu phẩy và dấu ngoặc kép quanh chữ."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "How to use this game",
+    "slides": [
+     {
+      "k": "points",
+      "h": "Your plan",
+      "items": [
+       {
+        "i": "🗺️",
+        "t": "Sail the islands in order",
+        "s": "each island gives up to 3 stars"
+       },
+       {
+        "i": "🎬",
+        "t": "Short review first",
+        "s": "skip it, or watch again with the film button"
+       },
+       {
+        "i": "📖",
+        "t": "Read WHY",
+        "s": "after every answer"
+       },
+       {
+        "i": "🔁",
+        "t": "Fix Mistakes",
+        "s": "replays the questions you missed"
+       }
+      ],
+      "lines": [
+       {
+        "en": "Here is your plan. Sail through the islands in order. Each island gives up to three stars.",
+        "vi": "Kế hoạch của bạn: đi qua các đảo theo thứ tự. Mỗi đảo cho tối đa ba sao."
+       },
+       {
+        "en": "Every island starts with a short review like this one. You can skip it, or watch it again with the film button.",
+        "vi": "Mỗi đảo đều mở đầu bằng một bài ôn ngắn như thế này. Bạn có thể bỏ qua, hoặc xem lại bằng nút 🎬."
+       },
+       {
+        "en": "After each answer, read the explanation. That is where the learning happens.",
+        "vi": "Sau mỗi câu trả lời, hãy đọc phần giải thích. Đó là lúc bạn thật sự học."
+       },
+       {
+        "en": "Then use Fix Mistakes to practise what you missed. Good luck, and enjoy the voyage!",
+        "vi": "Rồi dùng Fix Mistakes để luyện lại câu đã sai. Chúc may mắn và chúc chuyến đi vui vẻ!"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "stages": {
+  "0": {
+   "t": "Coral Cove review: online safety, networks, spreadsheets",
+   "chapters": [
+    {
+     "t": "Passwords and phishing",
+     "qs": [
+      "Q1",
+      "Q2"
+     ],
+     "slides": [
+      {
+       "k": "points",
+       "h": "Stay safe online",
+       "items": [
+        {
+         "i": "🔐",
+         "t": "Strong pass-phrase",
+         "s": "long · several words · a number · a symbol — e.g. Blue-Kite-Flies-7!"
+        },
+        {
+         "i": "🚫",
+         "t": "Weak passwords",
+         "s": "names · birth years · keyboard patterns like qwerty or 123456"
+        },
+        {
+         "i": "🎣",
+         "t": "Phishing",
+         "s": "rushes you AND asks for a password → do not click, tell a teacher or parent"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to Coral Cove. First, passwords. A strong pass-phrase is long, and mixes words, a number and a symbol.",
+         "vi": "Chào mừng đến Coral Cove. Đầu tiên là mật khẩu. Cụm mật khẩu mạnh thì dài, kết hợp nhiều từ, một chữ số và một ký hiệu."
+        },
+        {
+         "en": "Avoid names, birth years and keyboard patterns. They are the first things attackers try.",
+         "vi": "Tránh dùng tên, năm sinh và các dãy phím liền nhau. Kẻ tấn công thử những thứ đó đầu tiên."
+        },
+        {
+         "en": "A phishing message tries to rush you and asks for your password. Do not click the link. Show it to a teacher or parent.",
+         "vi": "Tin nhắn lừa đảo (phishing) hối thúc bạn và đòi mật khẩu. Đừng bấm vào đường link. Hãy đưa cho thầy cô hoặc bố mẹ xem."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Search smart, give credit",
+     "qs": [
+      "Q3",
+      "Q4"
+     ],
+     "slides": [
+      {
+       "k": "compare",
+       "h": "Which search works better?",
+       "left": {
+        "t": "❌ Too long or too vague",
+        "s": "\"what are some nice pictures I can use for my school project about recycling things\" · \"pictures\""
+       },
+       "right": {
+        "t": "✅ A few precise keywords",
+        "s": "\"recycling poster for kids\""
+       },
+       "note": "⚠️ A picture in the search results is not automatically free: check you may reuse it, and credit the source.",
+       "lines": [
+        {
+         "en": "Searching works best with a few precise keywords. A long sentence, or one general word, gives poor results.",
+         "vi": "Tìm kiếm hiệu quả nhất với vài từ khoá chính xác. Một câu dài, hay chỉ một từ chung chung, cho kết quả kém."
+        },
+        {
+         "en": "Name the topic and the purpose, like recycling poster for kids.",
+         "vi": "Hãy nêu chủ đề và mục đích, ví dụ \"recycling poster for kids\"."
+        },
+        {
+         "en": "And a picture in the search results is not automatically free. Check that you may reuse it, and credit the source.",
+         "vi": "Và hình xuất hiện trong kết quả tìm kiếm không tự động được dùng miễn phí. Kiểm tra xem có được dùng lại không, và ghi nguồn."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Network words",
+     "qs": [
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8"
+     ],
+     "slides": [
+      {
+       "k": "points",
+       "h": "Network words",
+       "items": [
+        {
+         "i": "🔀",
+         "t": "Switch",
+         "s": "joins wired computers · sends data only to the right one"
+        },
+        {
+         "i": "📶",
+         "t": "Wireless access point",
+         "s": "lets laptops join without cables"
+        },
+        {
+         "i": "🌐",
+         "t": "Internet ≠ Web",
+         "s": "the Web = the pages you open in a browser"
+        },
+        {
+         "i": "🚿",
+         "t": "Bandwidth",
+         "s": "how much data per second · more streams need more"
+        },
+        {
+         "i": "📜",
+         "t": "Protocol",
+         "s": "the rules devices follow to send and receive data"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Now networks. A switch joins wired computers, and sends data only to the computer it is meant for.",
+         "vi": "Giờ đến mạng máy tính. Switch nối các máy tính có dây, và chỉ gửi dữ liệu tới đúng máy cần nhận."
+        },
+        {
+         "en": "A wireless access point lets laptops join the network without cables.",
+         "vi": "Điểm truy cập không dây cho phép laptop vào mạng mà không cần cáp."
+        },
+        {
+         "en": "The Internet is a network of networks. The World Wide Web is the pages you open in a browser.",
+         "vi": "Internet là mạng của các mạng. World Wide Web là các trang bạn mở trong trình duyệt."
+        },
+        {
+         "en": "Bandwidth is how much data can travel each second, so four videos at once need more of it.",
+         "vi": "Băng thông là lượng dữ liệu truyền được mỗi giây, nên bốn video cùng lúc cần nhiều băng thông hơn."
+        },
+        {
+         "en": "And a protocol is a set of rules that devices follow to send and receive data.",
+         "vi": "Còn giao thức (protocol) là bộ quy tắc mà các thiết bị tuân theo để gửi và nhận dữ liệu."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Data and spreadsheets",
+     "qs": [
+      "Q9",
+      "Q10",
+      "Q11",
+      "Q12"
+     ],
+     "slides": [
+      {
+       "k": "compare",
+       "h": "Data or information?",
+       "left": {
+        "t": "📦 Data",
+        "s": "raw values with no meaning yet: 7, 9, 8, 6"
+       },
+       "right": {
+        "t": "💡 Information",
+        "s": "processed, with meaning: \"The group average is 7.5\""
+       },
+       "lines": [
+        {
+         "en": "Data are raw values with no context, like a list of numbers.",
+         "vi": "Dữ liệu là các giá trị thô, chưa có ngữ cảnh, như một dãy số."
+        },
+        {
+         "en": "Information is data that has been processed and given meaning, like an average with a short explanation.",
+         "vi": "Thông tin là dữ liệu đã được xử lý và có ý nghĩa, như một giá trị trung bình kèm lời giải thích ngắn."
+        }
+       ]
+      },
+      {
+       "k": "example",
+       "h": "Try it: copying a formula",
+       "q": "Cell E5 contains =C5*D5. You copy E5 down into E6. Which formula appears in E6?",
+       "opts": [
+        "=C5*D5",
+        "=C6*D6",
+        "=D6*E6",
+        "=C6*D5"
+       ],
+       "ans": 1,
+       "lines": [
+        {
+         "en": "A cell address is the column letter, then the row number. Now try this one.",
+         "vi": "Địa chỉ ô gồm chữ của cột rồi đến số của hàng. Giờ thử câu này nhé."
+        },
+        {
+         "en": "Cell E5 contains C5 times D5. You copy it down one row. Think for a moment.",
+         "vi": "Ô E5 chứa công thức C5 nhân D5. Bạn sao chép xuống một hàng. Suy nghĩ một chút nhé."
+        },
+        {
+         "en": "It becomes C6 times D6. Relative references move with the copy: one row down, so every row number goes up by one.",
+         "vi": "Kết quả là C6 nhân D6. Tham chiếu tương đối di chuyển theo khi sao chép: xuống một hàng thì mọi số hàng tăng thêm một.",
+         "reveal": true
+        }
+       ]
+      },
+      {
+       "k": "code",
+       "h": "Counting with COUNTIF",
+       "code": "=COUNTIF(C2:C20,\"Present\")   ✔ counts only \"Present\"\n=COUNTA(C2:C20)              ✖ counts every filled cell\n=COUNTIF(\"Present\",C2:C20)   ✖ wrong order",
+       "lines": [
+        {
+         "en": "To count only the cells that say Present, use COUNTIF, with the range first and the condition second.",
+         "vi": "Để chỉ đếm các ô ghi \"Present\", dùng COUNTIF, vùng ô trước, điều kiện sau.",
+         "hl": [
+          0
+         ]
+        },
+        {
+         "en": "Careful: COUNTA counts every filled cell, both Present and Absent.",
+         "vi": "Cẩn thận: COUNTA đếm mọi ô có dữ liệu, cả \"Present\" lẫn \"Absent\".",
+         "hl": [
+          1
+         ]
+        },
+        {
+         "en": "And swapping the two parts breaks the formula. That's Coral Cove. Now set sail and find the treasure!",
+         "vi": "Và đảo ngược hai phần là sai công thức. Xong Coral Cove rồi. Giờ ra khơi tìm kho báu thôi!",
+         "hl": [
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1": {
+   "t": "Parrot Point review: design and systems",
+   "chapters": [
+    {
+     "t": "Start with the problem",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Design steps and posters",
+       "items": [
+        {
+         "i": "🔍",
+         "t": "First step",
+         "s": "find out the problem and who it is for"
+        },
+        {
+         "i": "🔠",
+         "t": "Read from far away",
+         "s": "short headline · large letters · strong contrast"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to Parrot Point! In design, the first step is to find out the problem, and who the product is for.",
+         "vi": "Chào mừng đến Parrot Point! Trong thiết kế, bước đầu tiên là tìm hiểu vấn đề và sản phẩm dành cho ai."
+        },
+        {
+         "en": "Making and testing come later.",
+         "vi": "Làm sản phẩm và kiểm tra là các bước sau."
+        },
+        {
+         "en": "A poster at the back of a room needs a short headline, large letters, and strong contrast with the background.",
+         "vi": "Áp phích treo cuối lớp cần tiêu đề ngắn, chữ to, và tương phản mạnh với nền."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q1",
+      "Q2"
+     ]
+    },
+    {
+     "t": "Systems: input, process, output",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Every system has three parts",
+       "items": [
+        {
+         "i": "⌨️",
+         "t": "Input",
+         "s": "data that goes in · e.g. the number of guests"
+        },
+        {
+         "i": "⚙️",
+         "t": "Process",
+         "s": "changes inputs into outputs · e.g. a calculation"
+        },
+        {
+         "i": "📺",
+         "t": "Output",
+         "s": "the result · e.g. the total cost on screen"
+        },
+        {
+         "i": "🏠",
+         "t": "Smart home",
+         "s": "devices on a network · automatic or remote control"
+        }
+       ],
+       "lines": [
+        {
+         "en": "A system is a set of parts that work together to do a job.",
+         "vi": "Hệ thống là tập hợp các bộ phận cùng phối hợp để thực hiện một nhiệm vụ."
+        },
+        {
+         "en": "An input is data that goes into the system, like the number of guests someone types.",
+         "vi": "Đầu vào là dữ liệu đưa vào hệ thống, như số khách mà ai đó gõ vào."
+        },
+        {
+         "en": "A process changes inputs into outputs, like calculating a total. The output is the result.",
+         "vi": "Xử lý biến đầu vào thành đầu ra, như tính tổng tiền. Đầu ra là kết quả."
+        },
+        {
+         "en": "A home is smart when its devices are connected to a network and can work automatically or be controlled from far away.",
+         "vi": "Ngôi nhà \"thông minh\" khi các thiết bị được kết nối mạng và có thể tự động hoạt động hoặc điều khiển từ xa."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ]
+    },
+    {
+     "t": "Party maths",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: scale a recipe",
+       "q": "A drink for 5 people needs 300 ml of juice. How much juice for 20 people?",
+       "opts": [
+        "1,200 ml",
+        "600 ml",
+        "6,000 ml",
+        "1,500 ml"
+       ],
+       "ans": 0,
+       "lines": [
+        {
+         "en": "Party maths time! First find the amount for one person, then multiply.",
+         "vi": "Đến giờ toán bữa tiệc! Trước hết tìm lượng cho một người, rồi nhân lên."
+        },
+        {
+         "en": "Three hundred divided by five is sixty millilitres per person. Sixty times twenty is one thousand two hundred millilitres.",
+         "vi": "Ba trăm chia năm là sáu mươi mi-li-lít mỗi người. Sáu mươi nhân hai mươi là một nghìn hai trăm mi-li-lít.",
+         "reveal": true
+        },
+        {
+         "en": "For packs, divide to find how many packs you need, then multiply by the price of one pack.",
+         "vi": "Với đồ bán theo gói, chia để tìm số gói cần mua, rồi nhân với giá một gói.",
+         "reveal": true
+        }
+       ]
+      },
+      {
+       "k": "points",
+       "h": "Over budget? Good criteria?",
+       "items": [
+        {
+         "i": "🔁",
+         "t": "Over budget",
+         "s": "change items or amounts → recalculate → check again"
+        },
+        {
+         "i": "✅",
+         "t": "Good success criterion",
+         "s": "specific and testable · e.g. \"the total updates automatically\""
+        }
+       ],
+       "lines": [
+        {
+         "en": "If the plan costs more than the budget, change the items or the amounts, recalculate, and check again.",
+         "vi": "Nếu kế hoạch tốn hơn ngân sách, hãy đổi món hoặc số lượng, tính lại và kiểm tra lại."
+        },
+        {
+         "en": "A good success criterion is specific and testable, like: the total updates automatically. Good luck at Parrot Point!",
+         "vi": "Tiêu chí thành công tốt phải cụ thể và kiểm tra được, ví dụ: tổng tiền tự động cập nhật. Chúc may mắn ở Parrot Point!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q7",
+      "Q8",
+      "Q9",
+      "Q10"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "t": "Kraken Reef review: online safety and networks",
+   "chapters": [
+    {
+     "t": "Safe and fair online",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Before you share",
+       "items": [
+        {
+         "i": "🔒",
+         "t": "Privacy settings",
+         "s": "limit who can see your photos"
+        },
+        {
+         "i": "🚫",
+         "t": "Personal details",
+         "s": "school name, address, phone: never to strangers"
+        },
+        {
+         "i": "🔎",
+         "t": "Search",
+         "s": "a few precise keywords work best"
+        },
+        {
+         "i": "©️",
+         "t": "Pictures",
+         "s": "found online ≠ free to use · credit the creator"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to Kraken Reef! Privacy settings help limit who can see what you post.",
+         "vi": "Chào mừng đến Kraken Reef! Cài đặt quyền riêng tư giúp giới hạn ai được xem những gì bạn đăng."
+        },
+        {
+         "en": "Never tell a stranger your school name, your address or your phone number, even if it is not a password.",
+         "vi": "Đừng bao giờ cho người lạ biết tên trường, địa chỉ hay số điện thoại, dù đó không phải mật khẩu."
+        },
+        {
+         "en": "When you search, a few precise keywords usually work better than a long question.",
+         "vi": "Khi tìm kiếm, vài từ khoá chính xác thường hiệu quả hơn một câu hỏi dài."
+        },
+        {
+         "en": "And a picture in search results is not free to use. Check the licence and credit the creator.",
+         "vi": "Và hình ảnh trong kết quả tìm kiếm không phải muốn dùng là dùng. Kiểm tra giấy phép và ghi nguồn tác giả."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q13 a)",
+      "Q13 b)",
+      "Q13 c)",
+      "Q13 d)"
+     ]
+    },
+    {
+     "t": "A small network",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Parts of a network",
+       "items": [
+        {
+         "i": "🔀",
+         "t": "Switch",
+         "s": "connects wired computers with cables"
+        },
+        {
+         "i": "📶",
+         "t": "Wireless access point",
+         "s": "laptops join without cables"
+        },
+        {
+         "i": "🏷️",
+         "t": "IP address",
+         "s": "every device needs one so data can reach it"
+        }
+       ],
+       "lines": [
+        {
+         "en": "A switch connects wired computers using cables.",
+         "vi": "Switch kết nối các máy tính có dây bằng cáp."
+        },
+        {
+         "en": "A wireless access point lets laptops join the network with no cable at all. It does not need a cable to each laptop.",
+         "vi": "Điểm truy cập không dây cho laptop vào mạng mà không cần cáp. Nó không cần cáp nối đến từng laptop."
+        },
+        {
+         "en": "Every device needs an address, such as an IP address, so data can be delivered to it. Good luck at Kraken Reef!",
+         "vi": "Mỗi thiết bị cần một địa chỉ, như địa chỉ IP, để dữ liệu được gửi đúng đến nó. Chúc may mắn ở Kraken Reef!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q14 a)",
+      "Q14 b)",
+      "Q14 c)",
+      "Q14 d)"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "t": "Monkey Bay review: plan, test and use resources well",
+   "chapters": [
+    {
+     "t": "Design for the user",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Easy to use, easy to understand",
+       "items": [
+        {
+         "i": "🏷️",
+         "t": "Clear labels",
+         "s": "coloured cells show where to type"
+        },
+        {
+         "i": "🥧",
+         "t": "Pie chart",
+         "s": "how one whole is shared into parts"
+        },
+        {
+         "i": "🧮",
+         "t": "Test small first",
+         "s": "e.g. 2 guests · easy to check by hand"
+        },
+        {
+         "i": "⛓️",
+         "t": "Constraint",
+         "s": "a fixed limit · e.g. spend no more than the budget"
+        },
+        {
+         "i": "☁️",
+         "t": "Shared spreadsheet",
+         "s": "everyone sees the same up-to-date data"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Welcome to Monkey Bay! If the user is not confident with computers, clear labels and coloured input cells help most.",
+         "vi": "Chào mừng đến Monkey Bay! Nếu người dùng chưa thạo máy tính, nhãn rõ ràng và ô nhập có màu sẽ giúp nhiều nhất."
+        },
+        {
+         "en": "A pie chart shows how one whole, like a budget, is shared into parts.",
+         "vi": "Biểu đồ tròn cho thấy một tổng thể, như ngân sách, được chia thành các phần."
+        },
+        {
+         "en": "Test with a small example first, so you can check the answer by hand.",
+         "vi": "Hãy thử với ví dụ nhỏ trước, để có thể tự kiểm tra kết quả bằng tay."
+        },
+        {
+         "en": "A constraint is a fixed limit, like a budget you must not go over.",
+         "vi": "Ràng buộc là giới hạn cố định, như ngân sách không được vượt quá."
+        },
+        {
+         "en": "A shared online spreadsheet lets everyone see and edit the same up-to-date data.",
+         "vi": "Bảng tính trực tuyến dùng chung giúp mọi người cùng xem và sửa dữ liệu mới nhất."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15"
+     ]
+    },
+    {
+     "t": "Save food and energy",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Use resources well",
+       "items": [
+        {
+         "i": "🍱",
+         "t": "Less waste",
+         "s": "amounts from the real number of people coming"
+        },
+        {
+         "i": "🔌",
+         "t": "Save electricity",
+         "s": "switch off screens · unplug chargers"
+        },
+        {
+         "i": "📏",
+         "t": "Sketch first",
+         "s": "plan where inputs, calculations and results go"
+        },
+        {
+         "i": "📊",
+         "t": "Evaluate",
+         "s": "did the real result match the plan? why or why not?"
+        }
+       ],
+       "lines": [
+        {
+         "en": "To reduce wasted food, calculate amounts from the real number of people who will come.",
+         "vi": "Để giảm lãng phí đồ ăn, tính số lượng theo đúng số người sẽ đến."
+        },
+        {
+         "en": "Save electricity by switching off screens and unplugging chargers when you do not need them.",
+         "vi": "Tiết kiệm điện bằng cách tắt màn hình và rút sạc khi không dùng."
+        },
+        {
+         "en": "A sketch of the layout plans where the inputs, calculations and results will go.",
+         "vi": "Bản phác thảo bố cục giúp lên kế hoạch vị trí đầu vào, phép tính và kết quả."
+        },
+        {
+         "en": "To evaluate, compare the real result with the plan, and ask why they are different.",
+         "vi": "Để đánh giá, so sánh kết quả thực tế với kế hoạch, và hỏi vì sao lại khác."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q16",
+      "Q17",
+      "Q18",
+      "Q19"
+     ]
+    },
+    {
+     "t": "Cheapest choice",
+     "slides": [
+      {
+       "k": "example",
+       "h": "Try it: enough AND cheapest",
+       "q": "Small pizzas (40,000 VND) feed 2. Large pizzas (90,000 VND) feed 5. 10 students must eat. Cheapest?",
+       "opts": [
+        "2 large (180,000 VND)",
+        "5 small (200,000 VND)",
+        "1 large (90,000 VND)",
+        "1 large + 3 small (210,000 VND)"
+       ],
+       "ans": 0,
+       "lines": [
+        {
+         "en": "Last skill: find the choice that is enough for everyone AND the cheapest.",
+         "vi": "Kỹ năng cuối: tìm lựa chọn đủ cho tất cả mọi người VÀ rẻ nhất."
+        },
+        {
+         "en": "One large pizza feeds only five, so it is not enough. Two large pizzas feed ten for one hundred eighty thousand dong.",
+         "vi": "Một bánh lớn chỉ đủ năm người, nên không đủ. Hai bánh lớn đủ mười người với giá một trăm tám mươi nghìn đồng.",
+         "reveal": true
+        },
+        {
+         "en": "Five small pizzas cost two hundred thousand, so two large pizzas are the cheapest choice that is enough. Good luck at Monkey Bay!",
+         "vi": "Năm bánh nhỏ tốn hai trăm nghìn, nên hai bánh lớn là lựa chọn rẻ nhất mà vẫn đủ. Chúc may mắn ở Monkey Bay!",
+         "reveal": true
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q20"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "t": "Lighthouse Rock review: binary pictures and spreadsheet tools",
+   "chapters": [
+    {
+     "t": "Pixels and binary",
+     "slides": [
+      {
+       "k": "code",
+       "h": "A 4 × 4 picture in binary",
+       "code": "1 0 0 1\n0 1 1 0\n0 1 1 0\n1 0 0 1",
+       "lines": [
+        {
+         "en": "Welcome to Lighthouse Rock! Computers store all data as binary digits, zeros and ones.",
+         "vi": "Chào mừng đến Lighthouse Rock! Máy tính lưu mọi dữ liệu dưới dạng chữ số nhị phân, số không và số một."
+        },
+        {
+         "en": "In a black and white picture, one means a black pixel and zero means white. Each pixel needs exactly one bit.",
+         "vi": "Trong ảnh đen trắng, một là điểm ảnh đen, không là điểm ảnh trắng. Mỗi điểm ảnh cần đúng một bit.",
+         "hl": [
+          0
+         ]
+        },
+        {
+         "en": "This picture has sixteen pixels, so it needs sixteen bits. Eight bits make one byte, so that is two bytes, not sixteen bytes.",
+         "vi": "Ảnh này có mười sáu điểm ảnh, nên cần mười sáu bit. Tám bit là một byte, nên chỉ cần hai byte, không phải mười sáu byte.",
+         "hl": [
+          0,
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "en": "Read each row carefully from left to right. Row one is one, zero, zero, one.",
+         "vi": "Đọc kỹ từng hàng từ trái sang phải. Hàng một là một, không, không, một.",
+         "hl": [
+          0
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q15 a)",
+      "Q15 b)",
+      "Q15 c)",
+      "Q15 d)"
+     ]
+    },
+    {
+     "t": "Spreadsheet tools",
+     "slides": [
+      {
+       "k": "points",
+       "h": "What each tool really does",
+       "items": [
+        {
+         "i": "➗",
+         "t": "=AVERAGE(C2:C21)",
+         "s": "the mean value"
+        },
+        {
+         "i": "⬇️",
+         "t": "=MIN(C2:C21)",
+         "s": "the smallest VALUE · not its cell address"
+        },
+        {
+         "i": "↕️",
+         "t": "Sort",
+         "s": "changes the ORDER · the values stay the same"
+        },
+        {
+         "i": "🎨",
+         "t": "Conditional formatting",
+         "s": "colours cells automatically by a rule"
+        }
+       ],
+       "lines": [
+        {
+         "en": "AVERAGE gives the mean value of a range.",
+         "vi": "AVERAGE cho giá trị trung bình của một vùng."
+        },
+        {
+         "en": "MIN gives the smallest value, not the address of the cell that holds it.",
+         "vi": "MIN cho giá trị nhỏ nhất, không phải địa chỉ của ô chứa nó."
+        },
+        {
+         "en": "Sorting changes the order of the rows, but every value stays the same.",
+         "vi": "Sắp xếp thay đổi thứ tự các hàng, nhưng mọi giá trị vẫn giữ nguyên."
+        },
+        {
+         "en": "Conditional formatting colours cells automatically, for example every value below a limit in red. Good luck at Lighthouse Rock!",
+         "vi": "Định dạng có điều kiện tự động tô màu ô, ví dụ mọi giá trị dưới một mức nào đó thành màu đỏ. Chúc may mắn ở Lighthouse Rock!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q16 a)",
+      "Q16 b)",
+      "Q16 c)",
+      "Q16 d)"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "t": "Skull Rock review: written ICT questions",
+   "chapters": [
+    {
+     "t": "Wi-Fi and the Internet",
+     "slides": [
+      {
+       "k": "compare",
+       "h": "Wi-Fi is not the Internet",
+       "left": {
+        "t": "📶 Wi-Fi",
+        "s": "a wireless way to connect devices to a LOCAL network"
+       },
+       "right": {
+        "t": "🌍 The Internet",
+        "s": "the worldwide network of networks · reachable by cable too"
+       },
+       "lines": [
+        {
+         "en": "Welcome to Skull Rock, the written ICT questions. Wi-Fi is only a wireless way to connect devices to a local network.",
+         "vi": "Chào mừng đến Skull Rock, phần tự luận ICT. Wi-Fi chỉ là cách kết nối không dây các thiết bị vào mạng cục bộ.",
+         "r": 1
+        },
+        {
+         "en": "The Internet is the worldwide network of networks. You can reach it by cable, and you can use Wi-Fi with no Internet at all.",
+         "vi": "Internet là mạng lưới toàn cầu của các mạng. Có thể vào Internet bằng cáp, và có thể dùng Wi-Fi mà không có Internet.",
+         "r": 2
+        },
+        {
+         "en": "Wireless has no cables, so people can move around. But it can be slower or less stable, and its range is limited.",
+         "vi": "Mạng không dây không cần cáp nên có thể di chuyển. Nhưng nó có thể chậm hơn, kém ổn định hơn và phạm vi có hạn.",
+         "r": 2
+        }
+       ],
+       "note": "🧠 Written answers: one point + one reason for each mark"
+      }
+     ],
+     "qs": [
+      "Q17a",
+      "Q17b"
+     ]
+    },
+    {
+     "t": "SUM, MAX and IF",
+     "slides": [
+      {
+       "k": "code",
+       "h": "Formulas for a shopping list",
+       "code": "=SUM(E2:E8)          total of the Cost column\n=MAX(E2:E8)          the most expensive cost\n=IF(E9<=B12,\"OK\",\"Too much\")",
+       "lines": [
+        {
+         "en": "Use SUM on the Cost column to find the total. Adding the price column only adds one of each item.",
+         "vi": "Dùng SUM trên cột Thành tiền để tính tổng. Cộng cột đơn giá chỉ cộng mỗi món một cái.",
+         "hl": [
+          0
+         ]
+        },
+        {
+         "en": "MAX on the Cost column finds the most expensive cost.",
+         "vi": "MAX trên cột Thành tiền tìm chi phí lớn nhất.",
+         "hl": [
+          1
+         ]
+        },
+        {
+         "en": "IF checks a condition. Not more than means less than or equal. Put both text results in quotation marks, the true result first.",
+         "vi": "IF kiểm tra một điều kiện. \"Không quá\" nghĩa là nhỏ hơn hoặc bằng. Đặt cả hai kết quả chữ trong ngoặc kép, kết quả đúng đứng trước.",
+         "hl": [
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q18a",
+      "Q18b",
+      "Q18c"
+     ]
+    },
+    {
+     "t": "Collecting data",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Primary data and good questions",
+       "items": [
+        {
+         "i": "🙋",
+         "t": "Primary data",
+         "s": "you collect it yourself, first-hand, for your question"
+        },
+        {
+         "i": "📚",
+         "t": "Secondary data",
+         "s": "someone else collected it before"
+        },
+        {
+         "i": "☑️",
+         "t": "Easy-to-count question",
+         "s": "clear, with a fixed set of choices"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Primary data is data you collect yourself, first-hand, for your own question, like your own survey.",
+         "vi": "Dữ liệu sơ cấp là dữ liệu bạn tự thu thập, trực tiếp, cho câu hỏi của mình, như khảo sát của chính bạn."
+        },
+        {
+         "en": "Secondary data was collected by someone else before.",
+         "vi": "Dữ liệu thứ cấp là do người khác thu thập trước đó."
+        },
+        {
+         "en": "The easiest survey answers to count have a clear question and a fixed set of choices. Good luck at Skull Rock!",
+         "vi": "Câu trả lời khảo sát dễ đếm nhất là câu hỏi rõ ràng với các lựa chọn cố định. Chúc may mắn ở Skull Rock!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q19a",
+      "Q19b"
+     ]
+    }
+   ]
+  },
+  "6": {
+   "t": "Treasure Vault review: written Technology questions",
+   "chapters": [
+    {
+     "t": "Criteria and sketches",
+     "slides": [
+      {
+       "k": "compare",
+       "h": "Success criteria",
+       "left": {
+        "t": "❌ Vague",
+        "s": "\"It looks nice.\" · \"People like it.\""
+       },
+       "right": {
+        "t": "✅ Specific and checkable",
+        "s": "\"Readable at 3 cm wide\" · \"No more than 3 colours\" · \"Clearly about the topic\""
+       },
+       "lines": [
+        {
+         "en": "Welcome to the Treasure Vault, the written Technology questions. Each success criterion must be specific and checkable.",
+         "vi": "Chào mừng đến Treasure Vault, phần tự luận Technology. Mỗi tiêu chí thành công phải cụ thể và kiểm tra được.",
+         "r": 2
+        },
+        {
+         "en": "Looks nice cannot be checked. A number, like no more than three colours, can.",
+         "vi": "\"Trông đẹp\" không kiểm tra được. Một con số, như không quá ba màu, thì kiểm tra được.",
+         "r": 2
+        },
+        {
+         "en": "In a sketch, label each feature and link it to the audience, for example: simple, bold shapes, easy for Grade 6 students to recognise.",
+         "vi": "Trong bản phác thảo, ghi chú từng đặc điểm và nối nó với đối tượng, ví dụ: hình đơn giản, nét đậm, dễ nhận ra với học sinh lớp 6.",
+         "r": 2
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q21a",
+      "Q21b"
+     ]
+    },
+    {
+     "t": "Automatic systems",
+     "slides": [
+      {
+       "k": "points",
+       "h": "A smart fan",
+       "items": [
+        {
+         "i": "🌡️",
+         "t": "Temperature sensor",
+         "s": "INPUT · measures how hot it is"
+        },
+        {
+         "i": "🧠",
+         "t": "Controller",
+         "s": "PROCESS · decides when to switch on"
+        },
+        {
+         "i": "🌀",
+         "t": "Fan",
+         "s": "OUTPUT · acts"
+        },
+        {
+         "i": "⚡",
+         "t": "Saves energy",
+         "s": "runs only when needed"
+        }
+       ],
+       "lines": [
+        {
+         "en": "Look at a smart fan. The temperature sensor collects information, so it is an input.",
+         "vi": "Xét một chiếc quạt thông minh. Cảm biến nhiệt độ thu thập thông tin, nên là đầu vào."
+        },
+        {
+         "en": "The controller decides when to switch on, so it is the process. The fan acts, so it is the output.",
+         "vi": "Bộ điều khiển quyết định khi nào bật, nên là xử lý. Quạt hoạt động, nên là đầu ra."
+        },
+        {
+         "en": "Systems like this save electricity because they run only when needed, not in empty rooms.",
+         "vi": "Hệ thống như vậy tiết kiệm điện vì chỉ chạy khi cần, không chạy trong phòng trống."
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q22a",
+      "Q22b"
+     ]
+    },
+    {
+     "t": "Testing and fixing",
+     "slides": [
+      {
+       "k": "points",
+       "h": "Test, find the cause, improve",
+       "items": [
+        {
+         "i": "✅",
+         "t": "PASS",
+         "s": "actual result = expected result"
+        },
+        {
+         "i": "❌",
+         "t": "FAIL",
+         "s": "actual result ≠ expected result"
+        },
+        {
+         "i": "🔧",
+         "t": "Common cause",
+         "s": "a typed number instead of a formula → it never changes"
+        },
+        {
+         "i": "💡",
+         "t": "Improve",
+         "s": "e.g. an IF budget warning in red · explain how it helps"
+        }
+       ],
+       "lines": [
+        {
+         "en": "A test passes when the actual result equals the expected result. Otherwise, it fails.",
+         "vi": "Một phép thử đạt khi kết quả thực tế bằng kết quả mong đợi. Nếu không, phép thử không đạt."
+        },
+        {
+         "en": "A common cause: someone typed a number instead of a formula, so the cell never changes. Fix it with a formula, then run the tests again.",
+         "vi": "Một nguyên nhân hay gặp: ai đó gõ số thay vì công thức, nên ô không bao giờ thay đổi. Sửa bằng công thức, rồi chạy lại các phép thử."
+        },
+        {
+         "en": "For an improvement, name it and explain how it helps the class, like an IF warning when the budget is exceeded. Good luck opening the treasure!",
+         "vi": "Khi đề xuất cải tiến, nêu rõ và giải thích nó giúp lớp thế nào, như cảnh báo bằng IF khi vượt ngân sách. Chúc may mắn mở kho báu!"
+        }
+       ]
+      }
+     ],
+     "qs": [
+      "Q23a",
+      "Q23b",
+      "Q23c"
+     ]
+    }
+   ]
+  }
+ }
+}

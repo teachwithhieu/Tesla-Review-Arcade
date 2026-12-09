@@ -73,6 +73,8 @@ def script_safe(s):
 
 def build_grade(g):
     data = json.loads((HERE / 'questions' / f'g{g}.json').read_text(encoding='utf-8'))
+    lp = HERE / 'lessons' / f'g{g}.json'
+    if lp.exists(): data['lessons'] = json.loads(lp.read_text(encoding='utf-8'))
     th = THEMES[g]
     css = (SRC / 'engine.css').read_text(encoding='utf-8')
     theme_js = (SRC / f'theme-g{g}.js').read_text(encoding='utf-8')
@@ -83,7 +85,7 @@ def build_grade(g):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>{title} · Grade {g} ICT + Technology Review</title>
 <meta name="description" content="Grade {g} Semester 1 review game for ICT and Technology (Tesla Education).">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,7 +155,7 @@ def build_index(counts):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Tesla Review Arcade · ICT + Technology · Semester 1</title>
 <meta name="description" content="Review games for Grades 6-10, ICT and Technology, Semester 1 - Tesla Education.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

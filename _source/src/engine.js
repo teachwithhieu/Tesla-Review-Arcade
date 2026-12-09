@@ -165,7 +165,7 @@ var MUSIC = {
     var c = SFX.ensure(); if (!c) return;
     this.build(c); this.playing = true; this.step = 0; this.next = c.currentTime + .1;
     this.bus.gain.cancelScheduledValues(c.currentTime); this.bus.gain.setValueAtTime(.0001, c.currentTime);
-    this.bus.gain.exponentialRampToValueAtTime(T.music.vol || .5, c.currentTime + 1.5);
+    this.bus.gain.exponentialRampToValueAtTime((T.music.vol || .5) * (this.ducked ? .12 : 1), c.currentTime + 1.5);
     var self = this; this.timer = setInterval(function () { self.tick(); }, 30); this.tick();
   },
   stop: function () {
@@ -177,6 +177,11 @@ var MUSIC = {
   set: function (level, base) { this.level = Math.max(0, Math.min(3, level)); this.base = base; this.boost = 1; this.hurry = 1; },
   setBoost: function (b) { this.boost = b; },
   setHurry: function (h) { this.hurry = h; },
+  duck: function (on) {
+    this.ducked = on; if (!this.bus || !SFX.ctx || !this.playing) return;
+    var t = SFX.ctx.currentTime, g = this.bus.gain, v = T.music.vol || .5;
+    g.cancelScheduledValues(t); g.setValueAtTime(Math.max(.0001, g.value), t); g.exponentialRampToValueAtTime(on ? v * .12 : v, t + .4);
+  },
   muffle: function (on) { if (!this.lp || !SFX.ctx) return; var t = SFX.ctx.currentTime; this.lp.frequency.cancelScheduledValues(t); this.lp.frequency.setTargetAtTime(on ? 650 : 18000, t, .08); }
 };
 /* the "rush" curve: higher grades start faster, deeper stages add speed and layers (like PIXORA's rounds) */
@@ -233,6 +238,7 @@ function combo(text) {
 /* ---------------- screens ---------------- */
 function show(id) {
   document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  document.body.classList.toggle('playing', id === 'play'); if (id !== 'play') closeFull();
   if (id === 'title' || id === 'map' || id === 'book') RUSH.menu();
   window.scrollTo(0, 0);
 }
@@ -270,8 +276,10 @@ function renderTitle() {
         h('div', { class: 'row' },
           h('button', { class: 'btn alt', onclick: quickMix }, '⚡ Quick Mix (15)'),
           h('button', { class: 'btn alt', onclick: mistakes, disabled: S.missed.length ? null : 'disabled' }, '🔁 Fix Mistakes (' + S.missed.length + ')')),
+        lessonFor('ov') ? h('button', { class: 'btn alt', onclick: function () { SFX.play('click'); LESSON.open('ov', { autoplay: true }); } }, '\uD83C\uDFAC Review lesson \u2014 the big picture (' + lessonMins(lessonFor('ov')) + ' min)') : null,
         h('button', { class: 'btn alt', onclick: function () { renderBook(); show('book'); } }, '📖 Answer Book — all questions & answers'),
-        h('button', { class: 'btn ghost rushbtn', onclick: function () { S.relaxed = !S.relaxed; persist(); this.textContent = rushLabel(); SFX.play('click'); } }, rushLabel())),
+        h('button', { class: 'btn ghost rushbtn', onclick: function () { S.relaxed = !S.relaxed; persist(); this.textContent = rushLabel(); SFX.play('click'); } }, rushLabel()),
+        h('button', { class: 'btn ghost rushbtn', id: 'ctlbtn', onclick: function () { S.classic = !S.classic; persist(); this.textContent = ctlLabel(); SFX.play('click'); } }, ctlLabel())),
       h('div', { class: 'stats' },
         h('span', null, '⭐ ', h('b', null, totalStars() + '/' + G.stages.length * 3)),
         h('span', null, T.currencyIcon + ' ', h('b', null, fmt(S.pts)), ' ' + T.currency),
@@ -281,11 +289,13 @@ function renderTitle() {
         h('summary', { style: 'cursor:pointer;font-weight:800' }, 'How to play'),
         h('ul', { style: 'line-height:1.6;margin:8px 0 0;padding-left:20px' },
           h('li', null, T.howto),
+          h('li', null, 'Game moves: \uD83D\uDEAA doors = walk to the door with the right answer and go in · \uD83C\uDFAF targets = aim and fire at the right answer · \uD83E\uDD98 gate = ' + JUMP + ' for TRUE, ' + DUCK + ' for FALSE · \uD83D\uDEE0 Boss build = put code lines in order, sort items or type the formula yourself.'),
+          h('li', null, 'Phone / tablet: tap or swipe in the arena, or use the big buttons under it. Computer: arrow keys + Enter / Space (A\u2013D jumps to an answer). Prefer plain A\u2013D buttons? Switch Controls to classic.'),
           h('li', null, 'Rush timer: every question has a countdown that gets shorter in higher stages and grades. Answer in the first half for FAST bonus points (+20/+40) and stronger attacks. If time runs out the enemy strikes first (\u22121 heart), but you can still answer. Turn it off for relaxed mode.'),
           h('li', null, 'Every question comes from your Semester 1 ICT and Technology papers. Written questions are turned into "Boss" multiple-choice questions.'),
           h('li', null, 'After each answer you see the correct answer and WHY. Read it — that is how you learn!'),
           h('li', null, 'Streaks give bonus ' + T.currency + '. Use ' + T.lifeline.icon + ' ' + T.lifeline.name + ' (2 per round) to remove two wrong answers.'),
-          h('li', null, 'Wrong answers go to "Fix Mistakes" so you can practise them again. Keys: 1–4 or A–D to answer, Enter for next.')))),
+          h('li', null, 'Wrong answers go to "Fix Mistakes" so you can practise them again. Enter or the NEXT button goes to the next question.')))),
     h('footer', { class: 'credit' }, 'Tesla Education · Semester 1 review · progress is saved on this device only'));
 }
 
@@ -307,8 +317,11 @@ function renderMap() {
     var stars = S.stars[i] || 0;
     var starsEl = h('div', { class: 'stars' });
     for (var k = 0; k < 3; k++) starsEl.append(h('span', { class: k < stars ? '' : 'off' }, '★'));
-    var node = h('button', { class: 'node' + (i === next ? ' next' : ''), 'aria-label': stageName(i) + ', ' + stageSub(st) + ', ' + stars + ' stars', onclick: function () { stageModal(i); } },
+    var les = lessonFor(i);
+    var node = h('button', { class: 'node' + (i === next ? ' next' : ''), 'aria-label': stageName(i) + ', ' + stageSub(st) + ', ' + stars + ' stars' + (les ? ', has a review lesson' : ''), onclick: function () {
+        if (les && !S.ls[i]) { SFX.play('click'); LESSON.open(i, { autoplay: true, after: function () { stageModal(i); } }); } else stageModal(i); } },
       h('div', { class: 'ico', html: T.nodeIcon(st, i, stars) }),
+      les ? h('span', { class: 'lbadge' + (S.lw[i] ? ' done' : ''), title: S.lw[i] ? 'Review watched' : 'Review lesson' }, S.lw[i] ? '\uD83C\uDFAC\u2713' : '\uD83C\uDFAC') : null,
       h('div', { class: 'lbl' }, (i + 1) + '. ' + stageName(i), h('small', null, stageSub(st))),
       starsEl);
     node.style.left = pts[i].x + '%'; node.style.top = pts[i].y + 'px';
@@ -318,6 +331,7 @@ function renderMap() {
     h('div', { class: 'maphead' },
       h('button', { class: 'iconbtn', 'aria-label': 'Game menu', title: 'Game menu', onclick: function () { renderTitle(); show('title'); } }, '←'),
       h('h2', null, T.mapTitle),
+      lessonFor('ov') ? h('button', { class: 'iconbtn', 'aria-label': 'Review lesson: the big picture', title: 'Review lesson: the big picture', onclick: function () { LESSON.open('ov', { autoplay: true }); } }, '\uD83C\uDFAC') : null,
       h('a', { class: 'iconbtn', href: '../index.html', 'aria-label': 'All grades', title: 'All grades' }, '🏠'),
       h('span', { class: 'chip' }, '⭐ ' + totalStars() + '/' + n * 3), soundBtn()),
     h('div', { class: 'legend' },
@@ -341,12 +355,258 @@ function stageModal(i) {
       h('span', { class: 'chip ' + (st.k === 'boss' ? 'boss' : st.k === 'tf' ? 'tf' : '') }, st.k === 'boss' ? 'Boss · written questions' : KIND[st.k])),
     h('p', null, st.items.length + ' questions · best: ' + starStr(S.stars[i] || 0) + (S.best[i] ? ' · ' + fmt(S.best[i]) + ' ' + T.currency : '')),
     h('p', { style: 'font-size:14px' }, st.k === 'boss' ? T.bossIntro : st.k === 'tf' ? 'Decide if each statement is TRUE or FALSE. Read the situation carefully!' : 'Choose the ONE correct answer.'),
+    S.lb[i] ? h('p', { style: 'font-size:14px;font-weight:800' }, '\uD83C\uDF81 Review bonus: +1 ' + T.lifeline.name + ' in this round') : null,
     h('div', { class: 'acts' },
       h('button', { class: 'btn alt', onclick: closeModal }, 'Back'),
+      lessonFor(i) ? h('button', { class: 'btn alt', onclick: function () { closeModal(); LESSON.open(i, { autoplay: true, after: function () { stageModal(i); } }); } }, '\uD83C\uDFAC Review (' + lessonMins(lessonFor(i)) + ' min)') : null,
       h('button', { class: 'btn', onclick: function () { closeModal(); startStage(i); } }, '▶ Play')));
   m.classList.add('on');
 }
 function closeModal() { $('#modal').classList.remove('on'); }
+
+
+/* ---------------- review lessons: narrated slides with captions (EN voice, EN/VI captions) ---------------- */
+var LES = G.lessons || null;
+S.ls = S.ls || {}; S.lw = S.lw || {}; S.lb = S.lb || {};
+var SPEEDS = [1, 1.25, 1.5, .75];
+function lessonFor(key) { return !LES ? null : key === 'ov' ? LES.overview || null : (LES.stages || {})[key] || null; }
+function lessonWords(L, only) { var w = 0; L.chapters.forEach(function (c, ci) { if (only == null || only === ci) c.slides.forEach(function (sl) { sl.lines.forEach(function (l) { w += l.en.split(/\s+/).length; }); }); }); return w; }
+function lessonMins(L) { return Math.max(1, Math.round(lessonWords(L) / 150)); }
+var TTS = {
+  ok: typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined', voice: null,
+  pick: function () {
+    if (!this.ok) return;
+    var vs = speechSynthesis.getVoices().filter(function (v) { return /^en([-_]|$)/i.test(v.lang); });
+    function sc(v) { return (/natural|neural|online/i.test(v.name) ? 50 : 0) + (/google/i.test(v.name) ? 30 : 0) + (/samantha|daniel|karen|serena|aria|jenny|guy|libby|sonia|ava|allison|moira|tessa/i.test(v.name) ? 25 : 0) + (/en[-_]us/i.test(v.lang) ? 6 : /en[-_]gb/i.test(v.lang) ? 5 : 0) - (/compact|espeak|zarvox|whisper|novelty/i.test(v.name) ? 60 : 0); }
+    vs.sort(function (a, b) { return sc(b) - sc(a); }); this.voice = vs[0] || null;
+  }
+};
+if (TTS.ok) { try { TTS.pick(); speechSynthesis.onvoiceschanged = function () { TTS.pick(); }; } catch (e) { TTS.ok = false; } }
+function speakable(t) { return String(t).replace(/[☀-➿\uD83C-􏰀-\uDFFF️]/g, '').replace(/\s+/g, ' ').trim(); }
+function lsSlide(sl) {
+  var el = h('div', { class: 'ls ls-' + (sl.k === 'code' ? 'codeslide' : sl.k) });
+  if (sl.k === 'title') { add(el, [h('div', { class: 'ls-ico' }, sl.icon || ''), h('h2', null, sl.h), sl.sub ? h('p', { class: 'ls-sub' }, sl.sub) : null]); return el; }
+  el.append(h('h3', { class: 'ls-h' }, (sl.icon ? sl.icon + ' ' : '') + sl.h));
+  if (sl.k === 'points' || sl.k === 'flow') {
+    var box = h('div', { class: 'ls-items' + (sl.k === 'flow' ? ' flow' : sl.items.length >= 4 ? ' many' : '') });
+    sl.items.forEach(function (it, i) {
+      if (sl.k === 'flow' && i) box.append(h('div', { class: 'ls-arrow ls-it', 'data-i': i, 'aria-hidden': 'true' }, '➜'));
+      box.append(h('div', { class: 'ls-it ls-card', 'data-i': i }, h('span', { class: 'ls-i', 'aria-hidden': 'true' }, it.i || '•'), h('div', null, h('b', null, it.t), it.s ? h('small', null, it.s) : null)));
+    });
+    el.append(box);
+  } else if (sl.k === 'code') {
+    var pre = h('div', { class: 'ls-code' });
+    sl.code.split('\n').forEach(function (ln, i) { pre.append(h('div', { class: 'ls-ln', 'data-l': i }, ln || ' ')); });
+    el.append(pre);
+  } else if (sl.k === 'compare') {
+    add(el, [h('div', { class: 'ls-cmp' },
+      h('div', { class: 'ls-col bad ls-it', 'data-i': 0 }, h('b', null, sl.left.t), h('p', null, sl.left.s)),
+      h('div', { class: 'ls-col good ls-it', 'data-i': 1 }, h('b', null, sl.right.t), h('p', null, sl.right.s))),
+      sl.note ? h('p', { class: 'ls-note ls-it', 'data-i': 2 }, sl.note) : null]);
+  } else if (sl.k === 'example') {
+    var ops = h('div', { class: 'ls-ops' });
+    sl.opts.forEach(function (o, i) { ops.append(h('div', { class: 'ls-op' + (i === sl.ans ? ' ans' : '') }, h('span', null, 'ABCD'[i]), ' ' + o)); });
+    if (sl.code) { var cb = h('div', { class: 'ls-code' }); sl.code.split('\n').forEach(function (ln) { cb.append(h('div', { class: 'ls-ln hl0' }, ln || ' ')); }); el.append(cb); }
+    add(el, [h('p', { class: 'ls-q' }, sl.q), ops]);
+  }
+  return el;
+}
+function lsFit(el, box) {
+  if (!el || !box) return;
+  el.classList.remove('fit1', 'fit2');
+  if (el.scrollHeight > box.clientHeight + 1) { el.classList.add('fit1'); if (el.scrollHeight > box.clientHeight + 1) el.classList.add('fit2'); }
+  var scr = box.parentNode, host = scr && scr.querySelector('.lp-host'), hide = el.classList.contains('fit1');
+  if (scr && host && !hide) {
+    scr.classList.remove('fit');
+    var hr = host.getBoundingClientRect();
+    el.querySelectorAll('.ls-card,.ls-code,.ls-op,.ls-col,.ls-note,.ls-q').forEach(function (x) {
+      var r = x.getBoundingClientRect(), bot = r.bottom - 14;
+      if (r.width && r.right > hr.left + 6 && r.left < hr.right && bot > hr.top + 6 && r.top < hr.bottom) hide = true;
+    });
+  }
+  if (scr) scr.classList.toggle('fit', hide);
+}
+function lsState(el, sl, li) {
+  var line = sl.lines[li], r = line.r != null ? line.r : li + 1, rev = false;
+  for (var k = 0; k <= li; k++) if (sl.lines[k].reveal) rev = true;
+  el.querySelectorAll('.ls-it').forEach(function (x) { x.classList.toggle('on', +x.dataset.i < r || (sl.k === 'flow' && r >= 99)); });
+  var hl = line.hl || [];
+  el.querySelectorAll('.ls-ln').forEach(function (x) { x.classList.toggle('hl', hl.indexOf(+x.dataset.l) >= 0); });
+  el.classList.toggle('rev', rev);
+}
+var LESSON = {
+  el: null, playing: false, tok: 0,
+  open: function (key, o) {
+    var L = lessonFor(key); o = o || {};
+    if (!L) { if (o.after) o.after(); return; }
+    this.close(true);
+    var self = this; this.key = key; this.L = L; this.o = o; this.flat = []; this.chStart = []; this.played = {}; this.done = false;
+    L.chapters.forEach(function (c, ci) {
+      self.chStart.push(self.flat.length);
+      c.slides.forEach(function (sl, si) { sl.lines.forEach(function (l, li) { self.flat.push({ c: ci, s: sl, sk: ci + '.' + si, li: li, l: l }); }); });
+    });
+    this.from = o.chapter != null ? this.chStart[o.chapter] : 0;
+    this.to = o.only && o.chapter != null ? (this.chStart[o.chapter + 1] || this.flat.length) : this.flat.length;
+    this.idx = this.from; this.slideKey = null;
+    var mins = o.only ? Math.max(1, Math.round(lessonWords(L, o.chapter) / 150 * 60)) + ' s' : lessonMins(L) + ' min';
+    var title = '🎬 ' + (o.only ? (key === 'ov' ? '' : stageName(+key) + ' · ') + L.chapters[o.chapter].t : L.t);
+    this.screen = h('div', { class: 'lp-screen' }, h('div', { class: 'lp-slide' }),
+      h('div', { class: 'lp-host', 'aria-hidden': 'true', html: T.avatar('happy') }));
+    this.cc = h('div', { class: 'lp-cc', 'aria-live': 'polite' });
+    this.bar = h('div', { class: 'lp-bar', role: 'slider', 'aria-label': 'Lesson progress', tabindex: '0' }, h('i'));
+    this.btnPlay = h('button', { class: 'lp-b lp-play', 'aria-label': 'Play or pause', onclick: function () { self.toggle(); } }, '▶');
+    this.btnSpeed = h('button', { class: 'lp-b', 'aria-label': 'Speed', onclick: function () { self.cycleSpeed(); } });
+    this.btnCC = h('button', { class: 'lp-b', 'aria-label': 'Captions: English, Vietnamese or off', onclick: function () { self.cycleCC(); } });
+    this.btnVoice = h('button', { class: 'lp-b', 'aria-label': 'Voice on or off', onclick: function () { self.toggleVoice(); } });
+    this.chips = h('div', { class: 'lp-chaps' });
+    L.chapters.forEach(function (c, ci) { if (!o.only || ci === o.chapter) self.chips.append(h('button', { class: 'lp-chip', 'data-c': ci, onclick: function () { self.seek(self.chStart[ci], true); } }, (ci + 1) + '. ' + c.t)); });
+    this.endBox = h('div', { class: 'lp-end' });
+    this.poster = h('div', { class: 'lp-poster' },
+      h('button', { class: 'btn lp-go', onclick: function () { self.play(); } }, '▶ Watch (' + mins + ')'),
+      h('button', { class: 'btn alt lp-skip2', onclick: function () { self.skip(); } }, 'Skip ⏭'),
+      h('small', null, TTS.ok ? 'Voice in English · captions in English or Vietnamese' : 'Captions only on this device'));
+    this.screen.append(this.poster, this.endBox);
+    this.el = h('div', { class: 'lesson', id: 'lesson', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Review lesson' },
+      h('div', { class: 'lp' },
+        h('div', { class: 'lp-top' }, h('b', { class: 'lp-title' }, title), h('button', { class: 'btn alt lp-skip', onclick: function () { self.skip(); } }, 'Skip ⏭')),
+        this.screen, this.cc, this.bar,
+        h('div', { class: 'lp-ctl' },
+          h('button', { class: 'lp-b', 'aria-label': 'Previous part', onclick: function () { self.jumpCh(-1); } }, '⏮'),
+          this.btnPlay,
+          h('button', { class: 'lp-b', 'aria-label': 'Next part', onclick: function () { self.jumpCh(1); } }, '⏭'),
+          h('span', { class: 'lp-sp' }), this.btnSpeed, this.btnCC, this.btnVoice),
+        this.chips));
+    this.bar.addEventListener('pointerdown', function (e) { var r = self.bar.getBoundingClientRect(); self.seekFrac((e.clientX - r.left) / r.width); });
+    document.body.append(this.el); document.body.classList.add('lessoning');
+    if (!this.onRz) { this.onRz = function () { if (self.el && self.slideEl) lsFit(self.slideEl, $('.lp-slide', self.el)); }; window.addEventListener('resize', this.onRz); }
+    this.calc(); this.labels(); this.show(this.idx);
+    MUSIC.duck(true);
+    S.ls[key] = 1; persist();
+    if (o.autoplay) this.play(); else { var g = $('.lp-go', this.el); if (g) g.focus({ preventScroll: true }); }
+    this.loop();
+  },
+  calc: function () {
+    var sp = SPEEDS[S.lspd || 0], self = this; this.dur = []; this.total = 0;
+    for (var i = this.from; i < this.to; i++) { var d = (this.flat[i].l.en.split(/\s+/).length / 2.5 + .6) / sp; this.dur[i] = d; self.total += d; }
+  },
+  labels: function () {
+    this.btnSpeed.textContent = SPEEDS[S.lspd || 0] + '×';
+    var cc = S.lcc || 'en'; this.btnCC.textContent = cc === 'off' ? 'CC off' : 'CC ' + cc.toUpperCase();
+    this.btnVoice.textContent = (S.lvoff || !TTS.ok || TTS.broken) ? '🔇' : '🔊';
+    this.btnPlay.textContent = this.playing ? '\u275A\u275A' : '\u25B6';
+    this.el.classList.toggle('noCC', cc === 'off');
+  },
+  show: function (i) {
+    var f = this.flat[i]; if (!f) return;
+    var slot = $('.lp-slide', this.el);
+    if (this.slideKey !== f.sk) { slot.innerHTML = ''; this.slideEl = lsSlide(f.s); slot.append(this.slideEl); this.slideKey = f.sk; lsFit(this.slideEl, slot); }
+    lsState(this.slideEl, f.s, f.li);
+    var cc = S.lcc || 'en'; this.cc.textContent = cc === 'off' ? '' : (cc === 'vi' ? f.l.vi : f.l.en);
+    this.chips.querySelectorAll('.lp-chip').forEach(function (b) { b.classList.toggle('on', +b.dataset.c === f.c); });
+  },
+  loop: function () {
+    var self = this;
+    if (!this.el) return;
+    var pos = 0; for (var i = this.from; i < this.idx; i++) pos += this.dur[i];
+    if (this.playing) pos += Math.min(this.dur[this.idx] || 0, (performance.now() - this.t0) / 1000);
+    if (this.done) pos = this.total;
+    $('i', this.bar).style.width = (100 * pos / (this.total || 1)) + '%';
+    requestAnimationFrame(function () { self.loop(); });
+  },
+  play: function () {
+    if (!this.el) return;
+    if (this.done) { this.done = false; this.endBox.classList.remove('on'); this.idx = this.from; }
+    this.poster.classList.add('gone'); this.playing = true; this.labels(); this.say(this.idx);
+  },
+  pause: function () {
+    this.playing = false; this.tok++; clearTimeout(this.tm); clearTimeout(this.wd);
+    if (TTS.ok) try { speechSynthesis.cancel(); } catch (e) { }
+    this.screen.classList.remove('talk'); if (this.el) this.labels();
+  },
+  toggle: function () { if (this.playing) this.pause(); else this.play(); },
+  say: function (i) {
+    var self = this, f = this.flat[i], my = ++this.tok, sp = SPEEDS[S.lspd || 0];
+    clearTimeout(this.tm); clearTimeout(this.wd);
+    this.idx = i; this.show(i); this.t0 = performance.now(); this.played[i] = 1;
+    var est = this.dur[i];
+    function next() { if (my !== self.tok || !self.playing) return; clearTimeout(self.wd); self.screen.classList.remove('talk'); self.tm = setTimeout(function () { if (my === self.tok) self.adv(); }, 280); }
+    function settle() {   // a voice that ends far too early (or errors) is not really speaking: keep the caption up for its normal time
+      if (my !== self.tok) return;
+      var el = (performance.now() - self.t0) / 1000;
+      if (el < est * .3) { TTS.short = (TTS.short || 0) + 1; if (TTS.short >= 2) { TTS.broken = true; self.labels(); } clearTimeout(self.wd); self.tm = setTimeout(next, (est - el) * 1000); return; }
+      TTS.short = 0; next();
+    }
+    if (TTS.ok && !TTS.broken && !S.lvoff) {
+      try {
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(speakable(f.l.en));
+        u.lang = (TTS.voice && TTS.voice.lang) || 'en-US'; if (TTS.voice) u.voice = TTS.voice;
+        u.rate = .95 * sp; u.onend = settle; u.onerror = settle;
+        this.screen.classList.add('talk'); speechSynthesis.speak(u);
+        this.wd = setTimeout(next, this.dur[i] * 2000 + 2500);
+        return;
+      } catch (e) { }
+    }
+    this.screen.classList.add('talk');
+    this.tm = setTimeout(next, this.dur[i] * 1000);
+  },
+  adv: function () { if (!this.playing) return; if (this.idx + 1 >= this.to) this.finish(); else this.say(this.idx + 1); },
+  seek: function (i, keepPlaying) {
+    var was = this.playing || keepPlaying; this.pause();
+    this.idx = Math.max(this.from, Math.min(this.to - 1, i)); this.done = false; this.endBox.classList.remove('on'); this.poster.classList.add('gone');
+    this.show(this.idx); if (was) this.play();
+  },
+  seekFrac: function (fr) {
+    var t = Math.max(0, Math.min(1, fr)) * this.total, acc = 0;
+    for (var i = this.from; i < this.to; i++) { if (acc + this.dur[i] > t) break; acc += this.dur[i]; }
+    this.seek(Math.min(i, this.to - 1), this.playing);
+  },
+  jumpCh: function (d) {
+    var c = this.flat[this.idx].c, tgt;
+    if (d < 0) tgt = (this.idx > this.chStart[c] + 1 || c === 0) ? this.chStart[c] : this.chStart[c - 1];
+    else tgt = this.chStart[c + 1];
+    if (tgt == null || tgt >= this.to) { if (d > 0) { this.pause(); this.finish(); } return; }
+    this.seek(Math.max(this.from, tgt), true);
+  },
+  cycleSpeed: function () { var was = this.playing; S.lspd = ((S.lspd || 0) + 1) % SPEEDS.length; persist(); this.calc(); this.labels(); if (was) { this.pause(); this.play(); } },
+  cycleCC: function () { var o = ['en', 'vi', 'off'], c = S.lcc || 'en'; S.lcc = o[(o.indexOf(c) + 1) % 3]; persist(); this.labels(); this.show(this.idx); },
+  toggleVoice: function () { if (!TTS.ok) return; var was = this.playing; S.lvoff = !S.lvoff; persist(); if (was) { this.pause(); this.play(); } else this.labels(); },
+  finish: function () {
+    var self = this, key = this.key, o = this.o, n = 0, full = !o.only;
+    this.playing = false; this.done = true; this.tok++; this.screen.classList.remove('talk'); this.labels();
+    for (var i = this.from; i < this.to; i++) if (this.played[i]) n++;
+    var watched = full && n >= .6 * (this.to - this.from), bonus = false;
+    if (watched) { S.lw[key] = 1; if (key !== 'ov') { S.lb[key] = 1; bonus = true; } persist(); }
+    var stage = key === 'ov' ? null : +key;
+    this.endBox.innerHTML = '';
+    add(this.endBox, [h('div', { class: 'lp-done' }, '✔ Review done!'),
+      bonus ? h('p', null, '🎁 +1 ' + T.lifeline.name + ' in your next round of this ' + T.stageWord.toLowerCase()) : null,
+      h('div', { class: 'acts' },
+        h('button', { class: 'btn alt', onclick: function () { self.play(); } }, '↺ Watch again'),
+        stage != null ? h('button', { class: 'btn', onclick: function () { self.close(true); startStage(stage); } }, '▶ Play ' + stageName(stage)) :
+          h('button', { class: 'btn', onclick: function () { self.close(true); openMap(); } }, '🗺 Open the map'))]);
+    this.endBox.classList.add('on'); SFX.play('clear');
+    var b = $('.lp-end .btn:not(.alt)', this.el); if (b) b.focus({ preventScroll: true });
+  },
+  skip: function () { this.close(false); },
+  close: function (silent) {
+    if (!this.el) return;
+    this.pause(); this.el.remove(); this.el = null; document.body.classList.remove('lessoning'); MUSIC.duck(false);
+    var after = this.o && this.o.after; this.o = null;
+    if (!silent && after) after();
+  },
+  onKey: function (e) {
+    var k = e.key;
+    if (k === 'Escape') { e.preventDefault(); this.skip(); return; }
+    if (e.target && e.target.tagName === 'BUTTON' && (k === 'Enter' || k === ' ')) return;
+    if (k === ' ' || k === 'k' || k === 'Enter') { e.preventDefault(); this.toggle(); }
+    else if (k === 'ArrowRight') { e.preventDefault(); this.seek(this.idx + 1, this.playing); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); this.seek(this.idx - 1, this.playing); }
+    else if (k === 'c' || k === 'C') this.cycleCC();
+    else if (k === 'm' || k === 'M') this.toggleVoice();
+  }
+};
+document.addEventListener('visibilitychange', function () { if (document.hidden && LESSON.el && LESSON.playing) LESSON.pause(); });
 
 /* ---------------- runs ---------------- */
 var R = null, GAMEX = null;
@@ -372,13 +632,15 @@ function mistakes() {
   startRun({ stage: null, title: 'Fix My Mistakes', ids: shuffle(S.missed).slice(0, 20), kind: 'mistakes' });
 }
 function startRun(cfg) {
+  if (LESSON.el) LESSON.close(true);
   R = { cfg: cfg, q: cfg.ids.map(function (id) { return byId[id]; }), i: 0, score: 0, streak: 0, bestStreak: 0, correct: 0, wrong: [],
-    lives: T.lives || 0, ll: 2, locked: false, used: false };
+    lives: T.lives || 0, ll: 2, locked: false, used: false, sel: -1, dis: [], choiceFor: -1, mode: 'classic' };
   R.rush = RUSH.forRun(cfg); MUSIC.set(R.rush.level, R.rush.base);
   show('play'); buildPlay();
   if (GAMEX) GAMEX.destroy();
-  GAMEX = new window.ActionGame($('#arena'), T.action, { n: R.q.length, mode: cfg.kind === 'boss' ? 'boss' : 'run', stage: cfg.stage, seed: cfg.stage == null ? 7 : cfg.stage + 1, pace: R.rush.base, sfx: function (k) { SFX.play(k); } });
+  GAMEX = new window.ActionGame($('#arena'), T.action, { n: R.q.length, mode: cfg.kind === 'boss' ? 'boss' : 'run', stage: cfg.stage, seed: cfg.stage == null ? 7 : cfg.stage + 1, pace: R.rush.base, sfx: function (k) { SFX.play(k); }, onInput: onArena, bubble: $('#abubble') });
   renderQ();
+  if (cfg.stage != null && S.lb[cfg.stage]) { delete S.lb[cfg.stage]; persist(); R.ll += 1; var llb = $('#ll'); if (llb) llb.textContent = T.lifeline.icon + ' ' + T.lifeline.name + ' \u00D7' + R.ll; setTimeout(function () { combo('\uD83C\uDF81 +1 ' + T.lifeline.name + '!'); }, 400); }
 }
 function buildPlay() {
   var sc = $('#play'); sc.innerHTML = '';
@@ -392,8 +654,10 @@ function buildPlay() {
       h('span', { class: 'pill', id: 'hscore' }, ''),
       soundBtn(),
       h('div', { class: 'progress' }, h('i', { id: 'hprog' }))),
-      h('div', { class: 'arena' }, h('canvas', { id: 'arena', role: 'img', 'aria-label': 'Battle arena: correct answers attack or dodge, wrong answers take a hit' })),
-      h('div', { class: 'tbar', id: 'tbar', 'aria-live': 'off' }, h('i'), h('span', { id: 'tsec' }))),
+      h('button', { class: 'qstrip', id: 'qstrip', type: 'button', 'aria-label': 'Question. Press to see the full question.', onclick: openFull }),
+      h('div', { class: 'arena' }, h('canvas', { id: 'arena', role: 'img', 'aria-label': 'Battle arena: correct answers attack or dodge, wrong answers take a hit' }), h('div', { class: 'abubble', id: 'abubble', 'aria-hidden': 'true' })),
+      h('div', { class: 'tbar', id: 'tbar', 'aria-live': 'off' }, h('i'), h('span', { id: 'tsec' })),
+      buildPad()),
     h('div', { class: 'qcard', id: 'qcard', 'aria-live': 'polite' }));
   updHud();
 }
@@ -420,34 +684,244 @@ function renderBlocks(blocks) {
 }
 function subjChip(it) { return h('span', { class: 'chip ' + (it.s === 'ICT' ? 'ict' : 'tech') }, SUBJ[it.s]); }
 function kindChip(it) { return h('span', { class: 'chip ' + (it.k === 'boss' ? 'boss' : it.k === 'tf' ? 'tf' : '') }, KIND[it.k]); }
-function promptEl(it) {
+function promptEl(it, build) {
   if (it.k === 'tf') return h('div', { class: 'prompt' }, h('span', { class: 'lbl' }, 'Statement ' + it.src.split(' ')[1] + ' — True or False?'), it.prompt);
+  if (build && it.task) return h('div', { class: 'prompt' }, h('span', { class: 'lbl' }, '\uD83D\uDEE0 Boss build · from written ' + it.src), it.task.prompt);
   if (it.k === 'boss') return h('div', { class: 'prompt' }, h('span', { class: 'lbl' }, '👑 Boss question · from written ' + it.src), it.prompt);
   return null;
 }
 function optContent(it, text) { return it.code ? h('pre', null, text) : text; }
 function renderQ() {
-  var it = R.q[R.i], card = $('#qcard'); card.innerHTML = '';
-  R.locked = false; R.used = false;
-  if (GAMEX) GAMEX.question(R.i);
+  var it = R.q[R.i];
+  R.locked = false; R.used = false; R.sel = -1; R.dis = []; R.task = null;
   R.order = it.k === 'tf' ? [0, 1] : shuffle(it.opts.map(function (_, i) { return i; }));
-  var opts = h('div', { class: 'opts' + (it.k === 'tf' ? ' tf' : '') });
-  R.order.forEach(function (oi, di) {
-    var label = it.k === 'tf' ? '' : 'ABCD'[di];
-    var b = h('button', { class: 'opt', 'data-oi': oi, onclick: function () { answer(oi, b); } },
-      h('span', { class: 'k' }, label), h('span', { class: 't' }, it.k === 'tf' ? (oi === 0 ? '✔ TRUE' : '✖ FALSE') : optContent(it, it.opts[oi])));
-    opts.append(b);
-  });
-  var tools = h('div', { class: 'tools' });
-  if (it.k !== 'tf') tools.append(h('button', { class: 'btn alt', id: 'll', style: 'padding:8px 14px;font-size:15px', disabled: R.ll > 0 ? null : 'disabled', onclick: lifeline }, T.lifeline.icon + ' ' + T.lifeline.name + ' ×' + R.ll));
-  tools.append(h('span', { class: 'hint' }, it.k === 'tf' ? 'Keys: T / F' : 'Keys: 1–4 or A–D'));
-  add(card, [
-    h('div', { class: 'qmeta' }, subjChip(it), kindChip(it), h('span', { class: 'qno' }, 'Exam ' + it.src)),
-    renderBlocks(it.body), promptEl(it), opts, tools,
-    h('div', { class: 'feedback', id: 'fb' })]);
-  updHud();
-  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'pop .3s ease';
+  R.mode = modeFor(it);
+  if (GAMEX) GAMEX.question(R.i, { mode: R.mode, n: R.order.length });
+  var ar = $('.arena'); if (ar) ar.classList.toggle('ctl', R.mode !== 'classic');
+  closeFull(); drawCard(); fillStrip(it); updHud(); updPad();
+  var card = $('#qcard'); card.scrollTop = 0; card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'pop .3s ease';
   startTimer();
+}
+function drawCard() {
+  var it = R.q[R.i], card = $('#qcard'), m = R.mode, help = MODE_HELP[m], opts;
+  card.innerHTML = '';
+  if (m === 'build') opts = taskUI(it);
+  else {
+    opts = h('div', { class: 'opts' + (it.k === 'tf' ? ' tf' : '') + (m === 'doors' || m === 'aim' ? ' legend' : '') });
+    R.order.forEach(function (oi, di) {
+      var txt = it.k === 'tf' ? (oi === 0 ? '✔ TRUE' + (m === 'tf' ? '  ▲ ' + JUMP : '') : '✖ FALSE' + (m === 'tf' ? '  ▼ ' + DUCK : '')) : optContent(it, it.opts[oi]);
+      var b = h('button', { class: 'opt', 'data-oi': oi, 'data-di': di, onclick: function () { if (m === 'doors' || m === 'aim') pickRow(di); else answer(oi, b); } },
+        h('span', { class: 'k' }, it.k === 'tf' ? '' : 'ABCD'[di]), h('span', { class: 't' }, txt),
+        m === 'doors' || m === 'aim' ? h('span', { class: 'go', 'aria-hidden': 'true' }, m === 'doors' ? 'GO IN \u25B2' : 'FIRE \u2726') : null);
+      opts.append(b);
+    });
+  }
+  var tools = h('div', { class: 'tools' });
+  if (m === 'build') tools.append(h('button', { class: 'btn alt', style: 'padding:8px 14px;font-size:15px', onclick: showChoices }, '🔀 Too hard? Show A–D choices (half points)'));
+  else if (it.k !== 'tf') tools.append(h('button', { class: 'btn alt', id: 'll', style: 'padding:8px 14px;font-size:15px', disabled: R.ll > 0 && !R.used ? null : 'disabled', onclick: lifeline }, T.lifeline.icon + ' ' + T.lifeline.name + ' ×' + R.ll));
+  if (m === 'classic') tools.append(h('span', { class: 'hint' }, it.k === 'tf' ? 'Keys: T / F' : 'Keys: 1–4 or A–D'));
+  var how = m === 'classic' ? null : h('div', { class: 'howbar' }, h('b', null, help.title), ' ', FINE ? help.keys : help.touch);
+  var pr = promptEl(it, m === 'build'); if (pr) pr.classList.add('qfull-only');
+  var bd = renderBlocks(it.body); bd.classList.add('qfull-only');
+  add(card, [
+    h('div', { class: 'qmeta qfull-only' }, subjChip(it), kindChip(it), h('span', { class: 'qno' }, 'Exam ' + it.src)),
+    bd, pr, h('div', { class: 'feedback', id: 'fb' }), opts, tools, how]);
+}
+
+/* ---------------- question strip + full-question overlay (tall screens) ---------------- */
+function fillStrip(it) {
+  var s = $('#qstrip'); if (!s) return;
+  var m = R.mode, kinds = {}, text, ctx;
+  it.body.forEach(function (b) { kinds[b[0]] = 1; });
+  if (m === 'build') { text = it.task.prompt; ctx = it.body.length > 0; }
+  else if (it.prompt) { text = it.prompt; ctx = it.body.length > 0; }
+  else { text = it.body.filter(function (b) { return b[0] === 'p'; }).map(function (b) { return b[1]; }).join(' '); ctx = !!(kinds.table || kinds.code || kinds.img); }
+  var lab = kinds.table ? 'Table' : kinds.code ? 'Code' : kinds.img ? 'Picture' : (it.prompt || m === 'build') ? 'Situation' : 'Full question';
+  s.innerHTML = '';
+  var more = h('span', { class: 'qs-more' + (ctx ? ' on' : '') }, '\uD83D\uDCC4 ' + lab);
+  var tx = h('span', { class: 'qs-t' }, it.k === 'tf' ? h('b', { class: 'qs-l' }, 'True or false? ') : m === 'build' ? h('b', { class: 'qs-l' }, '\uD83D\uDEE0 ') : null, text);
+  add(s, [tx, more]);
+  requestAnimationFrame(function () { if (tx.scrollHeight > tx.clientHeight + 2) { more.classList.add('on'); if (!ctx) more.textContent = '\uD83D\uDCC4 Full question'; } });
+}
+function openFull() {
+  if (!R || $('#qfull')) return;
+  var it = R.q[R.i], ov;
+  ov = h('div', { class: 'qfull', id: 'qfull', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Full question', onclick: function (e) { if (e.target === ov) closeFull(); } },
+    h('div', { class: 'qcard qfbox' },
+      h('div', { class: 'qmeta' }, subjChip(it), kindChip(it), h('span', { class: 'qno' }, 'Exam ' + it.src)),
+      renderBlocks(it.body), promptEl(it, R.mode === 'build'),
+      h('button', { class: 'btn qfclose', onclick: closeFull }, '\u2694 Back to the battle')));
+  document.body.append(ov); SFX.play('click');
+  var c = $('.qfclose', ov); if (c) c.focus({ preventScroll: true });
+}
+function closeFull() { var o = $('#qfull'); if (o) o.remove(); }
+
+/* ---------------- game controls: doors / aim / jump-duck / build ---------------- */
+var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+var JUMP = T.action && T.action.fly ? 'climb' : 'jump', DUCK = T.action && T.action.fly ? 'dive' : 'duck';
+var MODE_HELP = {
+  doors: { title: '🚪 Each door is one answer (A–D below).', keys: '← → walk · ↑ or Enter go in · A–D picks a door (press twice to go in) · or click a door twice', touch: 'Tap a door to walk there, tap it again to go in — or swipe ◀ ▶ and ▲.' },
+  aim: { title: '🎯 Each target is one answer (A–D below).', keys: '← → aim · Space or Enter fire · A–D aims (press twice to fire) · or click a target twice', touch: 'Tap a target to aim, tap it again to fire — or swipe ◀ ▶ and ▲.' },
+  tf: { title: '🦘 ' + JUMP.charAt(0).toUpperCase() + JUMP.slice(1) + ' for TRUE, ' + DUCK + ' for FALSE.', keys: '↑ or T = TRUE · ↓ or F = FALSE · or click the gate', touch: 'Tap TRUE or FALSE on the gate, use the buttons, or swipe ▲ / ▼.' },
+  build: { title: '🛠 Boss build: make the answer yourself.', keys: 'Click or Tab + Enter to place pieces · Enter in the box checks your answer.', touch: 'Build your answer below, then press CHECK.' },
+  classic: { title: '', keys: '', touch: '' }
+};
+function isShort(it) { return it.k === 'mcq' && it.opts.every(function (o) { return o.length <= 30 && o.indexOf('\n') < 0; }); }
+function modeFor(it) {
+  if (S.classic) return 'classic';
+  if (it.k === 'tf') return 'tf';
+  if (it.task && R.choiceFor !== R.i) return 'build';
+  if (it.k === 'boss' || isShort(it)) return 'aim';
+  return 'doors';
+}
+function ctlLabel() { return S.classic ? '🖱 Controls: classic A–D buttons' : '🎮 Controls: game moves (doors, aim, jump, build)'; }
+function plain(x, n) { n = n || 70; x = String(x).replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n - 3) + '\u2026' : x; }
+function blurFocus() { var a = document.activeElement; if (a && a !== document.body && a.blur) a.blur(); }
+function pickRow(di) {
+  if (!R || R.locked || R.dis.indexOf(di) >= 0) return;
+  if (R.sel === di) commit(); else selectDi(di);
+}
+function selectDi(di) {
+  R.sel = di; if (GAMEX) { GAMEX.select(di); GAMEX.setBubble(di >= 0 ? 'ABCD'[di] + ' \u00B7 ' + plain(R.q[R.i].opts[R.order[di]], 160) : ''); }
+  document.querySelectorAll('#qcard .opts .opt').forEach(function (b) { b.classList.toggle('sel', +b.dataset.di === di); });
+  SFX.play('click'); updPad();
+}
+function selMove(d) {
+  if (!R || R.locked || (R.mode !== 'doors' && R.mode !== 'aim')) return;
+  var n = R.order.length, s0 = R.sel < 0 ? (d > 0 ? -1 : n) : R.sel;
+  for (var j = s0 + d; j >= 0 && j < n; j += d) if (R.dis.indexOf(j) < 0) { selectDi(j); return; }
+}
+function commit() {
+  if (!R || R.locked) return;
+  if (R.mode === 'build') { submitTask(); return; }
+  if (R.mode !== 'doors' && R.mode !== 'aim') return;
+  if (R.sel < 0) { nudge(); return; }
+  answer(R.order[R.sel], $('#qcard .opt[data-di="' + R.sel + '"]'));
+}
+function nudge() { var i = $('#pinfo'); if (i) { i.classList.remove('nudge'); void i.offsetWidth; i.classList.add('nudge'); } SFX.play('tick'); }
+function tfPick(oi) { if (!R || R.locked) return; answer(oi, $('#qcard .opt[data-oi="' + oi + '"]')); }
+function onArena(ev) {
+  if (!R || R.locked || $('#modal').classList.contains('on')) return;
+  var m = R.mode;
+  if (m === 'tf') { var z = ev.zone || (ev.swipe === 'up' ? 'up' : ev.swipe === 'down' ? 'down' : null); if (z) tfPick(z === 'up' ? 0 : 1); return; }
+  if (m !== 'doors' && m !== 'aim') return;
+  if (ev.swipe === 'left') selMove(-1); else if (ev.swipe === 'right') selMove(1); else if (ev.swipe === 'up') commit();
+  else if (ev.tap >= 0) pickRow(ev.tap);
+}
+function showChoices() {
+  if (!R || R.locked) return;
+  R.choiceFor = R.i; R.used = true; R.task = null; R.sel = -1; R.dis = [];
+  R.mode = modeFor(R.q[R.i]);
+  if (GAMEX) GAMEX.choices({ mode: R.mode, n: R.order.length });
+  SFX.play('hint'); drawCard(); updPad();
+}
+function buildPad() {
+  function keep(e) { e.preventDefault(); }   // a mouse click must not steal keyboard focus
+  return h('div', { class: 'pad', id: 'pad' },
+    h('button', { class: 'pb mv', id: 'pL', 'aria-label': 'Move left', onmousedown: keep, onclick: function () { selMove(-1); } }, '◀'),
+    h('button', { class: 'pb mv', id: 'pR', 'aria-label': 'Move right', onmousedown: keep, onclick: function () { selMove(1); } }, '▶'),
+    h('button', { class: 'pb t', id: 'pT', onmousedown: keep, onclick: function () { tfPick(0); } }, '▲ TRUE'),
+    h('div', { class: 'pinfo', id: 'pinfo', onclick: function () { var c = $('#qcard'); if (c) c.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); } }),
+    h('button', { class: 'pb f', id: 'pF', onmousedown: keep, onclick: function () { tfPick(1); } }, '▼ FALSE'),
+    h('button', { class: 'pb go', id: 'pGo', onmousedown: keep, onclick: padGo }, 'GO'));
+}
+function padGo() {
+  if (!R) return;
+  if (R.locked) { if (Date.now() - (R.lockAt || 0) > 650) next(); return; }
+  commit();
+}
+function updPad() {
+  var pad = $('#pad'); if (!pad || !R) return;
+  var m = R.mode, it = R.q[R.i], L = R.locked, info = $('#pinfo'), go = $('#pGo');
+  function vis(id, on) { $('#' + id).hidden = !on; }
+  pad.hidden = m === 'classic'; pad.className = 'pad m-' + (L ? 'done' : m);
+  vis('pL', !L && (m === 'doors' || m === 'aim')); vis('pR', !L && (m === 'doors' || m === 'aim'));
+  vis('pT', !L && m === 'tf'); vis('pF', !L && m === 'tf');
+  vis('pGo', L || m === 'doors' || m === 'aim' || m === 'build');
+  info.innerHTML = ''; go.className = 'pb go';
+  if (L) {
+    go.className = 'pb go next'; go.textContent = R.i === R.q.length - 1 ? '🏁 FINISH' : 'NEXT ▶';
+    add(info, [h('b', null, R.lastOk ? '✔ Correct!' : '✖ Not this time'), h('small', null, 'Read WHY below ↓')]); return;
+  }
+  if (m === 'doors' || m === 'aim') {
+    var door = m === 'doors';
+    go.textContent = door ? 'GO IN ▲' : 'FIRE ✦'; go.classList.toggle('dim', R.sel < 0);
+    if (R.sel < 0) add(info, [h('b', null, door ? '🚪 Choose a door' : '🎯 Choose a target'), h('small', null, FINE ? (door ? '← → then ↑ / Enter' : '← → then Space / Enter') : 'tap it, then tap again')]);
+    else add(info, [h('b', null, 'ABCD'[R.sel] + ' · ' + plain(it.opts[R.order[R.sel]])), h('small', null, FINE ? (door ? '↑ / Enter to go in' : 'Space / Enter to fire') : 'tap again or press ' + (door ? 'GO IN' : 'FIRE'))]);
+  } else if (m === 'tf') add(info, [h('b', null, 'True or false?'), h('small', null, FINE ? '↑ / T · ↓ / F' : 'or swipe ▲ / ▼')]);
+  else if (m === 'build') { go.textContent = 'CHECK ✔'; go.classList.toggle('dim', !(R.task && R.task.ready())); add(info, [h('b', null, '🛠 Build your answer'), h('small', null, 'in the card below ↓')]); }
+}
+
+/* ---------------- boss build tasks ---------------- */
+function normAns(x) { return String(x).toLowerCase().replace(/[‘’“”']/g, '"').replace(/\s+/g, ''); }
+function taskUI(it) {
+  var t = it.task, box = h('div', { class: 'task' + (t.code ? ' code' : '') });
+  var api = { ready: function () { return false; }, check: function () { return false; }, yours: function () { return ''; }, lock: function () { } };
+  var chk = h('button', { class: 'btn', id: 'tcheck', onclick: function () { submitTask(); } }, '✔ Check my answer');
+  function upd() { chk.classList.toggle('dim', !api.ready()); updPad(); }
+  if (t.type === 'order') {
+    var pieces = shuffle(t.lines.concat(t.distract || [])), picked = [], stack = h('ol', { class: 'stack' }), pool = h('div', { class: 'pool' }), cnt = h('span');
+    var draw = function () {
+      stack.innerHTML = ''; pool.innerHTML = '';
+      if (!picked.length) stack.append(h('li', { class: 'ph' }, 'Your answer builds here — tap the pieces below in order.'));
+      picked.forEach(function (pi, k) { stack.append(h('li', null, h('button', { class: 'piece in', 'aria-label': 'Line ' + (k + 1) + ': ' + pieces[pi] + '. Press to take it back.', onclick: function () { if (R.locked) return; picked.splice(k, 1); SFX.play('click'); draw(); } }, pieces[pi]))); });
+      pieces.forEach(function (pc, pi) { if (picked.indexOf(pi) < 0) pool.append(h('button', { class: 'piece', onclick: function () { if (R.locked) return; if (picked.length >= t.lines.length) { nudge(); return; } picked.push(pi); SFX.play('click'); draw(); } }, pc)); });
+      cnt.textContent = picked.length + ' / ' + t.lines.length + ' placed';
+      upd();
+    };
+    api.ready = function () { return picked.length === t.lines.length; };
+    api.check = function () { var seq = picked.map(function (pi) { return pieces[pi]; }); return [t.lines].concat(t.alts || []).some(function (Ls) { return Ls.length === seq.length && Ls.every(function (x, j) { return x === seq[j]; }); }); };
+    api.yours = function () { return picked.map(function (pi) { return pieces[pi]; }).join('\n'); };
+    api.lock = function (ok) { box.querySelectorAll('button').forEach(function (b) { b.disabled = true; }); stack.querySelectorAll('.piece').forEach(function (b, k) { b.classList.add(ok || pieces[picked[k]] === t.lines[k] ? 'ok' : 'no'); }); };
+    add(box, [h('p', { class: 'thint' }, 'Tap the pieces in the right order. ' + (t.distract && t.distract.length ? '⚠️ ' + t.distract.length + ' pieces are traps — leave them out. ' : '') + 'Tap a placed piece to take it back.'), stack,
+      h('div', { class: 'trow' }, cnt, h('button', { class: 'btn ghost sm', onclick: function () { if (!R.locked) { picked = []; SFX.play('click'); draw(); } } }, '↺ Reset')), pool]);
+    draw();
+  } else if (t.type === 'sort') {
+    var asg = t.items.map(function () { return -1; }), rows = [], list = h('div', { class: 'sortl' });
+    t.items.forEach(function (x, k) {
+      var seg = h('div', { class: 'seg', role: 'group', 'aria-label': x[0] });
+      t.bins.forEach(function (bn, bi) {
+        seg.append(h('button', { class: 'sb', 'aria-pressed': 'false', onclick: function () {
+          if (R.locked) return; asg[k] = bi;
+          seg.querySelectorAll('.sb').forEach(function (z, j) { z.classList.toggle('on', j === bi); z.setAttribute('aria-pressed', j === bi ? 'true' : 'false'); });
+          SFX.play('click'); upd(); } }, bn));
+      });
+      var row = h('div', { class: 'srow' }, h('div', { class: 'stxt' }, x[0]), seg); rows.push(row); list.append(row);
+    });
+    api.ready = function () { return asg.every(function (a) { return a >= 0; }); };
+    api.check = function () { return asg.every(function (a, k) { return a === t.items[k][1]; }); };
+    api.yours = function () { return t.items.map(function (x, k) { return x[0] + ' → ' + (t.bins[asg[k]] || '?'); }).join('\n'); };
+    api.lock = function () {
+      box.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+      rows.forEach(function (r, k) { var right = asg[k] === t.items[k][1]; r.classList.add(right ? 'ok' : 'no'); if (!right) r.querySelectorAll('.sb')[t.items[k][1]].classList.add('right'); });
+    };
+    add(box, [h('p', { class: 'thint' }, 'Choose a group for every item.'), list]);
+  } else {
+    var inp = h('input', { type: 'text', class: 'tin' + (t.code ? ' code' : ''), placeholder: t.ph || 'Type your answer', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': 'Your answer' });
+    inp.addEventListener('input', upd);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitTask(); } });
+    inp.addEventListener('focus', function () { clearTimeout(R.tyT); document.body.classList.add('typing'); setTimeout(function () { inp.scrollIntoView({ block: 'center' }); }, 320); });
+    inp.addEventListener('blur', function () { R.tyT = setTimeout(function () { document.body.classList.remove('typing'); }, 300); });
+    api.ready = function () { return inp.value.trim().length > 0; };
+    api.check = function () { var v = normAns(inp.value); return t.accept.some(function (pt) { try { return new RegExp(pt).test(v); } catch (e) { return false; } }); };
+    api.yours = function () { return inp.value; };
+    api.lock = function (ok) { inp.disabled = true; inp.classList.add(ok ? 'ok' : 'no'); };
+    add(box, [h('p', { class: 'thint' }, t.code ? 'Spaces and capital letters do not matter.' : 'Type the number or the word. Spaces do not matter.'), inp]);
+  }
+  add(box, h('div', { class: 'tacts' }, chk));
+  R.task = api;
+  return box;
+}
+function submitTask() {
+  if (!R || R.locked || !R.task) return;
+  if (!R.task.ready()) { nudge(); return; }
+  var it = R.q[R.i], t = it.task, ok = R.task.check();
+  R.task.lock(ok);
+  settle(ok, $('#tcheck'), -1, -1);
+  var codey = t.code || t.type === 'order';
+  feedback(ok, h('div', null,
+    !ok && t.type === 'type' ? h('p', { class: 'ans' }, 'You typed: ', h('code', null, R.task.yours())) : null,
+    h('p', { class: 'ans' }, ok ? 'Model answer: ' : 'Correct answer: ', codey ? h('pre', { style: 'margin:6px 0;white-space:pre-wrap' }, t.show) : t.show)));
 }
 /* ---------------- rush timer ---------------- */
 function rushLabel() { return S.relaxed ? '⏱ Rush timer: OFF (relaxed mode)' : '⏱ Rush timer: ON — answer fast for bonus power'; }
@@ -461,12 +935,15 @@ function qWords(it) {
   });
   if (it.prompt) cnt(it.prompt);
   if (it.k !== 'tf') it.opts.forEach(function (o) { cnt(o, it.code ? .6 : 1); });
+  if (it.task && R && R.mode === 'build') { cnt(it.task.prompt); (it.task.lines || []).concat(it.task.distract || []).forEach(function (l) { cnt(l, .6); }); (it.task.items || []).forEach(function (x) { cnt(x[0]); }); }
   return w;
 }
 function startTimer() {
   stopTimer(); R.over = false; R.tMax = 0;
   if (S.relaxed) { paintTimer(); return; }
-  R.tMax = Math.round(Math.max(12, Math.min(80, (9 + qWords(R.q[R.i]) * .33) * R.rush.time)));
+  var m = R.mode, base = (9 + qWords(R.q[R.i]) * .33) * R.rush.time;
+  if (m === 'build') base = base * 1.6 + 8; else if (m === 'doors' || m === 'aim') base += 4; else if (m === 'tf') base += 2;
+  R.tMax = Math.round(Math.max(12, Math.min(m === 'build' ? 120 : 80, base)));
   R.tLeft = R.tMax; R.lastSec = R.tMax; paintTimer();
   R.tH = setInterval(function () {
     if (!R || R.locked || document.hidden || $('#modal').classList.contains('on')) return;
@@ -495,25 +972,42 @@ function overtime() {
 function lifeline() {
   if (R.locked || R.ll <= 0) return;
   var it = R.q[R.i]; var wrong = shuffle(it.opts.map(function (_, i) { return i; }).filter(function (i) { return i !== it.ans; })).slice(0, 2);
-  document.querySelectorAll('#qcard .opt').forEach(function (b) { if (wrong.indexOf(+b.dataset.oi) >= 0) { b.classList.add('gone'); b.disabled = true; } });
-  R.ll--; R.used = true; SFX.play('hint');
+  document.querySelectorAll('#qcard .opt').forEach(function (b) { if (wrong.indexOf(+b.dataset.oi) >= 0) { b.classList.add('gone'); b.classList.remove('sel'); b.disabled = true; } });
+  R.dis = wrong.map(function (oi) { return R.order.indexOf(oi); });
+  if (R.dis.indexOf(R.sel) >= 0) { R.sel = -1; if (GAMEX) GAMEX.select(-1); }
+  if (GAMEX) GAMEX.disable(R.dis);
+  R.ll--; R.used = true; SFX.play('hint'); updPad();
   var l = $('#ll'); l.disabled = true; l.textContent = T.lifeline.icon + ' ' + T.lifeline.name + ' ×' + R.ll;
 }
-function answer(oi, btn) {
-  if (R.locked) return; R.locked = true; stopTimer();
+function answer(oi, el) {
+  if (!R || R.locked) return;
   var it = R.q[R.i], ok = oi === it.ans;
-  var tf = (!S.relaxed && !R.over && R.tMax) ? R.tLeft / R.tMax : 0, fast = tf > .75 ? 40 : tf > .5 ? 20 : 0;
-  S.done++;
-  var rect = btn.getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-  document.querySelectorAll('#qcard .opt').forEach(function (b) {
-    b.disabled = true; var o = +b.dataset.oi;
+  document.querySelectorAll('#qcard .opts .opt').forEach(function (b) {
+    b.disabled = true; b.classList.remove('sel'); var o = +b.dataset.oi;
     if (o === it.ans) b.classList.add('good'); else if (o === oi) b.classList.add('bad');
   });
+  settle(ok, el, R.order.indexOf(oi), R.order.indexOf(it.ans));
+  var correctText = it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : 'ABCD'[R.order.indexOf(it.ans)] + '. ' + it.opts[it.ans];
+  feedback(ok, ok ? null : h('p', { class: 'ans' }, 'Correct answer: ', it.code && it.k !== 'tf' ? h('pre', { style: 'margin:6px 0' }, correctText) : correctText));
+}
+function fxPos(el) {
+  var r = el && el.getBoundingClientRect();
+  if (r && r.width && r.bottom > 0 && r.top < innerHeight) return [r.left + r.width / 2, r.top + r.height / 2];
+  var a = $('.arena'), q = a ? a.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: 200 };
+  return [q.left + q.width / 2, q.top + q.height * .45];
+}
+function settle(ok, el, pk, ans) {
+  R.locked = true; R.lockAt = Date.now(); R.lastOk = ok; stopTimer(); closeFull();
+  var ts = $('#tsec'); if (ts && R.tMax) ts.textContent = '⏱ answered with ' + Math.ceil(Math.max(0, R.tLeft)) + 's left' + (!R.over && R.tLeft / R.tMax > .75 ? '  ·  FAST +40' : !R.over && R.tLeft / R.tMax > .5 ? '  ·  FAST +20' : '');
+  var it = R.q[R.i];
+  var tf = (!S.relaxed && !R.over && R.tMax) ? R.tLeft / R.tMax : 0, fast = tf > .75 ? 40 : tf > .5 ? 20 : 0, pts = 0;
+  S.done++;
+  var xy = fxPos(el);
   if ($('#ll')) $('#ll').disabled = true;
   if (ok) {
     R.correct++; R.streak++; R.bestStreak = Math.max(R.bestStreak, R.streak);
-    var pts = (R.used ? 50 : 100) + Math.min(R.streak - 1, 5) * 20 + fast; R.score += pts;
-    floater('+' + pts + (fast ? ' \u26A1FAST' : ''), cx, cy); FX.burst(cx, cy, 26);
+    pts = (R.used ? 50 : 100) + Math.min(R.streak - 1, 5) * 20 + fast + (R.mode === 'build' ? 30 : 0); R.score += pts;
+    floater('+' + pts + (fast ? ' ⚡FAST' : '') + (R.mode === 'build' ? ' 🛠' : ''), xy[0], xy[1]); FX.burst(xy[0], xy[1], 26);
     if (R.streak >= 5) { MUSIC.level = Math.min(3, R.rush.level + 1); MUSIC.setBoost(1.04); }
     if ([3, 5, 8, 12, 15, 20].indexOf(R.streak) >= 0) { combo(R.streak + ' ' + T.comboWord + '!'); SFX.play('combo'); } else SFX.play('good');
     var mi = S.missed.indexOf(it.id); if (mi >= 0) S.missed.splice(mi, 1);
@@ -524,27 +1018,27 @@ function answer(oi, btn) {
   }
   MUSIC.setHurry(T.lives && R.lives === 1 ? 1.05 : 1);
   persist();
-  if (GAMEX) GAMEX.resolve(ok, ok ? pts : 0, R.streak);
-  var correctText = it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : 'ABCD'[R.order.indexOf(it.ans)] + '. ' + it.opts[it.ans];
-  var last = R.i === R.q.length - 1;
-  var fb = $('#fb'); fb.className = 'feedback on ' + (ok ? 'good' : 'bad'); fb.innerHTML = '';
+  if (GAMEX) GAMEX.resolve(ok, pts, R.streak, pk, ans);
+  updHud(); $('#hprog').style.width = (100 * (R.i + 1) / R.q.length) + '%'; updPad();
+  return pts;
+}
+function feedback(ok, extra) {
+  var it = R.q[R.i], last = R.i === R.q.length - 1, fb = $('#fb');
+  fb.className = 'feedback on ' + (ok ? 'good' : 'bad'); fb.innerHTML = '';
   fb.append(
     h('div', { class: 'av', html: T.avatar(ok ? 'happy' : 'sad') }),
     h('div', { class: 'fb' },
-      h('h4', null, ok ? pick(T.say.good) : pick(T.say.bad)),
-      ok ? null : h('p', { class: 'ans' }, 'Correct answer: ', it.code && it.k !== 'tf' ? h('pre', { style: 'margin:6px 0' }, correctText) : correctText),
+      h('h4', null, ok ? pick(T.say.good) : pick(T.say.bad)), extra,
       h('p', { class: 'why' }, h('b', null, 'Why?'), it.exp),
       h('button', { class: 'btn next', id: 'nextbtn', onclick: next }, last ? '🏁 Finish' : 'Next ▶')));
-  updHud();
-  $('#hprog').style.width = (100 * (R.i + 1) / R.q.length) + '%';
-  setTimeout(function () { var n = $('#nextbtn'); if (n) { n.focus({ preventScroll: true }); fb.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'nearest' }); } }, 60);
+  setTimeout(function () { var n = $('#nextbtn'); if (n) { n.focus({ preventScroll: true }); fb.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); } }, 60);
 }
 function next() {
   if (!R || !R.locked) return;
   SFX.play('click');
   if (T.lives && R.lives <= 0) { knockedOut(); return; }
   if (R.i >= R.q.length - 1) { finishRun(); return; }
-  R.i++; renderQ(); window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+  R.i++; renderQ();
 }
 function knockedOut() {
   var m = $('#modal'), box = $('.box', m); box.innerHTML = ''; MUSIC.muffle(true);
@@ -596,7 +1090,13 @@ function renderResult(run, stars, isNewBest) {
         h('div', { style: 'color:var(--panel-muted);line-height:1.45' }, it.exp)));
     });
   }
-  var st = run.cfg.stage, hasNext = st != null && st < G.stages.length - 1;
+  var st = run.cfg.stage, hasNext = st != null && st < G.stages.length - 1, rw = null;
+  if (st != null && lessonFor(st) && run.wrong.length >= 2) {
+    var LS = lessonFor(st), cnt = LS.chapters.map(function (c) { return run.wrong.filter(function (id) { return (c.qs || []).indexOf(byId[id].src) >= 0; }).length; });
+    var bc = cnt.indexOf(Math.max.apply(null, cnt)), ch = cnt[bc] > 0 ? bc : null;
+    rw = h('button', { class: 'btn rewatch', onclick: function () { LESSON.open(st, { autoplay: true, chapter: ch, only: ch != null }); } },
+      '\uD83C\uDFAC Rewatch: ' + (ch != null ? LS.chapters[ch].t + ' (~' + Math.max(20, Math.round(lessonWords(LS, ch) / 150 * 60 / 10) * 10) + ' s)' : 'the review (' + lessonMins(LS) + ' min)'));
+  }
   sc.append(h('div', { class: 'wrap' }, h('div', { class: 'result' },
     h('div', { style: 'width:120px;height:120px;margin:0 auto', html: T.avatar(stars >= 1 ? 'happy' : 'sad') }),
     h('h2', null, stars >= 1 ? pick(T.say.clear) : pick(T.say.fail)),
@@ -607,6 +1107,7 @@ function renderResult(run, stars, isNewBest) {
       h('div', null, h('b', null, fmt(run.score)), h('small', null, T.currency)),
       h('div', null, h('b', null, '🔥 ' + run.bestStreak), h('small', null, 'best streak'))),
     stars < 3 ? h('p', { style: 'color:var(--panel-muted);margin:4px 0' }, stars === 0 ? 'Read the explanations below, then try again — you need 40% for 1 star.' : 'Get 90% or more for 3 stars!') : null,
+    rw,
     missed,
     h('div', { class: 'acts' },
       h('button', { class: 'btn alt', onclick: function () { openMap(); } }, '🗺 Map'),
@@ -657,7 +1158,8 @@ function renderBook() {
             return h('li', { style: oi === it.ans ? 'font-weight:800;color:var(--good)' : 'color:var(--card-muted)' }, optContent(it, o));
           })),
           h('div', { class: 'bans' }, h('b', null, '✔ Answer: '), it.k === 'tf' ? (it.ans === 0 ? 'TRUE' : 'FALSE') : optContent(it, it.opts[it.ans]),
-            h('p', { class: 'bexp' }, it.exp))));
+            h('p', { class: 'bexp' }, it.exp)),
+          it.task ? h('div', { class: 'btask' }, h('b', null, '\uD83D\uDEE0 Build task: '), it.task.prompt, h('pre', null, it.task.show)) : null));
       });
     });
     if (!count) list.append(h('div', { class: 'empty' }, 'No questions match.'));
@@ -674,16 +1176,31 @@ function renderBook() {
 
 /* ---------------- keys ---------------- */
 document.addEventListener('keydown', function (e) {
+  if (LESSON.el) { LESSON.onKey(e); return; }
   if ($('#modal').classList.contains('on')) { if (e.key === 'Escape') closeModal(); return; }
   if (!$('#play').classList.contains('on') || !R) return;
-  if (e.target && e.target.tagName === 'INPUT') return;
-  var k = e.key.toLowerCase(), it = R.q[R.i];
-  if (!R.locked) {
-    var idx = -1;
-    if (it.k === 'tf') { if (k === 't' || k === '1') idx = 0; if (k === 'f' || k === '2') idx = 1; }
-    else { idx = '1234'.indexOf(k); if (idx < 0) idx = 'abcd'.indexOf(k); }
+  if (e.key === 'Escape' && $('#qfull')) { closeFull(); return; }
+  var tg = e.target, tag = tg && tg.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
+  var k = e.key, kl = k.length === 1 ? k.toLowerCase() : k, it = R.q[R.i], m = R.mode, act = k === 'Enter' || k === ' ', onBtn = tag === 'BUTTON' && !tg.disabled;
+  if (R.locked) {
+    if (act && !e.repeat && !onBtn && Date.now() - (R.lockAt || 0) > 350) { e.preventDefault(); next(); }
+    return;
+  }
+  if (it.k === 'tf') {
+    var t = (k === 'ArrowUp' || kl === 'w' || kl === 't' || k === '1') ? 0 : (k === 'ArrowDown' || kl === 's' || kl === 'f' || k === '2') ? 1 : -1;
+    if (t >= 0) { e.preventDefault(); if (!e.repeat) tfPick(t); }
+    return;
+  }
+  if (m === 'classic') {
+    var idx = '1234'.indexOf(kl); if (idx < 0) idx = 'abcd'.indexOf(kl);
     if (idx >= 0) { var b = document.querySelectorAll('#qcard .opt')[idx]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
-  } else if ((k === 'enter' || k === ' ') && document.activeElement && document.activeElement.id !== 'nextbtn') { e.preventDefault(); next(); }
+    return;
+  }
+  if (m === 'build') return;
+  if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); blurFocus(); selMove(k === 'ArrowLeft' ? -1 : 1); }
+  else if (k === 'ArrowUp' || (act && !onBtn)) { e.preventDefault(); if (!e.repeat) commit(); }
+  else { var d = '1234'.indexOf(kl); if (d < 0) d = 'abcd'.indexOf(kl); if (d >= 0 && d < R.order.length) { e.preventDefault(); if (!e.repeat) { blurFocus(); pickRow(d); } } }
 });
 
 /* ---------------- boot ---------------- */
@@ -692,6 +1209,12 @@ FX.init();
 var modal = h('div', { class: 'modal', id: 'modal', role: 'dialog', 'aria-modal': 'true', onclick: function (e) { if (e.target === modal) closeModal(); } }, h('div', { class: 'box' }));
 document.body.append(modal);
 renderTitle(); show('title');
+if (lessonFor('ov') && !S.ls.ov) LESSON.open('ov', { autoplay: false });
 if (!S.musicOff) { MUSIC.start(); setTimeout(function () { if (SFX.ctx && SFX.ctx.state === 'running') document.querySelectorAll('.muhint').forEach(function (x) { x.remove(); }); }, 400); }
-window.__game = { X: function () { return GAMEX; }, MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) { var b = document.querySelector('#qcard .opt[data-oi="' + oi + '"]'); if (b) b.click(); }, next: next, R: function () { return R; } };
+window.__game = { X: function () { return GAMEX; }, MUSIC: MUSIC, SFX: SFX, S: S, G: G, startStage: startStage, answer: function (oi) {
+    if (!R || R.locked) return;
+    if (R.mode === 'build') showChoices();
+    if (R.mode === 'doors' || R.mode === 'aim') { selectDi(R.order.indexOf(oi)); commit(); return; }
+    var b = document.querySelector('#qcard .opt[data-oi="' + oi + '"]'); if (b) b.click(); },
+  LESSON: LESSON, TTS: TTS, commit: commit, pickRow: pickRow, selMove: selMove, input: onArena, submitTask: submitTask, showChoices: showChoices, next: next, R: function () { return R; } };
 })();
